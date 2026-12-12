@@ -12,10 +12,12 @@ export const EDUCATION = {
 
 export const PROFILE = {
   name: 'Hemnath Gokul',
+  title: 'Java Full-Stack Developer',
+  introduction:
+    'I build web apps with Java, Spring Boot and React, from inventory dashboards to AI-powered sleep reports.',
   initials: 'HG',
   badge: 'Fresher · Software Engineer · Java & Full-Stack',
   status: EDUCATION.year + ' graduate | Fresher | Open to Software Engineer roles',
-  summary: 'B.E. CSE from ' + EDUCATION.institute + '.',
   about: [
     'I graduated from ' +
       EDUCATION.institute +

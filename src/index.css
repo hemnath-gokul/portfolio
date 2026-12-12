@@ -104,13 +104,11 @@ nav,
 .link,
 .ticket,
 .ticket strong,
-.identity,
 .dialog-head,
 .stepper,
 .stepper a,
 .social a,
-.profiles a,
-.scroll-hint {
+.profiles a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -252,9 +250,7 @@ nav > a:hover,
   height: calc(100dvh + var(--hold, 78dvh));
   padding: 0 var(--gutter) 8dvh;
 }
-.walk #home {
-  --hold: 105dvh;
-}
+
 .walk #skills {
   --hold: 240dvh;
 }
@@ -267,7 +263,7 @@ nav > a:hover,
   align-content: start;
   justify-items: start;
 }
-.walk .panel {
+.walk .stop .panel {
   position: sticky;
   bottom: 8dvh;
   max-height: calc(92dvh - 90px);
@@ -278,56 +274,6 @@ nav > a:hover,
   background: var(--paper);
   box-shadow: 0 12px 48px #16090129;
   border-top: 6px solid var(--accent);
-}
-.identity {
-  font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1.26;
-  width: 100%;
-  padding-bottom: 1rem;
-  border-bottom: 1px dashed var(--line);
-}
-.identity img,
-.identity span {
-  width: 46px;
-  height: 46px;
-  object-fit: cover;
-  flex: none;
-}
-.identity span {
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  font: 800 1.55rem var(--display);
-}
-.value {
-  font-size: 1.18rem;
-  font-weight: 650;
-  line-height: 1.35;
-}
-.scroll-hint {
-  width: 100%;
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-top: 0.35rem;
-  border-top: 1px dashed var(--line);
-  padding-top: 0.75rem;
-}
-.scroll-hint:after {
-  content: '';
-  margin-left: auto;
-  width: 74px;
-  height: 21px;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 3px,
-    transparent 3px 5px,
-    currentColor 5px 6px,
-    transparent 6px 8px,
-    currentColor 8px 12px,
-    transparent 12px 15px
-  );
 }
 .stepper {
   position: fixed;
@@ -443,37 +389,17 @@ textarea {
 button:disabled {
   cursor: progress;
 }
-.flat main {
-  padding-top: 66px;
-}
+
 .flat .stop,
 .flat #projects {
   scroll-margin-top: 66px;
 }
-.flat section {
+.flat section:not(.hero) {
   padding: clamp(2rem, 6vw, 6rem) max(var(--gutter), calc((100vw - 1160px) / 2));
   border-bottom: 1px solid var(--line);
 }
 .flat article {
   scroll-margin-top: 82px;
-}
-.flat .scroll-hint {
-  display: none;
-}
-.flat .hero {
-  background: var(--accent);
-  color: var(--black);
-}
-.flat .hero .panel {
-  max-width: 43rem;
-}
-.flat .hero .primary {
-  background: var(--black);
-  color: #fff;
-  border-color: var(--black);
-}
-.flat .identity {
-  border-color: currentColor;
 }
 .flat .project-heading {
   margin-bottom: 2rem;
@@ -561,7 +487,7 @@ button:disabled {
     align-items: center;
     padding: 0 12px 12px;
   }
-  .walk .panel {
+  .walk .stop .panel {
     bottom: 12px;
     width: 35rem;
     max-height: calc(100dvh - 204px);
@@ -570,25 +496,10 @@ button:disabled {
     font-size: 0.95rem;
     line-height: 1.36;
   }
-  .walk h1 {
-    font-size: 2.85rem;
-  }
+
   .walk h2,
   .walk h3 {
     font-size: 1.95rem;
-  }
-  .identity {
-    padding-bottom: 0.6rem;
-    font-size: 0.86rem;
-  }
-  .identity img,
-  .identity span {
-    width: 36px;
-    height: 36px;
-    font-size: 1.15rem;
-  }
-  .value {
-    font-size: 1.02rem;
   }
   .button,
   .pick button {
@@ -610,10 +521,7 @@ button:disabled {
     min-height: 35px;
     padding: 0 0.65rem;
   }
-  .scroll-hint {
-    padding-top: 0.5rem;
-    font-size: 0.83rem;
-  }
+
   .flat .groups,
   .flat .profiles,
   .flat .project-list {
@@ -629,7 +537,7 @@ button:disabled {
   }
 }
 @media (max-height: 490px) {
-  .walk .panel {
+  .walk .stop .panel {
     max-height: calc(100dvh - 128px);
   }
 }
