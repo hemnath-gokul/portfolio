@@ -1,22 +1,13 @@
 import SkillCard from '../components/SkillCard'
-import SectionHeading from '../components/SectionHeading'
 import SectionWrapper from '../components/SectionWrapper'
 import { SKILLS } from '../utils/constants'
 
 export default function SkillsSection() {
   return (
     <SectionWrapper id="skills">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Skills"
-          title="Core technical strengths"
-          description="Tools and concepts I use regularly for learning and project development."
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILLS.map((skill) => (
-            <SkillCard key={skill.name} {...skill} />
-          ))}
-        </div>
+      <h2>Skills</h2>
+      <div className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILLS.map(group => <SkillCard key={group.category} {...group} />)}
       </div>
     </SectionWrapper>
   )

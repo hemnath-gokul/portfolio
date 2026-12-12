@@ -22,9 +22,9 @@ function App() {
       <Navbar links={NAV_LINKS} activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <HeroSection />
+        <ProjectsSection />
         <AboutSection />
         <SkillsSection />
-        <ProjectsSection />
         <CodingSection />
         <EducationSection />
         <AchievementsSection />
