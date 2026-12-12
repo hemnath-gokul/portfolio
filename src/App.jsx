@@ -2,7 +2,7 @@ import Navbar from './components/Navbar'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useTheme } from './hooks/useTheme'
 import AboutSection from './sections/AboutSection'
-import AchievementsSection from './sections/AchievementsSection'
+import CertificationsSection from './sections/CertificationsSection'
 import CodingSection from './sections/CodingSection'
 import ContactSection from './sections/ContactSection'
 import EducationSection from './sections/EducationSection'
@@ -28,7 +28,7 @@ function App() {
         <SkillsSection />
         <CodingSection />
         <EducationSection />
-        <AchievementsSection />
+        <CertificationsSection />
         <ContactSection />
       </main>
       <FooterSection />
