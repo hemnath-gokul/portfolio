@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Hemnath Gokul portfolio</title>
-<meta name="claude:search" content="Personal portfolio of Hemnath Gokul, a Java and Spring Boot software engineer. Visitors read about three featured projects, skills, experience and contact links. One page with a sticky menu, white ground, heavy condensed headings and a solid vermilion panel showing how an inventory system sells its last unit only once. Also known as a developer portfolio, resume site or personal site.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hemnath Gokul, software engineer working in Java and Spring Boot. Projects, skills and contact details.">
+<meta name="description" content="Hemnath Gokul, 2026 CSE graduate. Personal and academic projects in Java, full-stack development and AI/ML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
@@ -134,19 +133,7 @@ h1 { font-size: var(--t-h1); line-height: .9 }
 .s-sleep, .s-walk { aspect-ratio: 7 / 6 }
 .s-sleep { background: #23307a; color: #fff }
 .s-walk { background: #e3ddd5 }
-.bars { display: grid; gap: .75rem; width: 100% }
-.bars dt { display: flex; justify-content: space-between; align-items: end; padding-bottom: .25rem; line-height: 1.2; gap: var(--s2); font-size: .9375rem }
-.bars dt b { font: 800 1.5rem/1 var(--display) }
-.bars dd { height: clamp(.75rem, 2.4vw, 1.375rem); background: var(--black); width: var(--w) }
-.bars .win { background: var(--accent) }
 
-/* ---------- Experience ---------- */
-.exp { border-top: 1px solid var(--line) }
-.time { margin-top: var(--s4) }
-.time li { display: grid; gap: .25rem var(--s4); padding-block: var(--s3); border-top: 1px solid var(--line) }
-.time time, .time .when { font: 800 1.5rem/1.15 var(--display) }
-.time h3 { font: 600 1.1875rem/1.35 var(--body) }
-.time p { color: var(--muted) }
 
 /* ---------- Contact ---------- */
 footer { --focus: var(--black); background: var(--accent); color: var(--black); padding: var(--band) var(--gutter) var(--s4) }
@@ -159,8 +146,6 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
 /* ---------- Wider screens ---------- */
 @media (min-width: 40rem) {
   .groups { grid-template-columns: repeat(2, 1fr) }
-  .time li { grid-template-columns: 9rem 1fr }
-  .time p { grid-column: 2 }
 }
 @media (min-width: 48rem) {
   .list { grid-template-columns: repeat(2, 1fr) }
@@ -190,10 +175,9 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
   <a class="brand" href="#top">Hemnath Gokul</a>
   <nav aria-label="Main">
     <ul>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -203,8 +187,8 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
   <section class="hero" id="top" aria-label="Introduction">
     <div class="intro">
       <h1>Hemnath Gokul</h1>
-      <p class="role">Software engineer, Java and Spring Boot</p>
-      <p class="value">I build backends that keep the numbers right, even when two people buy the last one at the same moment.</p>
+      <p class="role">Fresher · Software Engineer · Java &amp; Full-Stack</p>
+      <p class="value">2026 graduate | Fresher | Open to Software Engineer roles</p>
       <div class="cta">
         <a class="btn main" href="#projects">View projects</a>
         <a class="btn" href="mailto:hemsist@gmail.com">Email me</a>
@@ -233,32 +217,11 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
     </figure>
   </section>
 
-  <section class="about" id="about" aria-labelledby="h-about">
-    <h2 id="h-about">About</h2>
-    <div>
-      <p>I’m a final-year Computer Science Engineering student who likes the part of software people only notice when it breaks: transactions, permissions, migrations and the tests that hold them in place.</p>
-      <p>Java and Spring Boot are my home ground. I also build in Python, where I have written a pedestrian detector from its published paper and put a sleep-stage model behind an API. I’m looking for a software engineering placement or internship.</p>
-    </div>
-  </section>
-
-  <section class="skills" id="skills" aria-labelledby="h-skills">
-    <h2 id="h-skills">Skills</h2>
-    <div class="groups">
-      <div><h3>Backend</h3><ul><li>Java 21</li><li>Spring Boot</li><li>Spring Security, JWT</li><li>JPA and Hibernate</li></ul></div>
-      <div><h3>Data</h3><ul><li>MySQL</li><li>Flyway migrations</li><li>Transactions and locking</li><li>Schema design</li></ul></div>
-      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Material UI</li><li>TanStack Query</li></ul></div>
-      <div><h3>ML and vision</h3><ul><li>Python, NumPy</li><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li></ul></div>
-      <div><h3>Testing and delivery</h3><ul><li>JUnit 5, Mockito</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions</li></ul></div>
-    </div>
-  </section>
-
   <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects">Featured projects</h2>
+    <h2 id="h-projects">Personal and academic projects</h2>
     <div class="list">
 
       <article class="project lead">
-        <!-- SCREENSHOT 1: replace everything inside .shot with
-             <img src="stockledger.png" alt="StockLedger admin dashboard"> (1600 x 1000) -->
         <div class="shot s-ledger">
           <p>StockLedger: stock falls, crosses the reorder line, gets restocked</p>
           <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
@@ -270,7 +233,7 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
         <div class="text">
           <h3>StockLedger</h3>
           <p>Shops oversell when two counters check out at once. StockLedger sends every stock change through one service that locks product rows in a fixed order and writes a permanent ledger entry, so concurrent orders neither oversell nor deadlock.</p>
-          <p>It covers point-of-sale orders, supplier purchasing, low-stock alerts and reports. The CI build fails if service test coverage drops below 70%.</p>
+          <p>It covers point-of-sale orders, supplier purchasing, low-stock alerts and reports. I used feature branches, pull requests and CI checks.</p>
           <ul class="tags" aria-label="Built with"><li>Java 21</li><li>Spring Boot</li><li>MySQL</li><li>Flyway</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
           <div class="links">
             <a href="https://inventory-order-management-system-ashen-two.vercel.app">Open StockLedger</a>
@@ -280,8 +243,6 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
       </article>
 
       <article class="project">
-        <!-- SCREENSHOT 2: replace everything inside .shot with
-             <img src="sleepsense.png" alt="SleepSense AI results page"> (1600 x 1000) -->
         <div class="shot s-sleep">
           <p>SleepSense AI: a night in five stages, illustrative</p>
           <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
@@ -299,19 +260,13 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
       </article>
 
       <article class="project">
-        <!-- SCREENSHOT 3: replace everything inside .shot with
-             <img src="pedestrians.jpg" alt="Pedestrians boxed by the detector in a street photo"> (1600 x 1000) -->
         <div class="shot s-walk">
-          <p>Average precision on 51 unseen test images</p>
-          <dl class="bars">
-            <div><dt>My first model <b>0.317</b></dt><dd style="--w:61.2%"></dd></div>
-            <div><dt>OpenCV’s pretrained detector <b>0.483</b></dt><dd style="--w:93.2%"></dd></div>
-            <div><dt>Mine, retrained on its mistakes <b>0.518</b></dt><dd class="win" style="--w:100%"></dd></div>
-          </dl>
+          <p>Pedestrian detection with HOG features</p>
+          <svg viewBox="0 0 400 200" aria-hidden="true"><g fill="#14100e"><circle cx="170" cy="48" r="18"/><path d="M150 70h40l10 44-10 2-8-26v33l12 49h-15l-9-40-10 40h-14l12-49V90l-9 28-11-4z"/></g><path d="M120 16h98v170h-98z" fill="none" stroke="#ff4a1c" stroke-width="4"/></svg>
         </div>
         <div class="text">
           <h3>Pedestrian detector</h3>
-          <p>I wanted to understand detection without a black box, so I wrote HOG features in plain NumPy and trained a linear SVM on 119 photos. Feeding its false alarms back into training put it ahead of OpenCV’s detector on this dataset, though OpenCV still runs about 13 times faster.</p>
+          <p>I built a pedestrian detector with HOG features and a linear classifier. I used false detections to retrain the model and compared its output with OpenCV.</p>
           <ul class="tags" aria-label="Built with"><li>Python</li><li>NumPy</li><li>scikit-learn</li><li>OpenCV</li><li>pytest</li></ul>
           <div class="links"><a href="https://github.com/hemnath-gokul/hog-pedestrian-detection">Pedestrian detector code</a></div>
         </div>
@@ -320,21 +275,30 @@ footer > p { margin-top: var(--s2); font-size: var(--t-lead) }
     </div>
   </section>
 
-  <section class="exp" id="experience" aria-labelledby="h-exp">
-    <h2 id="h-exp">Experience</h2>
-    <!-- Add your college, graduation date and internship organisation here. -->
-    <ol class="time">
-      <li><span class="when">Now</span><h3>B.E. Computer Science Engineering, final year</h3><p>Focused on Java, data structures and algorithms, and database systems.</p></li>
-      <li><time datetime="2026-12">Dec 2026</time><h3>Published three engineering projects</h3><p>StockLedger, SleepSense AI and the pedestrian detector, all with public source.</p></li>
-      <li><time datetime="2026-06">Jun 2026</time><h3>Web and product development internship assignment</h3><p>Designed and built a responsive marketing site in HTML, CSS and JavaScript, with no framework.</p></li>
-      <li><time datetime="2024-08">Aug 2024</time><h3>AWS with Python coursework</h3><p>Completed a set of five assignments covering Python fundamentals.</p></li>
-    </ol>
+  <section class="about" id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div>
+      <p>I graduated in 2026 with a B.E. in Computer Science and Engineering from Sathyabama Institute of Science and Technology, Chennai.</p>
+      <p>I build full-stack and AI/ML projects in Java and Python. I’m looking for my first Software Engineer role.</p>
+    </div>
   </section>
+
+  <section class="skills" id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <div class="groups">
+      <div><h3>Backend</h3><ul><li>Java 21</li><li>Spring Boot</li><li>Spring Security, JWT</li><li>JPA and Hibernate</li></ul></div>
+      <div><h3>Data</h3><ul><li>MySQL</li><li>Flyway migrations</li><li>Transactions and locking</li><li>Schema design</li></ul></div>
+      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Material UI</li><li>TanStack Query</li></ul></div>
+      <div><h3>ML and vision</h3><ul><li>Python, NumPy</li><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li></ul></div>
+      <div><h3>Testing and delivery</h3><ul><li>JUnit 5, Mockito</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions</li></ul></div>
+    </div>
+  </section>
+
 </main>
 
 <footer id="contact">
   <h2>Contact</h2>
-  <p>Hiring for a placement or internship? Email is the quickest way to reach me.</p>
+  <p>Open to fresher roles and opportunities</p>
   <a class="mail" href="mailto:hemsist@gmail.com">hemsist@gmail.com</a>
   <ul class="social">
     <li><a href="https://github.com/hemnath-gokul">github.com/hemnath-gokul</a></li>
