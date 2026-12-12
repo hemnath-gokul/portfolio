@@ -130,3 +130,15 @@ export const PROFILES = [
   { name: 'HackerRank', description: 'Programming challenges', url: '', value: '' },
   { name: 'GitHub', description: 'Source code and project repositories', url: GITHUB, value: '' },
 ]
+
+export const CONTACT = {
+  heading: 'Open to fresher roles and opportunities',
+  invitation: 'Have a Software Engineer opening or a question about a project? Get in touch.',
+  messages: {
+    sending: 'Sending your message…',
+    success: 'Thanks for getting in touch. Your message was sent.',
+    empty: 'Please complete all fields before sending.',
+    limited: 'Too many requests. Please wait a few minutes and try again, or email me directly.',
+    error: 'Your message could not be sent. Please try again or email me directly.',
+  },
+}
