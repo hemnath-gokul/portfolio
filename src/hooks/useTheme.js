@@ -6,14 +6,14 @@ export function useTheme() {
   const [theme, setTheme] = useState(() => {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored === 'light' || stored === 'dark') return stored
-    return 'dark'
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#090c12' : '#f6f9ff')
+      ?.setAttribute('content', theme === 'dark' ? '#181411' : '#fffdf7')
     localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 

@@ -23,20 +23,14 @@ export default function Navbar({ current, mode, toggle, theme, onToggleTheme }) 
     >
       <a className="brand" href="#home" onClick={() => setOpen(false)} aria-label={PROFILE.name + ' home'}>
         <svg viewBox="0 0 32 32" aria-hidden="true" width="34" height="34">
-          <path d="M16 1 30 9v15l-14 7L2 24V9Z" fill="var(--accent)" />
-          <path
-            d="M2 9l14 7 14-7M16 16v15M9 5l14 7v6"
-            stroke="var(--parcel-ink)"
-            strokeWidth="2.4"
-            fill="none"
-          />
+          <path d="M16 1 30 9v15l-14 7L2 24V9Z" fill="#ff501e" />
+          <path d="M2 9l14 7 14-7M16 16v15M9 5l14 7v6" stroke="#18130f" strokeWidth="2.4" fill="none" />
         </svg>
         <span>{PROFILE.name}</span>
       </a>
       <div className="controls">
         {mode !== 'unavailable' && (
-          <button className="mode" type="button" aria-pressed={mode === 'walk'} onClick={toggle}>
-            <Icon name="cube" size={17} />
+          <button className="mode" type="button" onClick={toggle}>
             {mode === 'walk' ? 'Turn off 3D' : 'Turn on 3D'}
           </button>
         )}
