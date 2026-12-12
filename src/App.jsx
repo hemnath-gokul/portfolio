@@ -19,15 +19,15 @@ const stops = NAV_LINKS.flatMap((link) =>
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
-  const { mode, current, skill, toggle } = useWalkthrough()
+  const { mode, current, atHero, skill, toggle } = useWalkthrough()
   const walk = mode === 'walk'
   const index = stops.findIndex((item) => item.id === current)
   const next = stops[index + 1] || stops[0]
   const previous = stops[index - 1]
-  const action = index === 0 ? 'Enter warehouse' : next.id === 'home' ? 'Back to top' : 'Next'
+  const action = index === 0 ? 'First project' : next.id === 'home' ? 'Back to top' : 'Next'
   return (
     <MotionConfig reducedMotion="user">
-      <div className={walk ? 'walk' : 'flat'}>
+      <div data-intro={atHero} className={walk ? 'walk' : 'flat'}>
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -35,7 +35,7 @@ export default function App() {
         <canvas id="scene" aria-hidden="true" />
         {walk && <div className="poster" aria-hidden="true" />}
         <main id="main" tabIndex={-1}>
-          <HeroSection />
+          <HeroSection walk={walk} />
           <ProjectsSection walk={walk} />
           <AboutSection />
           <SkillsSection walk={walk} skill={skill} />
@@ -44,7 +44,7 @@ export default function App() {
           <CertificationsSection />
           <ContactSection />
         </main>
-        {walk && (
+        {walk && !atHero && (
           <div className="stepper" role="group" aria-label="Walkthrough navigation">
             {previous && (
               <a href={'#' + previous.id} className="back" aria-label={'Previous — ' + previous.label}>
