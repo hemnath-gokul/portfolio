@@ -7,17 +7,22 @@
   src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
     format('woff2');
 }
+@font-face {
+  font-family: 'Sofia Sans Condensed';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/sofia-sans-condensed/files/sofia-sans-condensed-latin-wght-normal.woff2')
+    format('woff2');
+}
 :root {
-  --paper: #f6f9ff;
-  --ink: #101828;
-  --muted: #44536b;
-  --line: #16294c33;
-  --accent: #195dee;
-  --electric: #1556c4;
-  --parcel-ink: white;
-  --halo: #478eff55;
-  --primary: #175cf0;
-  --primary-hover: #114bd1;
+  --ink: #191512;
+  --paper: #fffdf8;
+  --line: #cec7bf;
+  --muted: #605952;
+  --accent: #ff501e;
+  --black: #17120f;
+  --display: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
   --gutter: clamp(20px, 4.2vw, 88px);
   font:
     400 100%/1.48 'Instrument Sans',
@@ -28,14 +33,10 @@
 }
 :root.dark {
   color-scheme: dark;
-  --paper: #090c12;
-  --ink: #f4f7ff;
-  --muted: #afbbd0;
-  --line: #d6e5ff29;
-  --accent: #4286ff;
-  --electric: #77adff;
-  --parcel-ink: #09142b;
-  --halo: #0054edc2;
+  --paper: #181411;
+  --ink: #fffaf1;
+  --muted: #d3c9bd;
+  --line: #665e55;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -44,16 +45,21 @@ h1,
 h2,
 h3,
 .brand {
-  font-weight: 700;
-  line-height: 1.08;
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.99;
   text-wrap: balance;
 }
+h1 {
+  font-size: clamp(3.6rem, 5.3vw, 6.25rem);
+  letter-spacing: -0.045em;
+}
 h2 {
-  font-size: clamp(2rem, 2.8vw, 3rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(2.45rem, 3.4vw, 4rem);
+  letter-spacing: -0.025em;
 }
 h3 {
-  font-size: clamp(1.7rem, 2.3vw, 2.6rem);
+  font-size: clamp(2rem, 2.7vw, 3rem);
   letter-spacing: -0.02em;
 }
 p {
@@ -98,11 +104,13 @@ nav,
 .link,
 .ticket,
 .ticket strong,
+.identity,
 .dialog-head,
 .stepper,
 .stepper a,
 .social a,
-.profiles a {
+.profiles a,
+.scroll-hint {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -117,25 +125,10 @@ nav,
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.bar .brand {
-  font:
-    700 1.22rem 'Instrument Sans',
-    sans-serif;
-  letter-spacing: -0.03em;
+.brand {
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
 }
-.bar nav a:not(.button) {
-  font-size: 0.92rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-.bar nav a:is([aria-current], :hover) {
-  color: var(--electric);
-  box-shadow: inset 0 -2px var(--accent);
-}
-.bar .mode svg {
-  color: var(--electric);
-}
-
 nav {
   gap: clamp(0.85rem, 1.9vw, 2rem);
   font-size: 0.96rem;
@@ -144,6 +137,11 @@ nav {
 nav > a {
   padding: 0.6rem 0;
 }
+nav [aria-current],
+nav > a:hover,
+.link {
+  text-decoration: underline solid var(--accent) 3px;
+}
 .controls {
   order: 2;
 }
@@ -151,8 +149,7 @@ nav > a {
 .mode,
 .button,
 .pick button {
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1.5px solid var(--ink);
   justify-content: center;
   min-height: 42px;
   padding: 0.55rem 0.9rem;
@@ -168,11 +165,12 @@ nav > a {
 .menu {
   display: none;
 }
-.flat .rail {
-  display: none;
+.mode {
+  background: var(--ink);
+  color: var(--paper);
 }
 .rail {
-  height: 2px;
+  height: 4px;
   position: absolute;
   top: 100%;
   left: 0;
@@ -188,34 +186,28 @@ nav > a {
   flex-wrap: wrap;
   gap: 0.6rem;
 }
-
+.primary,
+.stepper a:last-child,
+.pick button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--black);
+  border-color: var(--accent);
+}
 .button:hover,
 .icon-button:hover,
 .mode:hover,
 .pick button:hover,
 .stepper a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.mode:hover {
+  background: var(--accent);
+  color: var(--black);
   border-color: var(--accent);
-  color: var(--electric);
-}
-.primary,
-.stepper a:last-child,
-.pick button[aria-pressed='true'] {
-  background: var(--primary);
-  color: white;
-  border: 1px solid #4d8aff;
-  box-shadow: 0 5px 24px #0e60ff29;
-}
-.primary:hover,
-.stepper a:last-child:hover,
-.pick button[aria-pressed='true']:hover {
-  background: var(--primary-hover);
-  color: white;
-}
-.link:hover {
-  text-decoration: underline;
 }
 .link {
-  color: var(--electric);
   font-weight: 600;
   min-height: 40px;
   padding: 0 0.25rem;
@@ -243,6 +235,12 @@ nav > a {
 #scene.ready + .poster {
   display: none;
 }
+.walk {
+  background: #d4e0e6;
+}
+.dark .walk {
+  background: #1c2038;
+}
 .walk main {
   position: relative;
 }
@@ -254,7 +252,9 @@ nav > a {
   height: calc(100dvh + var(--hold, 78dvh));
   padding: 0 var(--gutter) 8dvh;
 }
-
+.walk #home {
+  --hold: 105dvh;
+}
 .walk #skills {
   --hold: 240dvh;
 }
@@ -267,7 +267,7 @@ nav > a {
   align-content: start;
   justify-items: start;
 }
-.walk .stop .panel {
+.walk .panel {
   position: sticky;
   bottom: 8dvh;
   max-height: calc(92dvh - 90px);
@@ -275,23 +275,68 @@ nav > a {
   width: clamp(25rem, 33vw, 32rem);
   max-width: 100%;
   padding: clamp(1.25rem, 2vw, 2rem);
-
-  background: radial-gradient(ellipse at top right, #267aff1c, transparent 60%), var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 16px 54px #010a2033;
-  scrollbar-color: var(--line) transparent;
+  background: var(--paper);
+  box-shadow: 0 12px 48px #16090129;
+  border-top: 6px solid var(--accent);
+}
+.identity {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.26;
+  width: 100%;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--line);
+}
+.identity img,
+.identity span {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  flex: none;
+}
+.identity span {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 1.55rem var(--display);
+}
+.value {
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.scroll-hint {
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.75rem;
+}
+.scroll-hint:after {
+  content: '';
+  margin-left: auto;
+  width: 74px;
+  height: 21px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 5px,
+    currentColor 5px 6px,
+    transparent 6px 8px,
+    currentColor 8px 12px,
+    transparent 12px 15px
+  );
 }
 .stepper {
   position: fixed;
   bottom: 1.5rem;
   right: var(--gutter);
-  gap: 8px;
+  gap: 4px;
   z-index: 3;
 }
 .stepper a {
-  border-radius: 10px;
-  border: 1px solid var(--line);
   min-height: 44px;
   padding: 0 1rem;
   background: var(--paper);
@@ -304,29 +349,21 @@ nav > a {
 .stepper a:focus-visible {
   outline-color: var(--accent);
 }
-.stop .panel > p {
-  color: var(--muted);
-}
 .ticket {
-  color: var(--muted);
-  flex-wrap: wrap;
   width: 100%;
   justify-content: space-between;
   font-size: 0.9rem;
   font-weight: 600;
 }
 .ticket strong {
-  color: var(--electric);
-  background: #2477ff18;
-  border-radius: 7px;
+  background: var(--accent);
+  color: var(--black);
   padding: 0.2rem 0.55rem;
 }
 .tags {
   gap: 0.35rem;
 }
 .tags li {
-  border-radius: 7px;
-  background: #4689ff0a;
   border: 1px solid var(--line);
   padding: 0.2rem 0.55rem;
   font-size: 0.875rem;
@@ -344,7 +381,7 @@ nav > a {
 }
 .groups h3,
 .profiles h3 {
-  font-size: 1.24rem;
+  font-size: 1.6rem;
   margin-bottom: 0.65rem;
 }
 .profiles,
@@ -372,8 +409,6 @@ nav > a {
   text-decoration: underline;
 }
 dialog {
-  border: 1px solid var(--line);
-  border-radius: 16px;
   margin: auto;
   width: min(48rem, 94vw);
   max-height: 92dvh;
@@ -382,7 +417,7 @@ dialog {
   padding: 1.5rem;
 }
 dialog::backdrop {
-  background: #040913d9;
+  background: #110c0ad9;
 }
 .dialog-head {
   justify-content: space-between;
@@ -399,7 +434,6 @@ dialog:has(form) {
 }
 input,
 textarea {
-  border-radius: 8px;
   display: block;
   width: 100%;
   margin-top: 0.25rem;
@@ -409,17 +443,37 @@ textarea {
 button:disabled {
   cursor: progress;
 }
-
+.flat main {
+  padding-top: 66px;
+}
 .flat .stop,
 .flat #projects {
   scroll-margin-top: 66px;
 }
-.flat section:not(.hero) {
+.flat section {
   padding: clamp(2rem, 6vw, 6rem) max(var(--gutter), calc((100vw - 1160px) / 2));
   border-bottom: 1px solid var(--line);
 }
 .flat article {
   scroll-margin-top: 82px;
+}
+.flat .scroll-hint {
+  display: none;
+}
+.flat .hero {
+  background: var(--accent);
+  color: var(--black);
+}
+.flat .hero .panel {
+  max-width: 43rem;
+}
+.flat .hero .primary {
+  background: var(--black);
+  color: #fff;
+  border-color: var(--black);
+}
+.flat .identity {
+  border-color: currentColor;
 }
 .flat .project-heading {
   margin-bottom: 2rem;
@@ -436,7 +490,6 @@ button:disabled {
   grid-column: span 3;
 }
 .flat .shot {
-  border-radius: 16px;
   aspect-ratio: 16/9;
   overflow: hidden;
   margin-bottom: 1.25rem;
@@ -454,7 +507,7 @@ button:disabled {
   gap: 2rem;
 }
 .flat #contact {
-  border-top: 1px solid var(--line);
+  border-top: 8px solid var(--accent);
 }
 @media (max-width: 76rem) {
   .menu {
@@ -484,8 +537,8 @@ button:disabled {
     height: 58px;
     padding: 0 14px;
   }
-  .bar .brand {
-    font-size: 1rem;
+  .brand {
+    font-size: 1.23rem;
     gap: 0.35rem;
   }
   .brand svg {
@@ -508,7 +561,7 @@ button:disabled {
     align-items: center;
     padding: 0 12px 12px;
   }
-  .walk .stop .panel {
+  .walk .panel {
     bottom: 12px;
     width: 35rem;
     max-height: calc(100dvh - 204px);
@@ -517,10 +570,25 @@ button:disabled {
     font-size: 0.95rem;
     line-height: 1.36;
   }
-
+  .walk h1 {
+    font-size: 2.85rem;
+  }
   .walk h2,
-  .walk .project h3 {
-    font-size: 1.62rem;
+  .walk h3 {
+    font-size: 1.95rem;
+  }
+  .identity {
+    padding-bottom: 0.6rem;
+    font-size: 0.86rem;
+  }
+  .identity img,
+  .identity span {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+  .value {
+    font-size: 1.02rem;
   }
   .button,
   .pick button {
@@ -542,7 +610,10 @@ button:disabled {
     min-height: 35px;
     padding: 0 0.65rem;
   }
-
+  .scroll-hint {
+    padding-top: 0.5rem;
+    font-size: 0.83rem;
+  }
   .flat .groups,
   .flat .profiles,
   .flat .project-list {
@@ -558,7 +629,7 @@ button:disabled {
   }
 }
 @media (max-height: 490px) {
-  .walk .stop .panel {
+  .walk .panel {
     max-height: calc(100dvh - 128px);
   }
 }

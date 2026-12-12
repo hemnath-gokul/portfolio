@@ -10,11 +10,12 @@ function ramp(a, b, t) {
 
 export function buildWarehouse(canvas, stops) {
   const V = (x, y, z) => new T.Vector3(x, y, z)
-  const BLUE = 0x347fff,
-    BLACK = 0x0d1626,
-    WHITE = 0xe2edff,
-    CARTONS = [0xb4c9ef, 0x95b6ed, 0xccdef8, 0x83a8df]
-  const BODY = '"Instrument Sans", system-ui, sans-serif'
+  const RED = 0xff4a1c,
+    BLACK = 0x1b1614,
+    WHITE = 0xf7f6f3,
+    KRAFT = [0xd8b588, 0xcda777, 0xe0c29a, 0xc89f6e]
+  const DISPLAY = '"Sofia Sans Condensed", "Arial Narrow", sans-serif',
+    BODY = '"Instrument Sans", system-ui, sans-serif'
   const gl = new T.WebGLRenderer({ canvas, antialias: true })
   gl.shadowMap.enabled = true
   gl.shadowMap.type = T.PCFSoftShadowMap
@@ -22,13 +23,13 @@ export function buildWarehouse(canvas, stops) {
 
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(50, 1, 0.1, 88)
-  const day = new T.Color(0xe6f1ff),
-    night = new T.Color(0x0b1428),
+  const day = new T.Color(0xcfe2ea),
+    night = new T.Color(0x151d52),
     air = new T.Color()
   scene.background = air
   scene.fog = new T.Fog(air, 26, 82)
-  const hemi = new T.HemisphereLight(0xffffff, 0xbccff6, 2.1),
-    sun = new T.DirectionalLight(0xe7f1ff, 2.3)
+  const hemi = new T.HemisphereLight(0xffffff, 0xc6c6c9, 2.1),
+    sun = new T.DirectionalLight(0xfffaf3, 2.3)
   sun.castShadow = true
   sun.shadow.mapSize.set(1024, 1024)
   sun.shadow.bias = -0.0006
@@ -80,7 +81,7 @@ export function buildWarehouse(canvas, stops) {
     redraw.push(go)
     return t
   }
-  const write = (g, s, x, y, size, max, font = BODY, weight = 700) => {
+  const write = (g, s, x, y, size, max, font = DISPLAY, weight = 800) => {
     g.font = `${weight} ${size}px ${font}`
     const w = g.measureText(s).width
     if (w > max) g.font = `${weight} ${(size * max) / w}px ${font}`
@@ -106,13 +107,12 @@ export function buildWarehouse(canvas, stops) {
 
   /* Building */
   const END = -198
-  const wall = lambert(WHITE)
-  const ground = new T.Mesh(new T.PlaneGeometry(240, 490), lambert(0xa9bbd4))
+  const ground = new T.Mesh(new T.PlaneGeometry(240, 490), lambert(0xa9a8a6))
   ground.rotation.x = -Math.PI / 2
   ground.position.set(0, -0.03, -60)
   ground.receiveShadow = true
   scene.add(ground)
-  const floor = new T.Mesh(new T.PlaneGeometry(19, -END), lambert(0xc5d6ed))
+  const floor = new T.Mesh(new T.PlaneGeometry(19, -END), lambert(0xc4c1bc))
   floor.rotation.x = -Math.PI / 2
   floor.position.set(0, 0, END / 2)
   floor.receiveShadow = true
@@ -122,9 +122,9 @@ export function buildWarehouse(canvas, stops) {
     m.castShadow = false
     return m
   }
-  shell(0.3, 9, -END, wall, -9.4, 4.5, END / 2)
-  shell(0.3, 9, -END, wall, 9.4, 4.5, END / 2)
-  shell(19, 0.2, -END, wall, 0, 9, END / 2)
+  shell(0.3, 9, -END, WHITE, -9.4, 4.5, END / 2)
+  shell(0.3, 9, -END, WHITE, 9.4, 4.5, END / 2)
+  shell(19, 0.2, -END, 0xf0efec, 0, 9, END / 2)
   const glow = new T.MeshBasicMaterial({ color: 0xffffff })
   for (const x of [-5, 0, 5]) {
     const m = shell(1, 0.08, -END - 4, glow, x, 8.84, END / 2)
@@ -134,42 +134,36 @@ export function buildWarehouse(canvas, stops) {
     put(18.6, 0.3, 0.18, BLACK, 0, 8.55, z)
     for (const x of [-9.15, 9.15]) put(0.22, 8.6, 0.3, BLACK, x, 4.3, z)
   }
-  for (const x of [-1.55, 1.55]) put(0.1, 0.012, -END - 16, BLUE, x, 0.006, END / 2)
+  for (const x of [-1.55, 1.55]) put(0.1, 0.012, -END - 16, RED, x, 0.006, END / 2)
 
   /* Front of the building and the shutter with the name on it */
   const DOOR = 12.6,
     HIGH = 6.6
   for (const s of [-1, 1]) {
-    shell(9, 9.6, 0.4, wall, s * (DOOR / 2 + 4.5), 4.8, 0)
+    shell(9, 9.6, 0.4, WHITE, s * (DOOR / 2 + 4.5), 4.8, 0)
     put(0.35, HIGH + 0.3, 0.7, BLACK, s * (DOOR / 2 + 0.1), HIGH / 2, 0.1)
   }
-  shell(DOOR, 9.6 - HIGH, 0.4, wall, 0, HIGH + (9.6 - HIGH) / 2, 0)
+  shell(DOOR, 9.6 - HIGH, 0.4, WHITE, 0, HIGH + (9.6 - HIGH) / 2, 0)
   put(31.2, 0.35, 0.7, BLACK, 0, 9.7, 0.1)
   put(DOOR + 0.9, 0.5, 0.9, BLACK, 0, HIGH + 0.2, 0.15)
   for (let x = -15.2; x <= 15.2; x += 0.8)
-    if (Math.abs(x) > DOOR / 2 + 0.5) put(0.07, 9.5, 0.06, 0x7387aa, x, 4.75, 0.22)
-    else put(0.07, 2.5, 0.06, 0x7387aa, x, HIGH + 1.7, 0.22)
+    if (Math.abs(x) > DOOR / 2 + 0.5) put(0.07, 9.5, 0.06, 0xe6e3de, x, 4.75, 0.22)
+    else put(0.07, 2.5, 0.06, 0xe6e3de, x, HIGH + 1.7, 0.22)
   for (const s of [-1, 1]) {
-    shell(0.055, HIGH, 0.06, glow, s * (DOOR / 2 - 0.03), HIGH / 2, 0.44)
-    put(0.36, 1.1, 0.36, BLUE, s * 7.6, 0.55, 2.4)
+    put(0.36, 1.1, 0.36, RED, s * 7.6, 0.55, 2.4)
     put(0.38, 0.16, 0.38, WHITE, s * 7.6, 0.75, 2.4)
     put(0.6, 0.35, 0.5, BLACK, s * 8.4, 5.4, 0.45)
   }
   const nameTex = paint(1536, 818, (g, w, h) => {
-    const blue = g.createRadialGradient(w / 2, h, 0, w / 2, h, w * 0.78)
-    blue.addColorStop(0, '#2369ed')
-    blue.addColorStop(0.65, '#103376')
-    blue.addColorStop(1, '#081833')
-    g.fillStyle = blue
+    g.fillStyle = '#ff4a1c'
     g.fillRect(0, 0, w, h)
-    g.fillStyle = '#f4f7ff'
-    const [first, last] = PROFILE.name.split(' ')
-    write(g, first, w / 2, h * 0.31, 300, w * 0.85)
-    write(g, last + '.', w / 2, h * 0.68, 300, w * 0.85)
+    g.fillStyle = '#14100e'
+    write(g, PROFILE.name.split(' ')[0].toUpperCase(), w / 2, h * 0.29, 600, w * 0.86)
+    write(g, PROFILE.name.split(' ').slice(1).join(' ').toUpperCase(), w / 2, h * 0.74, 600, w * 0.86)
     for (let y = 0; y < h; y += h / 22) {
-      g.fillStyle = 'rgba(4,10,22,.19)'
+      g.fillStyle = 'rgba(20,16,14,.22)'
       g.fillRect(0, y, w, 5)
-      g.fillStyle = 'rgba(187,218,255,.12)'
+      g.fillStyle = 'rgba(255,255,255,.14)'
       g.fillRect(0, y + 5, w, 3)
     }
   })
@@ -177,9 +171,7 @@ export function buildWarehouse(canvas, stops) {
     DOOR - 0.3,
     HIGH,
     0.12,
-    [0, 1, 2, 3]
-      .map(() => lambert(0x17479c))
-      .concat(new T.MeshBasicMaterial({ map: nameTex }), lambert(BLUE)),
+    [0, 1, 2, 3].map(() => lambert(0xc93a14)).concat(lambert(0xffffff, { map: nameTex }), lambert(RED)),
     0,
     HIGH / 2,
     -0.34,
@@ -188,21 +180,21 @@ export function buildWarehouse(canvas, stops) {
 
   /* Conveyor */
   const beltTo = END + 5
-  put(1.5, 0.1, 14 - beltTo, 0x233652, 0, 0.7, (14 + beltTo) / 2)
+  put(1.5, 0.1, 14 - beltTo, 0x3a3330, 0, 0.7, (14 + beltTo) / 2)
   for (const x of [-0.82, 0.82]) put(0.12, 0.2, 14 - beltTo, BLACK, x, 0.72, (14 + beltTo) / 2)
   for (let z = 13; z > beltTo; z -= 3) for (const x of [-0.78, 0.78]) put(0.09, 0.64, 0.09, BLACK, x, 0.32, z)
-  for (let z = 13.6; z > beltTo; z -= 0.75) put(1.46, 0.03, 0.12, 0x617798, 0, 0.76, z)
+  for (let z = 13.6; z > beltTo; z -= 0.75) put(1.46, 0.03, 0.12, 0x6d6460, 0, 0.76, z)
 
   /* The carton you follow */
   const carton = new T.Group()
   scene.add(carton)
-  box(1.15, 0.95, 1.15, BLUE, 0, 1.255, 0, carton)
-  box(1.16, 0.955, 0.16, 0xa9d7ff, 0, 1.255, 0, carton)
+  box(1.15, 0.95, 1.15, RED, 0, 1.255, 0, carton)
+  box(1.16, 0.955, 0.16, 0xffb39d, 0, 1.255, 0, carton)
   const stuck = []
   const label = paint(512, 340, (g, w, h) => {
     g.fillStyle = '#fff'
     g.fillRect(0, 0, w, h)
-    g.fillStyle = '#09142b'
+    g.fillStyle = '#14100e'
     write(g, PROFILE.name, w / 2, 62, 84, w * 0.9)
     write(g, EMAIL, w / 2, 150, 60, w * 0.9, BODY, 600)
     for (let x = 40, n = 7; x < w - 44; n = (n * 13 + 5) % 17) {
@@ -223,7 +215,7 @@ export function buildWarehouse(canvas, stops) {
   const press = new T.Group()
   press.position.set(0, 0, P)
   scene.add(press)
-  box(1.3, 0.3, 1.1, BLUE, 0, 0, 0, press)
+  box(1.3, 0.3, 1.1, RED, 0, 0, 0, press)
   box(0.3, 2.2, 0.3, 0x8d8580, 0, 1.2, 0, press)
   const sign = (s, z, y = 5.3) => {
     put(5, 1.1, 0.2, BLACK, -4.4, y, z)
@@ -240,7 +232,7 @@ export function buildWarehouse(canvas, stops) {
     )
   }
   sign('RECEIVING', P - 2.5)
-  put(3.2, 0.1, 1.3, 0x617798, -5, 1, P)
+  put(3.2, 0.1, 1.3, 0xb98f5f, -5, 1, P)
   for (const x of [-6.4, -3.6]) put(0.12, 1, 1.1, BLACK, x, 0.5, P)
   put(1.1, 0.7, 0.06, BLACK, -5.2, 1.55, P - 0.2)
   put(0.1, 0.3, 0.1, BLACK, -5.2, 1.15, P - 0.2)
@@ -254,14 +246,14 @@ export function buildWarehouse(canvas, stops) {
     [5.8, 0.6, -15.2, 1.2],
     [5.3, 1.5, -15.1, 0.8],
   ])
-    put(s, s, s, CARTONS[Math.round(s * 10) % 4], x, y, z + P + 13)
+    put(s, s, s, KRAFT[Math.round(s * 10) % 4], x, y, z + P + 13)
 
   /* Racking */
   function rack(x, z, wide, fill, levels = [1, 2.75, 4.5]) {
     for (const s of [-1, 1])
       for (const d of [-0.6, 0.6]) put(0.12, 6, 0.12, BLACK, x + d, 3, z + (s * wide) / 2)
     for (const y of levels) {
-      put(1.4, 0.1, wide, 0x304662, x, y, z)
+      put(1.4, 0.1, wide, 0x4a423e, x, y, z)
       for (const d of [-0.66, 0.66]) put(0.08, 0.2, wide, BLACK, x + d, y - 0.05, z)
     }
     levels.forEach((y, n) => {
@@ -273,7 +265,7 @@ export function buildWarehouse(canvas, stops) {
           1.05,
           h,
           s,
-          CARTONS[(k + n + Math.round(r * 9)) % 4],
+          KRAFT[(k + n + Math.round(r * 9)) % 4],
           x,
           y + 0.05 + h / 2,
           z + ((k + 0.5 - fill[n] / 2) * wide) / fill[n],
@@ -286,15 +278,15 @@ export function buildWarehouse(canvas, stops) {
     const z = bayZ[n]
     rack(-4.7, z, 5.8, [0, 0, 0])
     const boxes = items.map((s, k) => {
-      const tint = CARTONS[(k + n) % 4],
+      const tint = KRAFT[(k + n) % 4],
         plain = lambert(tint)
-      const face = new T.MeshBasicMaterial({
+      const face = lambert(0xffffff, {
         map: paint(640, 320, (c, w, h) => {
           c.fillStyle = '#' + tint.toString(16).padStart(6, '0')
           c.fillRect(0, 0, w, h)
           c.fillStyle = 'rgba(255,255,255,.3)'
           c.fillRect(0, 0, w, 26)
-          c.fillStyle = '#09142b'
+          c.fillStyle = '#14100e'
           const words = s.split(/(?<=,|and) /)
           if (words.length > 1 && s.length > 14) {
             write(c, words[0], w / 2, h * 0.36, 118, w * 0.88)
@@ -307,6 +299,7 @@ export function buildWarehouse(canvas, stops) {
       box(1.15, 1.3, 2.6, plain, -4.6, by, bz)
       const front = faceAisle(add(new T.Mesh(sheetGeo, face), -4.02, by, bz))
       front.scale.set(2.6, 1.3, 1)
+      front.receiveShadow = true
       return [face, plain, tint]
     })
     const lit = lambert(BLACK)
@@ -325,7 +318,7 @@ export function buildWarehouse(canvas, stops) {
         z,
       ),
     )
-    const strip = lambert(BLUE)
+    const strip = lambert(RED)
     const s = box(0.5, 0.02, 5.6, strip, -3.2, 0.012, z)
     s.castShadow = false
     return { boxes, lit, strip: s }
@@ -336,7 +329,7 @@ export function buildWarehouse(canvas, stops) {
   const Q = -34
   put(1.5, 0.12, 2.2, WHITE, -4.6, 1.5, Q)
   for (const s of [-1, 1]) put(1.2, 1.45, 0.12, BLACK, -4.6, 0.72, Q + s * 0.9)
-  const cartonSide = lambert(CARTONS[2]),
+  const kraft = lambert(KRAFT[2]),
     lastBox = box(
       1,
       0.95,
@@ -344,18 +337,18 @@ export function buildWarehouse(canvas, stops) {
       [
         lambert(0xffffff, {
           map: paint(400, 360, (g, w, h) => {
-            g.fillStyle = '#b3c7eb'
+            g.fillStyle = '#e0c29a'
             g.fillRect(0, 0, w, h)
-            g.fillStyle = '#09142b'
+            g.fillStyle = '#14100e'
             write(g, 'Steel', w / 2, h * 0.34, 130, w * 0.8)
             write(g, 'bottle', w / 2, h * 0.68, 130, w * 0.8)
           }),
         }),
-        cartonSide,
-        cartonSide,
-        cartonSide,
-        cartonSide,
-        cartonSide,
+        kraft,
+        kraft,
+        kraft,
+        kraft,
+        kraft,
       ],
       -4.6,
       0,
@@ -367,17 +360,17 @@ export function buildWarehouse(canvas, stops) {
   const boardAt = redraw.length
   const boardTex = paint(1100, 400, (g, w, h) => {
     const sold = soldOut
-    g.fillStyle = '#09142b'
+    g.fillStyle = '#14100e'
     g.fillRect(0, 0, w, h)
     g.textAlign = 'left'
     g.fillStyle = '#fff'
     write(g, 'Steel bottle', 50, 80, 110, 600)
     g.font = `600 52px ${BODY}`
     g.fillText(sold ? 'Order A  sold, −1' : 'Order A  asking for 1', 50, 205)
-    g.fillStyle = sold ? '#a8cfff' : '#fff'
+    g.fillStyle = sold ? '#ff8a68' : '#fff'
     g.fillText(sold ? 'Order B  refused' : 'Order B  asking for 1', 50, 285)
     g.textAlign = 'center'
-    g.fillStyle = sold ? '#77adff' : '#fff'
+    g.fillStyle = sold ? '#ff4a1c' : '#fff'
     write(g, sold ? '0' : '1', w - 180, h / 2 - 5, 330, 260)
     g.fillStyle = '#fff'
     g.font = `600 38px ${BODY}`
@@ -387,13 +380,13 @@ export function buildWarehouse(canvas, stops) {
   const gate = new T.Group()
   gate.position.set(-4.4, 0, Q - 1.05)
   scene.add(gate)
-  box(1.2, 2.6, 0.2, BLUE, 0, 0, 0, gate)
+  box(1.2, 2.6, 0.2, RED, 0, 0, 0, gate)
   faceAisle(
     sheet(
       0.95,
       0.95,
       paint(200, 200, (g) => {
-        g.fillStyle = '#09142b'
+        g.fillStyle = '#14100e'
         g.beginPath()
         g.arc(100, 100, 98, 0, 7)
         g.fill()
@@ -440,7 +433,7 @@ export function buildWarehouse(canvas, stops) {
     const hand = new T.Group()
     g.add(hand)
     box(0.75, 0.75, 0.12, dark, 0, 0, 0, hand)
-    for (const y of [-0.32, 0.32]) box(0.6, 0.1, 0.4, BLUE, 0, y, -Math.sign(z0 - Q) * 0.2, hand)
+    for (const y of [-0.32, 0.32]) box(0.6, 0.1, 0.4, RED, 0, y, -Math.sign(z0 - Q) * 0.2, hand)
     faceAisle(
       sheet(
         1.7,
@@ -448,7 +441,7 @@ export function buildWarehouse(canvas, stops) {
         paint(400, 130, (c, w, h) => {
           c.fillStyle = '#fff'
           c.fillRect(0, 0, w, h)
-          c.fillStyle = '#09142b'
+          c.fillStyle = '#14100e'
           write(c, name, w / 2, h / 2 + 6, 110, w * 0.9)
         }),
         0.72,
@@ -480,7 +473,7 @@ export function buildWarehouse(canvas, stops) {
     ZW = 9.6,
     stages = ['Wake', 'REM', 'N1', 'N2', 'N3'],
     lev = (n) => 5.35 - n * 1
-  shell(0.2, 6.2, 12.6, new T.MeshBasicMaterial({ color: 0x0c2043 }), -6.3, 3.3, N + 0.5)
+  shell(0.2, 6.2, 12.6, new T.MeshBasicMaterial({ color: 0x23307a }), -6.3, 3.3, N + 0.5)
   const route = [
     [0, 0],
     [40, 2],
@@ -502,8 +495,8 @@ export function buildWarehouse(canvas, stops) {
   const zAt = (x) => N + ZW / 2 - 1 - (x / 600) * (ZW - 1),
     segs = [],
     white = new T.MeshBasicMaterial({ color: 0xffffff }),
-    hot = new T.MeshBasicMaterial({ color: BLUE })
-  const faint = new T.MeshBasicMaterial({ color: 0x23477b })
+    hot = new T.MeshBasicMaterial({ color: RED })
+  const faint = new T.MeshBasicMaterial({ color: 0x4552a5 })
   stages.forEach((s, n) => {
     const l = new T.Mesh(cube, faint)
     l.scale.set(0.02, 0.03, ZW - 1)
@@ -555,13 +548,13 @@ export function buildWarehouse(canvas, stops) {
 
   /* Pedestrian detector */
   const D = -50.5
-  put(0.2, 5.4, 15, 0x6883ab, -8.6, 2.8, D)
-  put(5.6, 0.02, 14, 0x28364f, -5, 0.012, D)
+  put(0.2, 5.4, 15, 0xe3ddd5, -8.6, 2.8, D)
+  put(5.6, 0.02, 14, 0x5d5652, -5, 0.012, D)
   for (let z = D - 6.3; z < D + 7; z += 1.4) put(5, 0.012, 0.7, WHITE, -5, 0.026, z)
   const tag = paint(320, 80, (g, w, h) => {
-    g.fillStyle = '#77adff'
+    g.fillStyle = '#ff4a1c'
     g.fillRect(0, 0, w, h)
-    g.fillStyle = '#09142b'
+    g.fillStyle = '#14100e'
     write(g, 'person', w / 2, h / 2 + 2, 74, w * 0.9)
   })
   const skin = [0x8d5a3b, 0xc98f67, 0x6e4530, 0xe0ae86, 0xa56f4b],
@@ -632,7 +625,7 @@ export function buildWarehouse(canvas, stops) {
     CODE = -149,
     SCHOOL = -163,
     CERT = -177
-  const plaque = (z, text, y = 5.5, width = 7, color = '#09142b') => {
+  const plaque = (z, text, y = 5.5, width = 7, color = '#14100e') => {
     const texture = paint(1024, 180, (g, w, h) => {
       g.fillStyle = color
       g.fillRect(0, 0, w, h)
@@ -645,7 +638,7 @@ export function buildWarehouse(canvas, stops) {
   put(5, 0.3, 11, BLACK, -5, 0.3, LOAN)
   put(3.2, 2.8, 3.8, WHITE, -5, 1.85, LOAN + 2.35)
   for (const side of [-1, 1]) {
-    const slope = box(3.7, 0.22, 3, BLUE, -5, 4.05, LOAN + 2.35 + side * 1.14)
+    const slope = box(3.7, 0.22, 3, RED, -5, 4.05, LOAN + 2.35 + side * 1.14)
     slope.rotation.x = side * 0.62
   }
   put(0.15, 1.9, 1, BLACK, -3.36, 1.4, LOAN + 3.15)
@@ -653,21 +646,21 @@ export function buildWarehouse(canvas, stops) {
   put(0.2, 1.1, 0.06, WHITE, -3.27, 2.05, LOAN + 1.44)
   put(0.2, 0.06, 1.3, WHITE, -3.27, 2.05, LOAN + 1.44)
   const bars = Array.from({ length: 8 }, (_, n) =>
-    box(1.45, 1, 0.4, n === 7 ? BLUE : 0x7d9bcd, -4.5, 1, LOAN - 0.95 - n * 0.52),
+    box(1.45, 1, 0.4, n === 7 ? RED : 0x247579, -4.5, 1, LOAN - 0.95 - n * 0.52),
   )
   plaque(LOAN, 'HOME LOAN  /  EMI', 6)
   // Filing drawers slide outward as a student record is selected.
   const drawers = []
   for (let k = 0; k < 3; k++) {
     const z = RECORDS + (1 - k) * 2.75
-    put(2.24, 4.3, 2.7, 0x23395a, -5.6, 2.2, z)
+    put(2.24, 4.3, 2.7, 0x393c54, -5.6, 2.2, z)
     for (let j = 0; j < 4; j++) {
       const drawer = new T.Group()
       drawer.position.set(-5.6, 0.66 + j * 1.03, z)
       scene.add(drawer)
-      box(2.4, 0.94, 2.56, j === 2 ? BLUE : 0xebeaf6, 0, 0, 0, drawer)
+      box(2.4, 0.94, 2.56, j === 2 ? RED : 0xebeaf6, 0, 0, 0, drawer)
       box(0.18, 0.15, 0.78, BLACK, 1.24, 0, 0, drawer)
-      for (let f = 0; f < 4; f++) box(0.06, 0.7, 2, 0x91b9ff, -0.6 + f * 0.4, 0.22, 0, drawer)
+      for (let f = 0; f < 4; f++) box(0.06, 0.7, 2, 0xf5c478, -0.6 + f * 0.4, 0.22, 0, drawer)
       drawers.push(drawer)
     }
   }
@@ -678,11 +671,11 @@ export function buildWarehouse(canvas, stops) {
     put(0.5, 2.35, 3.14, BLACK, -5, 3.15, z)
     put(0.5, 1.5, 0.36, BLACK, -5, 1.3, z)
     put(2, 0.15, 2.3, BLACK, -5, 0.65, z)
-    put(3, 0.4, 3.3, 0xb3c7eb, -5, 0.38, z)
+    put(3, 0.4, 3.3, 0xe0c29a, -5, 0.38, z)
     const screen = paint(512, 332, (ctx, w, h) => {
       ctx.fillStyle = '#14233e'
       ctx.fillRect(0, 0, w, h)
-      ctx.fillStyle = '#77adff'
+      ctx.fillStyle = '#ff7543'
       write(ctx, '</>', w / 2, 110, 150, 400)
       ctx.fillStyle = '#fff'
       write(ctx, name, w / 2, 248, 88, 450)
@@ -693,11 +686,11 @@ export function buildWarehouse(canvas, stops) {
   scene.add(cap)
   cap.position.set(-4.8, 3.8, SCHOOL)
   add(new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 1.1, 32), lambert(BLACK)), 0, -0.6, 0, cap)
-  const tile = box(4, 0.18, 4, 0x4664a6, 0, 0, 0, cap)
+  const tile = box(4, 0.18, 4, 0x303143, 0, 0, 0, cap)
   tile.rotation.y = Math.PI / 4
-  box(0.065, 0.065, 2.4, BLUE, 0, 0.16, 1.2, cap)
-  box(0.065, 1.6, 0.065, BLUE, 0, -0.63, 2.4, cap)
-  box(0.2, 0.56, 0.2, BLUE, 0, -1.5, 2.4, cap)
+  box(0.065, 0.065, 2.4, RED, 0, 0.16, 1.2, cap)
+  box(0.065, 1.6, 0.065, RED, 0, -0.63, 2.4, cap)
+  box(0.2, 0.56, 0.2, RED, 0, -1.5, 2.4, cap)
   plaque(SCHOOL, 'CLASS OF ' + EDUCATION.year, 1.2, 6)
   if (CERTIFICATIONS.length) {
     put(0.25, 5, 7, BLACK, -5.3, 3, CERT)
@@ -710,25 +703,25 @@ export function buildWarehouse(canvas, stops) {
   const DW = 8,
     DH = 5.4
   for (const s of [-1, 1]) {
-    shell(5.5, 9, 0.4, wall, s * (DW / 2 + 2.75), 4.5, END)
+    shell(5.5, 9, 0.4, WHITE, s * (DW / 2 + 2.75), 4.5, END)
     put(0.3, DH, 0.6, BLACK, s * (DW / 2 + 0.1), DH / 2, END + 0.1)
   }
-  shell(DW, 9 - DH, 0.4, wall, 0, DH + (9 - DH) / 2, END)
+  shell(DW, 9 - DH, 0.4, WHITE, 0, DH + (9 - DH) / 2, END)
   put(DW + 0.8, 0.4, 0.8, BLACK, 0, DH + 0.15, END + 0.1)
   sheet(
     6,
     1,
     paint(1200, 200, (g, w, h) => {
-      g.fillStyle = '#09142b'
+      g.fillStyle = '#14100e'
       write(g, 'DISPATCH', w / 2, h / 2 + 8, 190, w * 0.9)
     }),
     0,
     DH + 1.5,
     END + 0.22,
   )
-  const exit = box(DW, DH, 0.1, 0x8096ba, 0, DH / 2, END + 0.3)
+  const exit = box(DW, DH, 0.1, 0xd5d0ca, 0, DH / 2, END + 0.3)
   exit.castShadow = false
-  put(3.6, 3.6, 0.1, 0x101c2d, 0, 2.5, END - 9)
+  put(3.6, 3.6, 0.1, 0x2b2522, 0, 2.5, END - 9)
   put(4, 0.25, 9, BLACK, 0, 0.62, END - 13)
   for (const s of [-1, 1]) {
     put(0.2, 3.9, 9, WHITE, s * 1.9, 2.6, END - 9.5)
@@ -852,7 +845,7 @@ export function buildWarehouse(canvas, stops) {
     const b = stops[i] === 'skills' ? Math.round(t * (bays.length - 1)) : -1
     bays.forEach((y, n) => {
       const on = n == b
-      y.lit.color.set(on ? 0x175cf0 : BLACK)
+      y.lit.color.set(on ? 0xc2320b : BLACK)
       y.strip.visible = on
       y.boxes.forEach(([face, plain, c]) => {
         face.color.setScalar(on ? 1 : 0.8)
@@ -910,14 +903,10 @@ export function buildWarehouse(canvas, stops) {
   }
   function light() {
     const n = Math.max(dark ? 0.7 : 0, ramp(12, 5, Math.abs(pos.z - N)))
-    air.lerpColors(day, night, dark ? 1 : n)
-    scene.fog.color.copy(air)
-    wall.color.setHex(dark ? 0x253957 : WHITE)
-    ground.material.color.setHex(dark ? 0x1d2b43 : 0xa9bbd4)
-    floor.material.color.setHex(dark ? 0x293e60 : 0xc5d6ed)
+    air.lerpColors(day, night, n)
     hemi.intensity = mix(2.5, 0.8, n)
     sun.intensity = mix(2.7, 0.4, n)
-    glow.color.setHex(dark ? 0x66afff : 0x1f61ea)
+    glow.color.setHex(0xffffff).lerp(night, n * 0.8)
     const z = Math.round((pos.z - 5) * 2) / 2
     sun.position.set(9, 17, z + 13)
     sun.target.position.set(-1, 0, z)

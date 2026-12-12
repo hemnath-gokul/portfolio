@@ -24,7 +24,6 @@ export function useWalkthrough() {
     reduced.matches || localStorage.getItem('view') === 'flat' ? 'flat' : 'walk',
   )
   const [current, setCurrent] = useState('home')
-  const [atHero, setAtHero] = useState(true)
   const [skill, setSkill] = useState(0)
   const walk = mode === 'walk'
   const resumeAt = useRef(null)
@@ -48,8 +47,6 @@ export function useWalkthrough() {
     const canvas = document.querySelector('#scene')
     const poster = document.querySelector('.poster')
     const rail = document.querySelector('.rail')
-    const intro = stops[0].querySelector('.panel')
-    const entry = document.getElementById('warehouse')
     let world,
       route,
       frame = 0,
@@ -70,7 +67,6 @@ export function useWalkthrough() {
       frame = 0
       const y = window.scrollY
       const end = document.documentElement.scrollHeight - innerHeight
-      setAtHero(y < intro.offsetHeight - 80)
       if (!walk) {
         const lastVisible = stops.findLast((el) => el.getBoundingClientRect().top <= innerHeight * 0.32)
         setCurrent(y >= end - 1 ? 'contact' : lastVisible?.id || 'home')
@@ -107,10 +103,7 @@ export function useWalkthrough() {
           start: el.getBoundingClientRect().top + scrollY,
           hold: Math.max(el.offsetHeight - h, 1),
         }))
-        // Finish scrolling past the portrait before opening the warehouse shutter.
-        route[0] = { start: intro.offsetHeight, hold: Math.max(1, entry.offsetHeight - h) }
-        const views = stops.map((el, i) => {
-          if (i === 0) return { x: w / 2, y: h / 2 + 24, w, h: h - 66 }
+        const views = stops.map((el) => {
           const panel = el.querySelector('.panel')
           const rect = panel.getBoundingClientRect()
           const top = 94,
@@ -156,8 +149,13 @@ export function useWalkthrough() {
         })
         .catch(fallback)
     }
-    // Load the tour on scroll or deep links, leaving the portrait independent of WebGL.
-    if (scrollY > 0) start()
+    // Avoid compiling WebGL shaders before a visitor starts the tour.
+    if (walk) {
+      for (const event of ['wheel', 'pointerdown', 'pointermove', 'keydown', 'touchstart']) {
+        window.addEventListener(event, start, { once: true, passive: true, signal })
+      }
+      if (scrollY > 0) start()
+    }
     return () => {
       disposed = true
       abort.abort()
@@ -169,5 +167,5 @@ export function useWalkthrough() {
     }
   }, [walk])
 
-  return { mode, current, atHero, skill, toggle }
+  return { mode, current, skill, toggle }
 }
