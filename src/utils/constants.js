@@ -30,6 +30,10 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hemnathcs/', text: 'linkedin.com/in/hemnathcs' },
 ]
 
+export const CERTIFICATIONS = [
+  // TODO: Add verified entries as { title, url }.
+]
+
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'projects', label: 'Projects' },
@@ -37,6 +41,7 @@ export const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'coding', label: 'Profiles' },
   { id: 'education', label: 'Education' },
+  ...(CERTIFICATIONS.length ? [{ id: 'certifications', label: 'Certifications' }] : []),
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -119,14 +124,9 @@ export function isWebLink(url) {
   return /^https?:\/\//i.test(url) && URL.canParse(url)
 }
 
-export const CODING_STATS = [
-  { label: 'LeetCode Problems', value: '250+' },
-  { label: 'HackerRank Badges', value: '6' },
-  { label: 'Weekly Practice', value: '5 days' },
-]
-
-export const ACHIEVEMENTS = [
-  'Solved 250+ DSA problems across coding platforms.',
-  'Completed Java and DBMS certification coursework.',
-  'Consistently practiced placement-focused coding rounds.',
+export const PROFILES = [
+  // TODO: Fill in public profile URLs and verified values.
+  { name: 'LeetCode', description: 'Data structures and algorithms', url: '', value: '' },
+  { name: 'HackerRank', description: 'Programming challenges', url: '', value: '' },
+  { name: 'GitHub', description: 'Source code and project repositories', url: GITHUB, value: '' },
 ]
