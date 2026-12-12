@@ -1,15 +1,13 @@
-import ProjectCard from '../components/ProjectCard'
-import SectionWrapper from '../components/SectionWrapper'
 import { PROJECTS, PROJECTS_INTRO } from '../utils/constants'
+import ProjectCard from '../components/ProjectCard'
 
-export default function ProjectsSection() {
-  return (
-    <SectionWrapper id="projects">
-      <h2>Projects</h2>
-      <p className="mt-2 mb-8">{PROJECTS_INTRO}</p>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-        {PROJECTS.map(project => <ProjectCard key={project.title} {...project} />)}
-      </div>
-    </SectionWrapper>
-  )
+export default function ProjectsSection({walk}){
+  return <section id="projects" aria-labelledby="project-title">
+    <div className={walk?'sr-only':'project-heading'}>
+      <h2 id="project-title">Projects</h2><p>{PROJECTS_INTRO}</p>
+    </div>
+    <div className="project-list">
+      {PROJECTS.map(project=><ProjectCard key={project.id} project={project} walk={walk}/>)}
+    </div>
+  </section>
 }

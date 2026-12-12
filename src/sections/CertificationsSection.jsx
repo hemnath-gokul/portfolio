@@ -7,12 +7,12 @@ export default function CertificationsSection() {
   return (
     <SectionWrapper id="certifications">
       <h2>Certifications</h2>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+      <ul className="grid gap-4">
         {CERTIFICATIONS.map(({ title, url }) => (
           <li key={title}>
             <h3>{title}</h3>
             {isWebLink(url) && (
-              <a className="inline-link mt-3" href={url} aria-label={'View credential for ' + title}>
+              <a className="link" href={url} aria-label={'View credential for ' + title}>
                 View credential <Icon name="external" size={16} />
               </a>
             )}

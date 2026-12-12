@@ -653,7 +653,7 @@ export function buildWarehouse(canvas, stops) {
   const drawers = []
   for (let k = 0; k < 3; k++) {
     const z = RECORDS + (1 - k) * 2.75
-    put(2.4, 4.3, 2.7, 0x393c54, -5.6, 2.2, z)
+    put(2.24, 4.3, 2.7, 0x393c54, -5.6, 2.2, z)
     for (let j = 0; j < 4; j++) {
       const drawer = new T.Group()
       drawer.position.set(-5.6, 0.66 + j * 1.03, z)
@@ -762,7 +762,7 @@ export function buildWarehouse(canvas, stops) {
     loan: station(LOAN),
     student: station(RECORDS),
     about: key([4.2, 3.5, P + 6.8], [-1, 1.9, P], [3.9, 3.1, P + 5.6], [-1, 1.8, P - 1]),
-    skills: key([3.6, 3.1, bayZ[0]], [-4.7, 3.1, bayZ[0]], [3.6, 3.1, bayZ.at(-1)], [-4.7, 3.1, bayZ.at(-1)]),
+    skills: key([4.8, 3.6, bayZ[0]], [-4.7, 3.6, bayZ[0]], [4.8, 3.6, bayZ.at(-1)], [-4.7, 3.6, bayZ.at(-1)]),
     coding: station(CODE, 2.5),
     education: station(SCHOOL, 3.25),
     certifications: station(CERT),
@@ -786,6 +786,12 @@ export function buildWarehouse(canvas, stops) {
 
   function pose({ i, t, u }) {
     const a = R[i]
+    // Pause in front of each labelled shelf before travelling to the next.
+    if (stops[i] === 'skills') {
+      const slot = t * (bays.length - 1)
+      const start = Math.floor(slot)
+      t = (start + ramp(.25,.75,slot-start)) / (bays.length-1)
+    }
     pos.lerpVectors(a[0], a[2], t)
     look.lerpVectors(a[1], a[3], t)
     let f = frames[i],
@@ -801,7 +807,7 @@ export function buildWarehouse(canvas, stops) {
     }
     /* Field of view wide enough for the part of the screen the panel leaves free */
     const half = Math.max((0.56 * H) / f.w, (0.4 * H) / f.h)
-    cam.fov = Math.min(112, (2 * Math.atan(half) * 180) / Math.PI)
+    cam.fov = Math.min(130, (2 * Math.atan(half) * 180) / Math.PI)
     cam.aspect = W / H
     cam.setViewOffset(W, H, W / 2 - f.x, H / 2 - f.y, W, H)
     cam.position.copy(pos)
