@@ -1,22 +1,14 @@
 import ProjectCard from '../components/ProjectCard'
-import SectionHeading from '../components/SectionHeading'
 import SectionWrapper from '../components/SectionWrapper'
 import { PROJECTS } from '../utils/constants'
 
 export default function ProjectsSection() {
   return (
     <SectionWrapper id="projects">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Work that demonstrates my growth"
-          description="Selected projects aligned with software engineering and problem-solving."
-        />
-        <div className="grid gap-5 md:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.title} {...project} />
-          ))}
-        </div>
+      <h2>Projects</h2>
+      <p className="mt-2 mb-8">Personal and academic projects in full-stack development and AI/ML.</p>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        {PROJECTS.map(project => <ProjectCard key={project.title} {...project} />)}
       </div>
     </SectionWrapper>
   )

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#0a1849"/><stop offset=".6" stop-color="#192c82"/><stop offset="1" stop-color="#48349e"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#907cff"/><stop offset=".42" stop-color="#6afffb"/><stop offset=".7" stop-color="#46c3ff"/><stop offset="1" stop-color="#dc96ff"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#98b5ff" opacity=".26"/>
+    </pattern>
+    <filter id="glow" x="-30%" width="160%" y="-80%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <path id="wave" d="M-5 339l28 -9 16 26 18 -53 11 15 12 -2 10 42 10 -86 10 108 13 -88 16 49 12 -6 11 19 14 -34 20 9 18 -13 14 33 12 -42 7 21 8 -15 13 38 12 -64 9 54 9 -39 11 55 13 -30 14 12 13 -31 12 13 11 -28 9 67 11 -138 14 206 10 -158 16 88 14 -43 11 22 12 -10 14 24 11 -39 12 31 12 -52 12 64 10 -22 13 24 16 -12 15 8 13 -30 10 45 14 -47 13 39 12 -21 15 20 10 -64 15 101 9 -68 10 41 15 -13 16 21 11 -30 14 14 9 -50 13 75 15 -48 12 26 12 -15 10 23 15 -37 16 33 18 -17 17 29 15 -39 10 17 19 -12 20 23 16 -27 14 14 21 -6"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v540H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v540H0z"/>
+  <g fill="#effbff">
+    <path d="M121 75a57 57 0 1 0 62 75 61 61 0 0 1-62-75"/>
+    <path d="M163 77l5 16 16 5-16 5-5 16-5-16-16-5 16-5zM745 112l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM843 59l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <text x="213" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-2">SleepSense <tspan fill="#8cecff">AI</tspan></text>
+  </g>
+  <g fill="none" stroke="url(#line)" stroke-linejoin="round">
+    <use href="#wave" stroke-width="13" filter="url(#glow)"/>
+    <use href="#wave" stroke-width="5"/>
+    <path d="M0 452h110v24h96v-24h80v-19h54v19h128v24h69v-24h43v-19h110v43h88v-24h130v-19h60" opacity=".7" stroke-width="4"/>
+  </g>
+</svg>

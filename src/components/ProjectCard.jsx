@@ -1,34 +1,35 @@
-import { motion } from 'framer-motion'
+import Icon from './Icon'
+import { isWebLink } from '../utils/constants'
 
-const MotionArticle = motion.article
-
-export default function ProjectCard({ title, description, stack, github }) {
+export default function ProjectCard({ title, description, stack, github, live, image, alt, featured, dashboard }) {
+  const actions = [['View on GitHub', github], ['Live Demo', live]].filter(([, url]) => isWebLink(url))
   return (
-    <MotionArticle
-      whileHover={{ y: -8 }}
-      transition={{ duration: 0.2 }}
-      className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
-    >
-      <h3 className="text-xl font-semibold text-[var(--text-strong)]">{title}</h3>
-      <p className="mt-3 flex-1 text-[var(--text)]">{description}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {stack.map((item) => (
-          <span
-            key={item}
-            className="rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs font-medium text-[var(--primary)]"
-          >
-            {item}
-          </span>
-        ))}
+    <article className={`project flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] ${featured ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
+      <div className={`aspect-video overflow-hidden ${dashboard ? 'dashboard' : ''}`}>
+        <img src={image} alt={alt} width="960" height="540" loading="lazy" decoding="async"
+          className="h-full w-full object-cover object-top" />
       </div>
-      <a
-        href={github}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-6 inline-flex w-fit items-center rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-strong)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
-      >
-        View on GitHub
-      </a>
-    </MotionArticle>
+      <div className="flex grow flex-col p-5 sm:p-6">
+        {featured && (
+          <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)]">
+            <Icon name="star" size={16} /> Featured
+          </div>
+        )}
+        <h3 className={featured ? 'sm:text-2xl' : ''}>{title}</h3>
+        <p className="mt-3 leading-relaxed">{description.join(' ')}</p>
+        <ul className="mt-5 mb-auto flex flex-wrap gap-2">
+          {stack.map(item => <li className="tag" key={item}>{item}</li>)}
+        </ul>
+        {actions.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--border)] pt-4">
+            {actions.map(([label, url]) => (
+              <a key={label} href={url} aria-label={label + ' — ' + title} target="_blank" rel="noreferrer" className="inline-link">
+                {label} <Icon name="external" size={16} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
   )
 }

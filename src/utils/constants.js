@@ -1,3 +1,9 @@
+import sleep from '../assets/projects/sleep.svg'
+import inventory from '../assets/projects/inventory.webp'
+import pedestrians from '../assets/projects/pedestrians.webp'
+import loan from '../assets/projects/loan.svg'
+import student from '../assets/projects/student.svg'
+
 export const EDUCATION = {
   degree: 'B.E. in Computer Science and Engineering',
   institute: 'Sathyabama Institute of Science and Technology, Chennai',
@@ -45,20 +51,73 @@ export const SKILLS = [
 
 export const PROJECTS = [
   {
-    title: 'Deep Learning EEG Sleep Stage Classification System',
-    description:
-      'Built a deep learning pipeline to classify sleep stages from EEG signals with preprocessing, feature extraction, and sequence modeling.',
-    stack: ['Python', 'TensorFlow', 'NumPy', 'Signal Processing'],
-    github: 'https://github.com/hemnath-gokul/eeg-sleep-stage-classification',
+    title: 'SleepSense AI',
+    description: [
+      'Classifies sleep stages from EEG signals using a CNN-LSTM model.',
+      'Turns predictions into readable sleep reports with Gemini.',
+    ],
+    stack: ['PyTorch', 'CNN-LSTM', 'FastAPI', 'React', 'Node.js', 'MongoDB', 'Gemini', 'Docker Compose'],
+    github: GITHUB + '/SleepSense_AI',
+    image: sleep,
+    alt: 'Illustration of an EEG signal and a sleep-stage chart',
+    featured: true,
   },
   {
-    title: 'Java DSA Problem Tracker',
-    description:
-      'Developed a Java-based console application to practice, tag, and track DSA problems by topic, difficulty, and revision status.',
-    stack: ['Java', 'OOP', 'Collections', 'File Handling'],
-    github: 'https://github.com/hemnath-gokul/java-dsa-problem-tracker',
+    title: 'Inventory & Order Management System',
+    description: [
+      'Combines role-based login, low-stock alerts and a sales dashboard for tracking orders.',
+      'Built with feature branches, pull requests and CI checks.',
+    ],
+    stack: ['Java', 'Spring Boot', 'MySQL', 'Spring Data JPA', 'Spring Security', 'React', 'GitHub Actions'],
+    github: GITHUB + '/inventory-order-management',
+    live: 'https://inventory-order-management-system-ashen-two.vercel.app',
+    image: inventory,
+    alt: 'StockLedger dashboard showing sales, orders, low stock and revenue trends',
+    featured: true,
+    dashboard: true,
+  },
+  {
+    title: 'Pedestrian Detection',
+    description: [
+      'Detects pedestrians in street images using HOG features and a linear classifier.',
+      'Compares the predicted boxes with OpenCV detections.',
+    ],
+    stack: ['Python', 'OpenCV', 'HOG', 'SVM'],
+    github: GITHUB + '/hog-pedestrian-detection',
+    image: pedestrians,
+    alt: 'Street photographs with bounding boxes comparing predicted and labelled pedestrians',
+    featured: false,
+  },
+  {
+    title: 'Home Loan EMI Calculator',
+    description: [
+      'Estimates monthly repayments from the loan amount, interest rate and term.',
+      'Lets borrowers compare repayment options in a React app hosted on Vercel.',
+    ],
+    stack: ['React', 'Vercel'],
+    github: '', // TODO: Public repository URL
+    live: '', // TODO: Vercel deployment URL
+    image: loan,
+    alt: 'Illustration of a house and a rupee calculator',
+    featured: false,
+  },
+  {
+    title: 'Student Management System',
+    description: [
+      'Manages student records through Spring Boot REST APIs.',
+      'Stores records in SQL so they can be retrieved and updated.',
+    ],
+    stack: ['Java', 'Spring Boot', 'REST APIs', 'SQL'],
+    github: '', // TODO: Public repository URL
+    image: student,
+    alt: 'Illustration of student records in a table',
+    featured: false,
   },
 ]
+
+export function isWebLink(url) {
+  return /^https?:\/\//i.test(url) && URL.canParse(url)
+}
 
 export const CODING_STATS = [
   { label: 'LeetCode Problems', value: '250+' },
