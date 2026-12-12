@@ -27,7 +27,7 @@ export default function App() {
   const action = index === 0 ? 'First project' : next.id === 'home' ? 'Back to top' : 'Next'
   return (
     <MotionConfig reducedMotion="user">
-      <div data-intro={atHero} className={walk ? 'walk' : 'flat'}>
+      <div className={walk ? 'walk' : 'flat'}>
         <a className="skip" href="#main">
           Skip to content
         </a>
