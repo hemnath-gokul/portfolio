@@ -46,34 +46,66 @@ function ContactForm() {
     <form onSubmit={send}>
       <fieldset className="grid gap-4" disabled={sending}>
         <legend className="sr-only">Send a message</legend>
-        <label>Name<input name="name" autoComplete="name" required /></label>
-        <label>Email<input type="email" name="email" autoComplete="email" required /></label>
-        <label>Message<textarea rows={4} name="message" required /></label>
+        <label>
+          Name
+          <input name="name" autoComplete="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
+        <label>
+          Message
+          <textarea rows={4} name="message" required />
+        </label>
         <button type="submit" className="button primary justify-self-start">
           {sending ? 'Sending…' : 'Send message'} <Icon name="arrow" size={18} />
         </button>
       </fieldset>
-      <p role="status" aria-live="polite" className="mt-3 min-h-6">{CONTACT.messages[status]}</p>
+      <p role="status" aria-live="polite" className="mt-3 min-h-6">
+        {CONTACT.messages[status]}
+      </p>
     </form>
   )
 }
 
 export default function ContactSection() {
-  const dialog=useRef(null)
+  const dialog = useRef(null)
   return (
     <SectionWrapper id="contact">
       <h2>{CONTACT.heading}</h2>
       <p>{CONTACT.invitation}</p>
       <ul className="social">
-        {SOCIALS.map(({label,href,text})=><li key={label}><a href={href}>{text}<Icon name={label==='Email'?'mail':'external'} size={18}/></a></li>)}
+        {SOCIALS.map(({ label, href, text }) => (
+          <li key={label}>
+            <a href={href}>
+              {text}
+              <Icon name={label === 'Email' ? 'mail' : 'external'} size={18} />
+            </a>
+          </li>
+        ))}
       </ul>
-      {formId&&<>
-        <button type="button" className="button primary" onClick={()=>dialog.current.showModal()}>Send a message <Icon name="mail"/></button>
-        <dialog ref={dialog} aria-label="Send a message">
-          <div className="dialog-head"><strong>Send a message</strong><button type="button" className="icon-button" aria-label="Close form" onClick={()=>dialog.current.close()}><Icon name="close"/></button></div>
-          <ContactForm/>
-        </dialog>
-      </>}
+      {formId && (
+        <>
+          <button type="button" className="button primary" onClick={() => dialog.current.showModal()}>
+            Send a message <Icon name="mail" />
+          </button>
+          <dialog ref={dialog} aria-label="Send a message">
+            <div className="dialog-head">
+              <strong>Send a message</strong>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Close form"
+                onClick={() => dialog.current.close()}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+            <ContactForm />
+          </dialog>
+        </>
+      )}
     </SectionWrapper>
   )
 }
