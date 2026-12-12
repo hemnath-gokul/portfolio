@@ -768,14 +768,14 @@ export function buildWarehouse(canvas, stops) {
     certifications: station(CERT),
     contact: key([2.7, 2.9, END + 11.6], [0, 1.9, END + 4.5], [1.9, 2.5, END + 10.2], [0, 1.9, END + 4.5]),
   }
-  const R = stops.map((id) => shots[id])
+  const R = stops.map((id) => shots[id] ?? shots.inventory)
   function parcelZ(i, t) {
     const id = stops[i]
     if (id === 'home') return mix(8.2, -1, ramp(0.35, 1, t))
     if (id === 'about') return mix(P + 4.5, P, ramp(0, 0.4, t)) - 2 * ramp(0.72, 1, t)
     if (id === 'skills') return mix(bayZ[0], bayZ.at(-1), t) - 1.6
     if (id === 'contact') return END + mix(7.5, 6.4, t)
-    return shots[id][1].z + mix(3.5, -3.5, t)
+    return R[i][1].z + mix(3.5, -3.5, t)
   }
   const pos = V(0, 0, 0),
     look = V(0, 0, 0)
@@ -790,7 +790,7 @@ export function buildWarehouse(canvas, stops) {
     if (stops[i] === 'skills') {
       const slot = t * (bays.length - 1)
       const start = Math.floor(slot)
-      t = (start + ramp(.25,.75,slot-start)) / (bays.length-1)
+      t = (start + ramp(0.25, 0.75, slot - start)) / (bays.length - 1)
     }
     pos.lerpVectors(a[0], a[2], t)
     look.lerpVectors(a[1], a[3], t)
@@ -944,9 +944,6 @@ export function buildWarehouse(canvas, stops) {
         gl.setPixelRatio(ratio)
         gl.setSize(W, H, false)
       }
-    },
-    letter() {
-      redraw.forEach((f) => f())
     },
   }
   return api

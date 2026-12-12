@@ -17,7 +17,13 @@ export const PROFILE = {
   status: EDUCATION.year + ' graduate | Fresher | Open to Software Engineer roles',
   summary: 'B.E. CSE from ' + EDUCATION.institute + '.',
   about: [
-    'I graduated from ' + EDUCATION.institute + ', in ' + EDUCATION.year + ' with a ' + EDUCATION.degree + '. I’m a fresher looking for my first Software Engineer role.',
+    'I graduated from ' +
+      EDUCATION.institute +
+      ', in ' +
+      EDUCATION.year +
+      ' with a ' +
+      EDUCATION.degree +
+      '. I’m a fresher looking for my first Software Engineer role.',
     'I build full-stack applications with Java, Spring Boot and React. In my AI/ML projects, I use Python to turn EEG recordings into sleep-stage reports and detect pedestrians in images.',
   ],
 }
@@ -47,7 +53,10 @@ export const NAV_LINKS = [
 
 export const SKILLS = [
   { category: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
-  { category: 'Backend', items: ['Spring Boot', 'Spring Data JPA', 'Spring Security', 'REST APIs', 'FastAPI', 'Node/Express'] },
+  {
+    category: 'Backend',
+    items: ['Spring Boot', 'Spring Data JPA', 'Spring Security', 'REST APIs', 'FastAPI', 'Node/Express'],
+  },
   { category: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS'] },
   { category: 'AI/ML', items: ['PyTorch', 'TensorFlow', 'OpenCV', 'CNN-LSTM'] },
   { category: 'Databases', items: ['MySQL', 'MongoDB'] },
