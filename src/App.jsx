@@ -12,9 +12,10 @@ import ProjectsSection from './sections/ProjectsSection'
 import SkillsSection from './sections/SkillsSection'
 import { NAV_LINKS } from './utils/constants'
 
+const sectionIds = NAV_LINKS.map(link => link.id)
+
 function App() {
   const { theme, toggleTheme } = useTheme()
-  const sectionIds = NAV_LINKS.map((link) => link.id)
   const activeSection = useActiveSection(sectionIds)
 
   return (
