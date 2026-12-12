@@ -1,41 +1,47 @@
-import { MotionConfig } from 'framer-motion'
+import {MotionConfig} from 'framer-motion'
 import Navbar from './components/Navbar'
-import { useActiveSection } from './hooks/useActiveSection'
-import { useTheme } from './hooks/useTheme'
-import AboutSection from './sections/AboutSection'
-import CertificationsSection from './sections/CertificationsSection'
-import CodingSection from './sections/CodingSection'
-import ContactSection from './sections/ContactSection'
-import EducationSection from './sections/EducationSection'
-import FooterSection from './sections/FooterSection'
+import {useTheme} from './hooks/useTheme'
+import {useWalkthrough} from './warehouse/useWalkthrough'
 import HeroSection from './sections/HeroSection'
 import ProjectsSection from './sections/ProjectsSection'
+import AboutSection from './sections/AboutSection'
 import SkillsSection from './sections/SkillsSection'
-import { NAV_LINKS } from './utils/constants'
+import CodingSection from './sections/CodingSection'
+import EducationSection from './sections/EducationSection'
+import CertificationsSection from './sections/CertificationsSection'
+import ContactSection from './sections/ContactSection'
+import Icon from './components/Icon'
+import {NAV_LINKS,PROJECTS} from './utils/constants'
 
-const sectionIds = NAV_LINKS.map(link => link.id)
+const stops=NAV_LINKS.flatMap(link=>link.id==='projects'?PROJECTS.map(({id,title})=>({id,label:title})):link)
 
-function App() {
-  const { theme, toggleTheme } = useTheme()
-  const activeSection = useActiveSection(sectionIds)
-
-  return (
-    <MotionConfig reducedMotion="user">
+export default function App(){
+  const {theme,toggleTheme}=useTheme()
+  const {mode,current,skill,toggle}=useWalkthrough()
+  const walk=mode==='walk'
+  const index=stops.findIndex(item=>item.id===current)
+  const next=stops[index+1]||stops[0]
+  const previous=stops[index-1]
+  const action=index===0?'Enter warehouse':next.id==='home'?'Back to top':'Next'
+  return <MotionConfig reducedMotion="user">
+    <div className={walk?'walk':'flat'}>
       <a className="skip" href="#main">Skip to content</a>
-      <Navbar links={NAV_LINKS} activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar current={current} mode={mode} toggle={toggle} theme={theme} onToggleTheme={toggleTheme}/>
+      <canvas id="scene" aria-hidden="true"/>
       <main id="main" tabIndex={-1}>
-        <HeroSection />
-        <ProjectsSection />
-        <AboutSection />
-        <SkillsSection />
-        <CodingSection />
-        <EducationSection />
-        <CertificationsSection />
-        <ContactSection />
+        <HeroSection/>
+        <ProjectsSection walk={walk}/>
+        <AboutSection/>
+        <SkillsSection walk={walk} skill={skill}/>
+        <CodingSection/>
+        <EducationSection/>
+        <CertificationsSection/>
+        <ContactSection/>
       </main>
-      <FooterSection />
-    </MotionConfig>
-  )
+      {walk&&<div className="stepper" role="group" aria-label="Walkthrough navigation">
+        {previous&&<a href={'#'+previous.id} className="back" aria-label={'Previous — '+previous.label}><Icon name="arrow" size={18}/></a>}
+        <a href={'#'+next.id} aria-label={action+' — '+next.label}>{action} <Icon name="arrow" size={18}/></a>
+      </div>}
+    </div>
+  </MotionConfig>
 }
-
-export default App

@@ -65,6 +65,7 @@ export const PROJECTS = [
     ],
     stack: ['PyTorch', 'CNN-LSTM', 'FastAPI', 'React', 'Node.js', 'MongoDB', 'Gemini', 'Docker Compose'],
     github: GITHUB + '/SleepSense_AI',
+    id: 'sleep',
     image: sleep,
     alt: 'Illustration of an EEG signal and a sleep-stage chart',
     featured: true,
@@ -78,10 +79,10 @@ export const PROJECTS = [
     stack: ['Java', 'Spring Boot', 'MySQL', 'Spring Data JPA', 'Spring Security', 'React', 'GitHub Actions'],
     github: GITHUB + '/inventory-order-management',
     live: 'https://inventory-order-management-system-ashen-two.vercel.app',
+    id: 'inventory',
     image: inventory,
     alt: 'StockLedger dashboard showing sales, orders, low stock and revenue trends',
     featured: true,
-    dashboard: true,
   },
   {
     title: 'Pedestrian Detection',
@@ -91,6 +92,7 @@ export const PROJECTS = [
     ],
     stack: ['Python', 'OpenCV', 'HOG', 'SVM'],
     github: GITHUB + '/hog-pedestrian-detection',
+    id: 'pedestrians',
     image: pedestrians,
     alt: 'Street photographs with bounding boxes comparing predicted and labelled pedestrians',
     featured: false,
@@ -104,6 +106,7 @@ export const PROJECTS = [
     stack: ['React', 'Vercel'],
     github: '', // TODO: Public repository URL
     live: '', // TODO: Vercel deployment URL
+    id: 'loan',
     image: loan,
     alt: 'Illustration of a house and a rupee calculator',
     featured: false,
@@ -116,6 +119,7 @@ export const PROJECTS = [
     ],
     stack: ['Java', 'Spring Boot', 'REST APIs', 'SQL'],
     github: '', // TODO: Public repository URL
+    id: 'student',
     image: student,
     alt: 'Illustration of student records in a table',
     featured: false,
