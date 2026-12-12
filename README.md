@@ -11,13 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The site works without an environment file. It follows the system color scheme until a visitor picks a theme, then saves that choice locally.
+Open the local URL printed by Vite. The site works without an environment file. The first visit opens in dark mode. The theme switch saves a visitor’s choice locally.
 
 ## Explore the warehouse
 
 Scroll, use the next and previous controls, or jump to a section in the header. Choose **Preview** on a project to see its image. Use the category buttons to move between the six skill shelves.
 
-The opening frame is rendered from the scene in light and dark variants. The first interaction loads the local Three.js bundle. The renderer updates on scroll, resize and theme changes. Visitors can turn off 3D to read the same content in a linear layout. This layout also works with reduced motion or without WebGL.
+The opening portrait uses a responsive transparent WebP with separate lighting and orbit layers. Scroll or select **Enter 3D warehouse** to reach the shutter. Scrolling or opening a deep link loads the local Three.js bundle. The renderer updates on scroll, resize and theme changes. Visitors can turn off 3D to read the same content in a linear layout. This layout also works with reduced motion or without WebGL.
 
 The scene and its camera positions live in [scene.js](src/warehouse/scene.js). Each project ID identifies a camera stop. When adjusting the opening camera, shutter or name, refresh both warehouse WebP files in the assets directory. They use the first frame at 3200 × 3200 with the camera centered on a 1120 × 800 viewing area.
 
@@ -29,7 +29,7 @@ Use [src/utils/constants.js](src/utils/constants.js) for the profile, navigation
 | --- | --- |
 | Projects | Keep the scene ID and add a title, two short description strings, stack, imported image, alt text, GitHub URL, optional live URL and featured flag. Keep the two featured entries first. |
 | Screenshots | Replace imported files under `src/assets/projects/`. The walkthrough opens the entire image in a dialog. The linear layout shows a 16∶9 crop. |
-| Profile photo | Add `src/assets/profile.jpg`. A square, optimized portrait works best. Missing or unreadable photos fall back to initials. |
+| Profile photo | Replace the three cutouts in `src/assets/character/` at widths 480, 800 and 1200, keeping the 10∶17 proportions and transparent margins. The fade is applied in `src/hero.css`. Failed image loads fall back to initials. |
 | Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
 | Coding profiles | Fill in each public `url` and a verified `value`. Cards without a value use their description. |
 | Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. The section and navigation link appear together. |
