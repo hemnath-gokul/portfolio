@@ -26,7 +26,7 @@ export default function Navbar({ current, mode, toggle, theme, onToggleTheme }) 
           <path d="M16 1 30 9v15l-14 7L2 24V9Z" fill="var(--accent)" />
           <path
             d="M2 9l14 7 14-7M16 16v15M9 5l14 7v6"
-            stroke="var(--parcel-ink, #18130f)"
+            stroke="var(--parcel-ink)"
             strokeWidth="2.4"
             fill="none"
           />
