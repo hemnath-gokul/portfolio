@@ -66,7 +66,7 @@ export default function ContactSection() {
           <h2>{CONTACT.heading}</h2>
           <p className="mt-4">{CONTACT.invitation}</p>
         </div>
-        <ul className="space-y-4 md:col-start-1">
+        <ul className={formId ? 'space-y-4 md:col-start-1' : 'space-y-4 md:justify-self-center'}>
           {SOCIALS.map(({ label, href, text }) => (
             <li key={label}>
               <a href={href} className="inline-link break-all sm:text-base">

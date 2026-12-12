@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Hemnath Gokul in 3D</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hemnath Gokul, 2026 CSE graduate. Personal and academic projects in Java, full-stack development and AI/ML.">
@@ -380,9 +381,11 @@ html.walk:root { color-scheme: light; scroll-padding-top: 0; background: #dfe8ec
   </ul>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js" integrity="sha384-Lwojr+0fOVR25P8bdL6E0T2dv0q0ZT4Yy2Ia1dGOz6b5jLSzWZkdqlw0cKTQYKzT" crossorigin="anonymous"></script>
-<script>
+<link rel="modulepreload" id="three-module" href="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.module.min.js"
+      integrity="sha384-6GiIBB098iI64B5bYvBlDLuQzf3Cze0qcTMo30DSE4Z461PTxUq8y2psaH7CwJfW" crossorigin="anonymous">
+<script type="module">
 {
+const THREE = await import(/* @vite-ignore */ document.getElementById('three-module').href).catch(() => null);
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const links = $$('nav a'), picks = $$('.pick button'), groups = $$('.groups > div');
 const stops = $$('.stop'), panels = stops.map(s => $('.panel', s)), canvas = $('#scene'), modeBtn = $('.mode'), rail = $('.rail');
@@ -757,7 +760,7 @@ function build() {
 }
 
 /* ---------- Start ---------- */
-modeBtn.hidden = root.dataset.gl == 'none' || !window.THREE;
+modeBtn.hidden = root.dataset.gl == 'none' || !THREE;
 if (modeBtn.hidden) flat(true);
 else if (root.classList.contains('walk')) walk(); else flat();
 Promise.all(['800 60px "Sofia Sans Condensed"', '600 40px "Instrument Sans"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => { if (world) { world.letter(); layout(); wake() } });
