@@ -1,16 +1,56 @@
-# React + Vite
+# Hemnath Gokul · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A project-first portfolio for a 2026 Computer Science and Engineering graduate. The site showcases personal and academic projects in Java, full-stack development and AI/ML. It uses React 19, Vite 8, Tailwind CSS 4 and Framer Motion.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 20.19+ on the 20.x line or 22.12 and newer, with npm. From the repository root, run
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite. The site works without an environment file. It follows the system color scheme until a visitor picks a theme, then saves that choice locally.
 
-## Expanding the ESLint configuration
+## Edit the portfolio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Use [src/utils/constants.js](src/utils/constants.js) for the profile, navigation, skills, education, contact links and project content. Search for `TODO` there to find incomplete entries. Keep unconfirmed URLs and profile values empty.
+
+| Item | How to update it |
+| --- | --- |
+| Projects | Add a title, two short description strings, stack, imported image, alt text, GitHub URL, optional live URL and featured flag. Keep the two featured entries first. |
+| Screenshots | Replace imported files under `src/assets/projects/`. The cards use a 16∶9 frame. Set `dashboard: true` for a tall dashboard screenshot with a surrounding margin. |
+| Profile photo | Add `src/assets/profile.jpg`. A square, optimized portrait works best. Missing or unreadable photos fall back to initials. |
+| Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
+| Coding profiles | Fill in each public `url` and a verified `value`. Cards without a value use their description. |
+| Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. The section and navigation link appear together. |
+| Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the monogram. |
+
+Restart Vite after adding optional files or changing configuration. Rebuild before publishing. Files in `public/` are included in the published site, so use a résumé intended for public download.
+
+The two project images come from the [Inventory dashboard](https://github.com/hemnath-gokul/inventory-order-management) and [Pedestrian Detection results](https://github.com/hemnath-gokul/hog-pedestrian-detection). The remaining project previews are SVG illustrations.
+
+## Enable the contact form
+
+1. Create a form in [Formspree](https://formspree.io/) and confirm its receiving address.
+2. Copy `.env.example` to `.env.local`. Set `VITE_FORMSPREE_ID` to the form ID, the final segment of the endpoint after `/f/`.
+3. Restart Vite. Set the same variable in your host's build environment before deploying.
+
+The ID is public in the client bundle. Keep secrets out of `VITE_` variables. Without an ID, visitors can still use the email and social links. A configured form sends the name, email and message to Formspree, preserves input on failure and clears the fields on success.
+
+## Check and publish
+
+```sh
+npm run lint -- --max-warnings=0
+npm run build
+npm run preview
+```
+
+Check the preview on a phone-sized screen and desktop in both themes. Test the skip link, menu, section anchors and reduced motion. Check that optional sections and downloads match the supplied content. Run Lighthouse on the production preview in Chrome with mobile settings and aim for at least 90 in each category.
+
+Publish the generated `dist/` directory to a static host. For hosting at a subpath such as GitHub Pages under `/portfolio/`, build with `npm run build -- --base=/portfolio/` and preview with `npm run preview -- --base=/portfolio/`. The résumé link follows Vite's configured base.
+
+## Standalone experiments
+
+With the development server running, open `/experiments/portfolio.html` or `/experiments/portfolio-3d.html`. These archived layouts are separate from the production React build. The 3D page loads Three.js from a CDN and falls back to the flat layout if WebGL or the library is unavailable.
