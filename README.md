@@ -1,6 +1,6 @@
-# Hemnath Gokul · Portfolio
+# Hemnath Gokul · 3D portfolio
 
-A project-first portfolio for a 2026 Computer Science and Engineering graduate. The site showcases personal and academic projects in Java, full-stack development and AI/ML. It uses React 19, Vite 8, Tailwind CSS 4 and Framer Motion.
+Follow a parcel through an interactive warehouse to explore five personal and academic projects, skills, coding profiles and education. The app uses React 19, Vite 8, Tailwind CSS 4 and Three.js. The main route serves the tour. The previous 3D URL forwards visitors to it.
 
 ## Run locally
 
@@ -13,19 +13,27 @@ npm run dev
 
 Open the local URL printed by Vite. The site works without an environment file. It follows the system color scheme until a visitor picks a theme, then saves that choice locally.
 
+## Explore the warehouse
+
+Scroll, use the next and previous controls, or jump to a section in the header. Choose **Preview** on a project to see its image. Use the category buttons to move between the six skill shelves.
+
+The opening frame is rendered from the scene in light and dark variants. The first interaction loads the local Three.js bundle. The renderer updates on scroll, resize and theme changes. Visitors can turn off 3D to read the same content in a linear layout. This layout also works with reduced motion or without WebGL.
+
+The scene and its camera positions live in [scene.js](src/warehouse/scene.js). Each project ID identifies a camera stop. When adjusting the opening camera, shutter or name, refresh both warehouse WebP files in the assets directory. They use the first frame at 3200 × 3200 with the camera centered on a 1120 × 800 viewing area.
+
 ## Edit the portfolio
 
 Use [src/utils/constants.js](src/utils/constants.js) for the profile, navigation, skills, education, contact links and project content. Search for `TODO` there to find incomplete entries. Keep unconfirmed URLs and profile values empty.
 
 | Item | How to update it |
 | --- | --- |
-| Projects | Add a title, two short description strings, stack, imported image, alt text, GitHub URL, optional live URL and featured flag. Keep the two featured entries first. |
-| Screenshots | Replace imported files under `src/assets/projects/`. The cards use a 16∶9 frame. Set `dashboard: true` for a tall dashboard screenshot with a surrounding margin. |
+| Projects | Keep the scene ID and add a title, two short description strings, stack, imported image, alt text, GitHub URL, optional live URL and featured flag. Keep the two featured entries first. |
+| Screenshots | Replace imported files under `src/assets/projects/`. The walkthrough opens the entire image in a dialog. The linear layout shows a 16∶9 crop. |
 | Profile photo | Add `src/assets/profile.jpg`. A square, optimized portrait works best. Missing or unreadable photos fall back to initials. |
 | Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
 | Coding profiles | Fill in each public `url` and a verified `value`. Cards without a value use their description. |
 | Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. The section and navigation link appear together. |
-| Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the monogram. |
+| Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the parcel icon. |
 
 Restart Vite after adding optional files or changing configuration. Rebuild before publishing. Files in `public/` are included in the published site, so use a résumé intended for public download.
 
@@ -51,6 +59,6 @@ Check the preview on a phone-sized screen and desktop in both themes. Test the s
 
 Publish the generated `dist/` directory to a static host. For hosting at a subpath such as GitHub Pages under `/portfolio/`, build with `npm run build -- --base=/portfolio/` and preview with `npm run preview -- --base=/portfolio/`. The résumé link follows Vite's configured base.
 
-## Standalone experiments
+## Archived layout
 
-With the development server running, open `/experiments/portfolio.html` or `/experiments/portfolio-3d.html`. These archived layouts are separate from the production React build. The 3D page loads Three.js from a CDN and falls back to the flat layout if WebGL or the library is unavailable.
+The original standalone flat experiment is available at `/experiments/portfolio.html` during development. It is separate from the main portfolio and its built-in linear view.
