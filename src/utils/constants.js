@@ -17,7 +17,7 @@ export const PROFILE = {
   status: EDUCATION.year + ' graduate | Fresher | Open to Software Engineer roles',
   summary: 'B.E. CSE from ' + EDUCATION.institute + '.',
   about: [
-    'I graduated from ' + EDUCATION.institute + ', in ' + EDUCATION.year + ' with a B.E. in Computer Science and Engineering. I’m a fresher looking for my first Software Engineer role.',
+    'I graduated from ' + EDUCATION.institute + ', in ' + EDUCATION.year + ' with a ' + EDUCATION.degree + '. I’m a fresher looking for my first Software Engineer role.',
     'I build full-stack applications with Java, Spring Boot and React. In my AI/ML projects, I use Python to turn EEG recordings into sleep-stage reports and detect pedestrians in images.',
   ],
 }
@@ -26,7 +26,7 @@ export const GITHUB = 'https://github.com/hemnath-gokul'
 export const EMAIL = 'hemsist@gmail.com'
 export const SOCIALS = [
   { label: 'Email', href: 'mailto:' + EMAIL, text: EMAIL },
-  { label: 'GitHub', href: GITHUB, text: 'github.com/hemnath-gokul' },
+  { label: 'GitHub', href: GITHUB, text: GITHUB.slice('https://'.length) },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hemnathcs/', text: 'linkedin.com/in/hemnathcs' },
 ]
 
@@ -53,6 +53,8 @@ export const SKILLS = [
   { category: 'Databases', items: ['MySQL', 'MongoDB'] },
   { category: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'Postman', 'Maven'] },
 ]
+
+export const PROJECTS_INTRO = 'Personal and academic projects in full-stack development and AI/ML.'
 
 export const PROJECTS = [
   {

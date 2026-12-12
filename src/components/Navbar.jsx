@@ -25,22 +25,19 @@ export default function Navbar({ links, activeSection, theme, onToggleTheme }) {
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
           <span aria-hidden="true">{PROFILE.initials}</span>{PROFILE.name}
         </a>
-        <div className="flex items-center gap-2 xl:order-last">
-          <div className="hidden sm:block"><ResumeLink /></div>
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <button type="button" ref={toggle} className="icon-button xl:hidden"
-            aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'}
-            aria-controls="navigation" onClick={() => setOpen(!open)}>
-            <Icon name={open ? 'close' : 'menu'} />
-          </button>
-        </div>
+        <button type="button" ref={toggle} className="icon-button ml-auto min-[72rem]:hidden"
+          aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-controls="navigation" onClick={() => setOpen(!open)}>
+          <Icon name={open ? 'close' : 'menu'} />
+        </button>
         <div id="navigation" className={open ? 'nav-links expanded' : 'nav-links'}>
           {links.map(({ id, label }) => (
             <a key={id} href={'#' + id} aria-current={activeSection === id ? 'location' : undefined}
               onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <div className="sm:hidden"><ResumeLink /></div>
+          <ResumeLink />
         </div>
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </nav>
     </header>
   )

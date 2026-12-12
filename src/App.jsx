@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useTheme } from './hooks/useTheme'
@@ -19,9 +20,10 @@ function App() {
   const activeSection = useActiveSection(sectionIds)
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main">Skip to content</a>
       <Navbar links={NAV_LINKS} activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <HeroSection />
         <ProjectsSection />
         <AboutSection />
@@ -32,7 +34,7 @@ function App() {
         <ContactSection />
       </main>
       <FooterSection />
-    </div>
+    </MotionConfig>
   )
 }
 
