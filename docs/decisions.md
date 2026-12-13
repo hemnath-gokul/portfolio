@@ -1,0 +1,133 @@
+# Design decisions
+
+Why the portfolio is built this way. Each entry says what was decided, why, and what it costs.
+Measurements come from one laptop (Intel Iris Xe, Chrome 158) in December 2026.
+
+## 1. Scrolling drives the camera
+
+The page is an ordinary long document. [route.js](../src/warehouse/route.js) turns the scroll
+position into a place on the walk. The camera, light, distance meter and text are all worked out
+from that place, and there is no animation clock.
+
+This keeps the browser's own behavior. The wheel, keys, touch, scroll bar, links and Back button
+work as they do on any page, and scrolling up plays the walk in reverse. Nothing is drawn while
+the page is still.
+
+**Cost:** the building is motionless until the visitor scrolls.
+
+## 2. One floor plan sets every distance
+
+[plan.js](../src/warehouse/plan.js) lays the chapters end to end and adds up their lengths. The 3D
+scene, the meter, the menu and the tests all read the same plan. Another project makes the gallery
+longer and moves everything after it, and the meter's total follows.
+
+**Cost:** a new project needs a size in `plan.js` and an exhibit in `scene.js` before it can appear
+in 3D.
+
+## 3. The 3D walk and the simple view share one page
+
+Both views use the same text, headings and links. The walk adds a canvas behind them and pins each
+section while the camera moves. The simple view is a normal page with pictures.
+
+Visitors get the simple view when they choose it, when they prefer reduced motion, on very short
+screens, and whenever 3D can't run: no WebGL 2, a failed download or a lost graphics context. They
+keep their place when the view changes.
+
+In the walk, light follows the chapters: evening on the plaza, day inside, night in the gallery.
+The light and dark switch is therefore only in the simple view.
+
+## 4. Text sits on a soft scrim
+
+Text over a moving scene needs steady contrast, but a solid box would hide the building. Each text
+block has a gradient behind it that fades out at the edges.
+
+Across six screen sizes, the lowest contrast measured from painted pixels was 6.08:1. WCAG AA asks
+for 4.5:1. Brass is only used for marks, large shapes and button fills, never for small text.
+
+**Cost:** axe can't see the scrim, because it is a pseudo-element, and reports false contrast
+failures in the walk. [contrast.test.js](../tests/unit/contrast.test.js) checks the colors instead.
+
+## 5. The 3D starts on the visitor's first move
+
+The first screen is a picture rendered from the scene, so the page can be read before any 3D code
+loads. Three.js loads on the first scroll, key press, pointer movement or touch.
+
+Starting 3D can freeze a page, so the slow work is arranged in this order:
+
+1. Set the canvas size. Doing it later would make the page wait for all queued graphics work.
+2. Let the graphics driver compile the shaders in the background.
+3. Paint the signs a few at a time, pausing after every 8 ms of work.
+4. Draw the first frame and fade out the picture.
+
+Signs are painted on canvases kept in ordinary memory. Copying them to the graphics card took 78 ms
+in total, down from 255 ms with the default kind.
+
+| Median of 9 starts | Previous site | This site |
+| --- | --- | --- |
+| First 3D frame | 401 ms | 412 ms |
+| Longest blocked task | 176 ms | 128 ms |
+
+## 6. Quality adapts to the device
+
+The scene is drawn at up to 1.5 times the screen's CSS resolution, or 1.2 times below 896 px. After
+25 slow frames it lowers the resolution by a fifth, and never goes below 0.75 times.
+
+## 7. Each 3D session gets its own canvas
+
+The canvas exists only while the walk is on. Switching to the simple view removes it and frees its
+textures, shapes and shaders, so switching back always starts clean.
+
+## 8. The address names the current stop
+
+The address changes 300 ms after scrolling stops, so gliding past a stop doesn't write its name.
+Reloading or copying the link returns to the same stop. Only links add to the browser's history.
+Links from earlier versions, such as `#skills` and `#education`, lead to the matching chapter.
+
+## 9. Asset links are relative
+
+One build works at the root of a domain, under `/portfolio/` on GitHub Pages and in a local preview.
+
+## 10. Tests run in Node and in the installed Chrome
+
+The route, floor plan, content and color maths don't touch the page, so Node's own test runner
+covers them without another dependency.
+
+Everything else is tested with Playwright against the production build. It uses the Chrome that is
+already installed, so there is no browser to download. Every browser test also fails on a console
+warning, an error or a failed request.
+
+**Cost:** `npm run test:e2e` needs Chrome and takes over a minute. Firefox and Safari are not
+covered.
+
+## 11. Only work with a public link is shown
+
+[constants.js](../src/utils/constants.js) holds every fact on the site. A project or profile is
+listed once it has a public repository or a live link, so visitors can check everything they read.
+The Student Management System and the LeetCode and HackerRank profiles are written but hidden.
+Adding a link shows them, and the walk grows to make room.
+
+**Cost:** real work without a public link stays out of sight.
+
+## 12. Only the mouse wheel is smoothed
+
+A mouse wheel moves in steps, and the camera would jump with each one. Lenis spreads a step over a
+few frames and keeps its length. Keys, links, the scroll bar, the Back button and touch stay native,
+and take over at once from a wheel that is still turning.
+
+Lenis loads together with the 3D scene. It is left out on phones and tablets, with reduced motion and
+in the simple view. If it fails to load, the wheel scrolls natively.
+
+**Cost:** 6 KB of gzipped code, and the page comes to rest about a second after the wheel does. It
+covers 95% of the distance in the first 0.4 seconds.
+
+## 13. Text takes the same space before and after its font loads
+
+Sora and DM Mono are served with the site, so no font service learns about its visitors. Until Sora
+arrives, text is set in Arial or Roboto, scaled to the same size. With the fonts held back for 0.9
+seconds, the layout shift was at most 0.0004 in the walk and 0.026 in the simple view. Anything up
+to 0.1 counts as good.
+
+The fonts are not preloaded, because on a slow connection they would compete with the code.
+
+**Cost:** the scaling in [tokens.css](../src/styles/tokens.css) has to be measured again if the
+typeface changes.
