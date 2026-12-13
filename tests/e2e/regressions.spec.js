@@ -1,4 +1,4 @@
-import { expect, open, running, test, visit } from './helpers.js'
+import { WITHOUT_RESUME_PDF, expect, open, running, test, visit } from './helpers.js'
 
 test.describe('when the page code cannot load', () => {
   test.use({ expected: /Failed to load resource|Request failed/ })
@@ -74,7 +74,7 @@ test.describe('printing', () => {
     })
 
   test('the résumé prints alone on one sheet of A4', async ({ page }) => {
-    await page.goto('/?view=flat')
+    await page.goto(WITHOUT_RESUME_PDF + '/?view=flat')
     await page.locator('#home').getByRole('button', { name: 'Résumé' }).click()
     await expect(page.getByRole('dialog', { name: /résumé/i })).toBeVisible()
     const pdf = await page.pdf({ format: 'A4' })

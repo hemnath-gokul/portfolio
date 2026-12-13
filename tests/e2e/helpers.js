@@ -18,6 +18,9 @@ export const test = base.extend({
 })
 export { expect }
 
+// The same site, built without the résumé PDF.
+export const WITHOUT_RESUME_PDF = 'http://127.0.0.1:4175'
+
 export const PHONE = {
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 2,
