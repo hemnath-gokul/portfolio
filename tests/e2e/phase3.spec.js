@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { PHONE, atStop, expect, open, test, visit } from './helpers.js'
+import { WITHOUT_RESUME_PDF, PHONE, atStop, expect, open, test, visit } from './helpers.js'
 
 const rules = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
@@ -99,18 +99,22 @@ test.describe('case studies', () => {
   })
 })
 
-test('resume button opens the print-ready resume sheet from constants.js and passes axe', async ({ page }) => {
-  await open(page)
-  const opener = page.locator('#home').getByRole('button', { name: 'Résumé' })
-  await opener.click()
-  const dialog = page.getByRole('dialog', { name: /résumé/i })
-  await expect(dialog).toBeVisible()
-  await expect(dialog).toContainText('Sathyabama Institute of Science and Technology')
-  await expect(dialog).toContainText('StockLedger')
-  await scanDialog(page)
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
-  await expect(opener).toBeFocused()
+test.describe('without a résumé PDF', () => {
+  test.use({ baseURL: WITHOUT_RESUME_PDF })
+
+  test('resume button opens the print-ready resume sheet from constants.js and passes axe', async ({ page }) => {
+    await open(page)
+    const opener = page.locator('#home').getByRole('button', { name: 'Résumé' })
+    await opener.click()
+    const dialog = page.getByRole('dialog', { name: /résumé/i })
+    await expect(dialog).toBeVisible()
+    await expect(dialog).toContainText('Sathyabama Institute of Science and Technology')
+    await expect(dialog).toContainText('StockLedger')
+    await scanDialog(page)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(opener).toBeFocused()
+  })
 })
 
 test('ambient audio creates nothing until toggled on, and contextual cursor works on desktop only', async ({ page }) => {

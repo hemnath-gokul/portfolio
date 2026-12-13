@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, open, test, visit } from './helpers.js'
+import { WITHOUT_RESUME_PDF, expect, open, test, visit } from './helpers.js'
 
 const rules = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
@@ -11,6 +11,8 @@ async function scan(page, { contrast = true } = {}) {
 }
 
 test.describe('mobile HUD separation, touch targets, and 360px dialog fit', () => {
+  test.use({ baseURL: WITHOUT_RESUME_PDF })
+
   for (const [width, height] of [
     [360, 800],
     [390, 844],
