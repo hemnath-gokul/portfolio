@@ -25,9 +25,10 @@ export const PHONE = {
   hasTouch: true,
 }
 
-// Opens the walk, and waits until it follows the visitor.
+// Opens the walk, and waits until the preloader splits and the walk follows the visitor.
 export async function open(page, path = '/') {
   await page.goto(path)
+  await expect(page.locator('#loader')).toHaveCount(0)
   await expect(page.locator('.walk')).toHaveAttribute('data-light')
 }
 

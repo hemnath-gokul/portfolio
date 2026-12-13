@@ -105,6 +105,38 @@ test.describe('when 3D is impossible', () => {
     await settlesInSimpleView(page)
   })
 
+  test('the graphics context recovers after a first loss, then falls back on a second loss', async ({ page }) => {
+    await page.addInitScript(() => {
+      const { getContext } = HTMLCanvasElement.prototype
+      HTMLCanvasElement.prototype.getContext = function (...request) {
+        const context = getContext.apply(this, request)
+        if (request[0] === 'webgl2') {
+          window.__webglExt = context?.getExtension('WEBGL_lose_context') ?? window.__webglExt
+        }
+        return context
+      }
+    })
+    await open(page)
+    await visit(page, 'expertise')
+
+    // First loss recovers once the browser restores the context.
+    await page.evaluate(() => {
+      window.__webglExt.loseContext()
+      setTimeout(() => window.__webglExt.restoreContext(), 150)
+    })
+    await expect(page.locator('#scene')).not.toHaveClass('ready')
+    await running(page)
+    await expect(walk(page)).toBeVisible()
+    await atStop(page, 'expertise')
+
+    // A second loss within the session falls back cleanly to the simple view.
+    await page.evaluate(() => {
+      window.__webglExt.loseContext()
+      setTimeout(() => window.__webglExt.restoreContext(), 50)
+    })
+    await settlesInSimpleView(page)
+  })
+
   test('the graphics context is lost during the walk', async ({ page }) => {
     await open(page)
     await visit(page, 'journey')
