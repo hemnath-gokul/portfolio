@@ -1,6 +1,6 @@
 # Hemnath Gokul · 3D portfolio
 
-Follow a parcel through an interactive warehouse to explore five personal and academic projects, skills, coding profiles and education. The app uses React 19, Vite 8, Tailwind CSS 4 and Three.js. The main route serves the tour. The previous 3D URL forwards visitors to it.
+Walk through a building to explore projects, skills and education. Scrolling moves the camera along one route, from a plaza at dusk, through a skills hall and a project gallery, to a terrace. The site uses React 19, Vite 8, Tailwind CSS 4, Three.js and Lenis, and is set in Sora and DM Mono.
 
 ## Run locally
 
@@ -11,29 +11,42 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The site works without an environment file. It follows the system color scheme until a visitor picks a theme, then saves that choice locally.
+Open the local URL printed by Vite. The site works without an environment file.
 
-## Explore the warehouse
+## Find your way around
 
-Scroll, use the next and previous controls, or jump to a section in the header. Choose **Preview** on a project to see its image. Use the category buttons to move between the six skill shelves.
+Scroll, use the arrows below the distance meter, pick a mark on the meter or open the menu. Choose **Preview** on a project to see its image. Use the category buttons to move between the skill shelves.
 
-The opening frame is rendered from the scene in light and dark variants. The first interaction loads the local Three.js bundle. The renderer updates on scroll, resize and theme changes. Visitors can turn off 3D to read the same content in a linear layout. This layout also works with reduced motion or without WebGL.
+The menu also switches to the simple view, which has the same content as a normal page. Visitors get it automatically if they prefer reduced motion or their browser can't run 3D. It follows the system color scheme until a visitor picks a theme, then saves that choice locally. Add `?view=flat` or `?view=3d` to a link to choose the view it opens in.
 
-The scene and its camera positions live in [scene.js](src/warehouse/scene.js). Each project ID identifies a camera stop. When adjusting the opening camera, shutter or name, refresh both warehouse WebP files in the assets directory. They use the first frame at 3200 × 3200 with the camera centered on a 1120 × 800 viewing area.
+## Where the code is
+
+| File | What it does |
+| --- | --- |
+| [src/utils/constants.js](src/utils/constants.js) | Profile, skills, projects, links and messages |
+| [src/warehouse/plan.js](src/warehouse/plan.js) | Floor plan: the order and length of each chapter |
+| [src/warehouse/route.js](src/warehouse/route.js) | Turns the scroll position into a place on the walk |
+| [src/warehouse/walk.js](src/warehouse/walk.js) | Connects scrolling to the scene, the meter and the text |
+| [src/warehouse/scene.js](src/warehouse/scene.js) | The building, the exhibits and the camera |
+| [src/styles/tokens.css](src/styles/tokens.css) | Colors, type sizes and spacing |
+| [tests/](tests/) | Unit tests in `unit/` and browser tests in `e2e/` |
+
+[docs/decisions.md](docs/decisions.md) explains why it is built this way.
 
 ## Edit the portfolio
 
-Use [src/utils/constants.js](src/utils/constants.js) for the profile, navigation, skills, education, contact links and project content. Search for `TODO` there to find incomplete entries. Keep unconfirmed URLs and profile values empty.
+Most edits happen in [src/utils/constants.js](src/utils/constants.js). Search for `TODO` there to find incomplete entries. Keep unconfirmed URLs and profile values empty.
 
 | Item | How to update it |
 | --- | --- |
-| Projects | Keep the scene ID and add a title, two short description strings, stack, imported image, alt text, GitHub URL, optional live URL and featured flag. Keep the two featured entries first. |
-| Screenshots | Replace imported files under `src/assets/projects/`. The walkthrough opens the entire image in a dialog. The linear layout shows a 16∶9 crop. |
-| Profile photo | Add `src/assets/profile.jpg`. A square, optimized portrait works best. Missing or unreadable photos fall back to initials. |
+| Projects | Edit `ALL_PROJECTS`. Their order is the gallery order. A project stays hidden until it has a GitHub or live URL. A new `id` also needs a picture, a size in `plan.js` and an exhibit in `scene.js`. |
+| Screenshots | Replace the files in `src/assets/projects/`. Each is named after the `id` of its project. The walk opens the entire image in a dialog. The simple view shows a 16∶10 crop. |
 | Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
-| Coding profiles | Fill in each public `url` and a verified `value`. Cards without a value use their description. |
-| Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. The section and navigation link appear together. |
+| Coding profiles | Fill in each public `url` and a verified `value` in `ALL_PROFILES`. Profiles without a URL stay hidden. Those without a value show their description. |
+| Milestones | Add a `date` and `text` to `MILESTONES`, newest first. Only list what has been finished. |
+| Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. They appear in the Journey chapter. |
 | Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the parcel icon. |
+| First picture | `src/assets/pavilion.webp` is the scene's first frame at 3200 × 3200, with the camera centered on a 1120 × 800 viewing area. `pavilion-small.webp` is the same picture at 1600 × 1600. Render both again after changing the plaza, the opening camera or the name on the building. |
 
 Restart Vite after adding optional files or changing configuration. Rebuild before publishing. Files in `public/` are included in the published site, so use a résumé intended for public download.
 
@@ -51,14 +64,18 @@ The ID is public in the client bundle. Keep secrets out of `VITE_` variables. Wi
 
 ```sh
 npm run lint -- --max-warnings=0
+npm test
+npm run test:e2e
 npm run build
 npm run preview
 ```
 
-Check the preview on a phone-sized screen and desktop in both themes. Test the skip link, menu, section anchors and reduced motion. Check that optional sections and downloads match the supplied content. Run Lighthouse on the production preview in Chrome with mobile settings and aim for at least 90 in each category.
+`npm run test:e2e` builds the site and walks through it in Google Chrome, which has to be installed. It tests keys, wheel, scroll bar, touch, links and the menu, seven screen sizes, accessibility rules, and what visitors see when 3D can't run.
 
-Publish the generated `dist/` directory to a static host. For hosting at a subpath such as GitHub Pages under `/portfolio/`, build with `npm run build -- --base=/portfolio/` and preview with `npm run preview -- --base=/portfolio/`. The résumé link follows Vite's configured base.
+Tests can't judge how the site looks. Check the preview on a real phone and on a desktop, in the walk and in both themes of the simple view. Check that optional sections and downloads match the supplied content. Run Lighthouse on the production preview in Chrome with mobile settings and aim for at least 90 in each category.
+
+Publish the generated `dist/` directory to a static host. Links to assets are relative, so the same build works at any address, including `/portfolio/` on GitHub Pages.
 
 ## Archived layout
 
-The original standalone flat experiment is available at `/experiments/portfolio.html` during development. It is separate from the main portfolio and its built-in linear view.
+The original standalone flat experiment is available at `/experiments/portfolio.html` during development. It is separate from the main portfolio and its simple view. The previous 3D address, `/experiments/portfolio-3d.html`, forwards visitors to the main page.
