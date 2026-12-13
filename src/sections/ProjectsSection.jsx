@@ -1,18 +1,24 @@
-import { PROJECTS, PROJECTS_INTRO } from '../utils/constants'
+import Beat from '../components/Beat'
+import Headline from '../components/Headline'
 import ProjectCard from '../components/ProjectCard'
+import { PROJECTS, PROJECTS_INTRO } from '../utils/constants'
 
 export default function ProjectsSection({ walk }) {
   return (
-    <section id="projects" aria-labelledby="project-title">
-      <div className={walk ? 'sr-only' : 'project-heading'}>
-        <h2 id="project-title">Projects</h2>
-        <p>{PROJECTS_INTRO}</p>
-      </div>
-      <div className="project-list">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} walk={walk} />
-        ))}
-      </div>
+    <section id="projects" aria-labelledby="projects-title">
+      <Beat stop="projects" align="center">
+        <Headline id="projects-title">Projects</Headline>
+        <p className="lead">{PROJECTS_INTRO}</p>
+      </Beat>
+      {PROJECTS.map((project, n) => (
+        <ProjectCard
+          key={project.id}
+          project={project}
+          number={n + 1}
+          align={n % 2 ? 'right' : 'left'}
+          walk={walk}
+        />
+      ))}
     </section>
   )
 }

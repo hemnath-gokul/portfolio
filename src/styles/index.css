@@ -1,0 +1,7 @@
+@import 'tailwindcss' source('../');
+@import './tokens.css';
+@import './base.css';
+@import './hud.css';
+@import './beats.css';
+@import './dialogs.css';
+@import './simple.css';

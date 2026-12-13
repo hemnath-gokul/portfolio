@@ -1,0 +1,95 @@
+@font-face {
+  font-family: 'Sora';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono';
+  font-display: swap;
+  src: url('@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2') format('woff2');
+}
+/* Shown while Sora loads. Scaled to take up the same space, so that lines don't jump. */
+@font-face {
+  font-family: 'Sora Stand-in';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 112.8%;
+  ascent-override: 86%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Sora Stand-in';
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Roboto Bold');
+  size-adjust: 106.2%;
+  ascent-override: 91.3%;
+  descent-override: 27.3%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --night: #111820;
+  --slate: #3b4753;
+  --day: #eae9e4;
+  --concrete: #c7c8c3;
+  --dark: #14171a;
+  --light: #f5f5f0;
+  --accent: #c9a66b;
+  /* The accent is too pale to read on day surfaces, so marks there use a darker brass. */
+  --bronze: #6b4f22;
+
+  --sans: 'Sora', 'Sora Stand-in', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Consolas, monospace;
+  /* Sora is wide with tall lowercase letters, so it reads a size larger than it is set. */
+  --text-small: 0.8125rem;
+  --text-body: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  --text-lead: clamp(1.05rem, 0.95rem + 0.42vw, 1.3rem);
+  --text-h3: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+  --text-h2: clamp(1.8rem, 1.2rem + 2.1vw, 3.15rem);
+  --text-h1: clamp(2.85rem, 1.55rem + 4.8vw, 6.2rem);
+
+  --gutter: clamp(1.25rem, 4.6vw, 6rem);
+  --measure: 33rem;
+  --feather: 7rem;
+  /* Room kept free for the floating controls at the top and the meter on the right. */
+  --hud: 5.25rem;
+  --meter: 6.5rem;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --quick: 0.2s;
+  --slow: 0.7s;
+}
+/* Leave more of a small window to the scene. */
+@media (min-width: 56.01rem) and (max-width: 75rem) {
+  :root {
+    --measure: 27rem;
+  }
+}
+
+/* Everything is either night or day. In the walk, each beat has its own tone and the
+   floating controls follow the light around the visitor. The 3D scene shows through the
+   scrims, so tests/unit/contrast.test.js checks the text colors with the worst possible
+   color behind them. */
+.site,
+.walk .beat[data-tone='night'],
+.menu {
+  --ground: var(--night);
+  --ink: #f5f5f0;
+  --muted: #c4cad0;
+  --mark: #c9a66b;
+  --line: rgb(245 245 240 / 0.28);
+  --scrim: rgb(17 24 32 / 0.86);
+  color-scheme: dark;
+}
+.flat[data-tone='day'],
+.walk[data-light='day'],
+.walk .beat[data-tone='day'] {
+  --ground: var(--day);
+  --ink: #14171a;
+  --muted: #3b4753;
+  --mark: #6b4f22;
+  --line: rgb(20 23 26 / 0.26);
+  --scrim: rgb(234 233 228 / 0.88);
+  color-scheme: light;
+}

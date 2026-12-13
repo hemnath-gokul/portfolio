@@ -1,44 +1,33 @@
-import { useState } from 'react'
-import { PROFILE } from '../utils/constants'
-import Icon from '../components/Icon'
+import Beat from '../components/Beat'
+import Headline from '../components/Headline'
 import ResumeLink from '../components/ResumeLink'
-import SectionWrapper from '../components/SectionWrapper'
+import { PROFILE } from '../utils/constants'
 
-const photos = import.meta.glob('../assets/profile.jpg', { eager: true, import: 'default' })
-export default function HeroSection() {
-  const [photo, setPhoto] = useState(photos['../assets/profile.jpg'])
+export default function HeroSection({ walk, canWalk, setView }) {
   return (
-    <SectionWrapper id="home" className="hero">
-      <div className="identity">
-        {photo ? (
-          <img
-            src={photo}
-            alt={PROFILE.name}
-            width="56"
-            height="56"
-            fetchPriority="high"
-            onError={() => setPhoto(null)}
-          />
-        ) : (
-          <span aria-hidden="true">{PROFILE.initials}</span>
-        )}
-        <p>{PROFILE.badge}</p>
-      </div>
-      <h1>{PROFILE.name}</h1>
-      <p className="value">{PROFILE.status}</p>
-      <p>{PROFILE.summary}</p>
-      <div className="actions">
-        <a className="button primary" href="#projects">
-          View Projects <Icon name="arrow" size={17} />
-        </a>
-        <a className="button" href="#contact">
-          Contact Me
-        </a>
-        <ResumeLink />
-      </div>
-      <p className="scroll-hint">
-        <span aria-hidden="true">↓</span> Scroll to follow the parcel
-      </p>
-    </SectionWrapper>
+    <section id="home" aria-labelledby="home-title">
+      <Beat stop="home">
+        <Headline as="h1" id="home-title">
+          {PROFILE.name.split(' ')}
+        </Headline>
+        <p className="lead">{PROFILE.role}</p>
+        <p>{PROFILE.statement}</p>
+        <p className="muted">{PROFILE.status}</p>
+        <div className="actions">
+          <a className="button" href="#projects">
+            View Projects
+          </a>
+          <ResumeLink />
+          <a className="link" href="#contact">
+            Contact
+          </a>
+          {canWalk && (
+            <button className="link" type="button" onClick={() => setView(walk ? 'flat' : '3d')}>
+              {walk ? 'Simple view' : '3D view'}
+            </button>
+          )}
+        </div>
+      </Beat>
+    </section>
   )
 }

@@ -1,0 +1,153 @@
+dialog {
+  color: var(--ink);
+  background: var(--ground);
+  /* The header around the menu lets clicks through to the page. The menu must not. */
+  pointer-events: auto;
+}
+dialog::backdrop {
+  background: rgb(10 14 18 / 0.82);
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 2rem;
+}
+.icon-button:hover {
+  color: var(--ground);
+  background: var(--ink);
+}
+
+/* Project image and contact form */
+.sheet {
+  width: min(48rem, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.sheet .dialog-head {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.sheet img {
+  width: 100%;
+  height: auto;
+  max-height: 66dvh;
+  object-fit: contain;
+}
+.sheet:has(form) {
+  width: min(30rem, 94vw);
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--muted);
+  background: transparent;
+}
+
+/* Menu */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(0.75rem, 2vw, 2rem) 2rem;
+  clip-path: inset(0 0 100%);
+  transition:
+    clip-path var(--slow) var(--ease),
+    display var(--slow) allow-discrete,
+    overlay var(--slow) allow-discrete;
+}
+.menu[open] {
+  clip-path: inset(0);
+}
+@starting-style {
+  .menu[open] {
+    clip-path: inset(0 0 100%);
+  }
+}
+.menu .dialog-head {
+  min-height: 2.75rem;
+  padding-left: 0.4rem;
+  font-weight: 600;
+}
+.menu-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+  gap: 3rem clamp(2rem, 8vw, 10rem);
+  padding: clamp(1.5rem, 7vh, 5rem) clamp(0.5rem, 5vw, 7rem) 0;
+}
+.menu-chapters > li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+}
+.menu-chapters > li > a {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: 0.4rem;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.menu-chapters .figure {
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.menu-chapters > li > a:hover,
+.menu-chapters [aria-current] {
+  text-decoration: underline 3px var(--mark);
+  text-underline-offset: 0.16em;
+}
+.menu-chapters [aria-current] .figure {
+  color: var(--mark);
+}
+.menu-exhibits {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  color: var(--muted);
+}
+.menu-exhibits a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+.menu-exhibits a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.menu-side {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+}
+.menu-side .rows > li {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 56rem) {
+  .menu-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .menu-chapters > li {
+    grid-template-columns: 3rem 1fr;
+  }
+}

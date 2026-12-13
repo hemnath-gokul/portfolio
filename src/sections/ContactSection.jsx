@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
-import SectionWrapper from '../components/SectionWrapper'
+import Beat from '../components/Beat'
+import Headline from '../components/Headline'
 import Icon from '../components/Icon'
-import { CONTACT, SOCIALS } from '../utils/constants'
+import ResumeLink from '../components/ResumeLink'
+import { CONTACT, PROFILE, SOCIALS } from '../utils/constants'
 
 const formId = import.meta.env.VITE_FORMSPREE_ID?.trim()
 
@@ -58,8 +60,8 @@ function ContactForm() {
           Message
           <textarea rows={4} name="message" required />
         </label>
-        <button type="submit" className="button primary justify-self-start">
-          {sending ? 'Sending…' : 'Send message'} <Icon name="arrow" size={18} />
+        <button type="submit" className="button justify-self-start">
+          {sending ? 'Sending…' : 'Send message'}
         </button>
       </fieldset>
       <p role="status" aria-live="polite" className="mt-3 min-h-6">
@@ -72,27 +74,32 @@ function ContactForm() {
 export default function ContactSection() {
   const dialog = useRef(null)
   return (
-    <SectionWrapper id="contact">
-      <h2>{CONTACT.heading}</h2>
-      <p>{CONTACT.invitation}</p>
-      <ul className="social">
-        {SOCIALS.map(({ label, href, text }) => (
-          <li key={label}>
-            <a href={href}>
-              {text}
-              <Icon name={label === 'Email' ? 'mail' : 'external'} size={18} />
-            </a>
-          </li>
-        ))}
-      </ul>
-      {formId && (
-        <>
-          <button type="button" className="button primary" onClick={() => dialog.current.showModal()}>
-            Send a message <Icon name="mail" />
-          </button>
-          <dialog ref={dialog} aria-label="Send a message">
+    <section id="contact" aria-labelledby="contact-title">
+      <Beat stop="contact" align="right">
+        <Headline id="contact-title">{CONTACT.heading}</Headline>
+        <p>
+          {PROFILE.availability}. {CONTACT.invitation}
+        </p>
+        <ul className="rows">
+          {SOCIALS.map(({ label, href, text }) => (
+            <li key={label}>
+              <span className="muted">{label}</span>
+              <a href={href}>{text}</a>
+            </li>
+          ))}
+        </ul>
+        <div className="actions">
+          {formId && (
+            <button type="button" className="button" onClick={() => dialog.current.showModal()}>
+              Send a message
+            </button>
+          )}
+          <ResumeLink />
+        </div>
+        {formId && (
+          <dialog ref={dialog} className="sheet" aria-label="Send a message">
             <div className="dialog-head">
-              <strong>Send a message</strong>
+              Send a message
               <button
                 type="button"
                 className="icon-button"
@@ -104,8 +111,8 @@ export default function ContactSection() {
             </div>
             <ContactForm />
           </dialog>
-        </>
-      )}
-    </SectionWrapper>
+        )}
+      </Beat>
+    </section>
   )
 }

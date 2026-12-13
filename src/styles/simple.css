@@ -1,0 +1,105 @@
+/* Simple view: the same content as one page, without 3D. */
+.flat {
+  min-height: 100svh;
+  background: var(--ground);
+}
+/* The floating controls become a plain header, so that text never shows between them. */
+.flat .hud {
+  padding-block: max(0.5rem, env(safe-area-inset-top)) 0.5rem;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+  pointer-events: auto;
+}
+.flat .pill {
+  background: none;
+  backdrop-filter: none;
+}
+.flat section {
+  padding: clamp(3rem, 8vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2));
+  scroll-margin-top: 2.5rem;
+}
+.flat section + section {
+  border-top: 1px solid var(--line);
+}
+.flat #home {
+  padding-top: calc(var(--hud) + clamp(2rem, 9vw, 7rem));
+}
+.flat .beat[id] {
+  scroll-margin-top: 6rem;
+}
+.flat .panel-body {
+  gap: 1.5rem;
+}
+/* From tablet width, the opening shows the building and headings sit in their own column
+   beside the text. */
+@media (min-width: 56.01rem) {
+  .flat #home .panel {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 4rem;
+  }
+  .flat #home .panel::after {
+    content: '';
+    aspect-ratio: 5 / 4;
+    background: url('../assets/pavilion.webp') 50% 47% / 225%;
+  }
+  .flat .beat:not([data-scene='home'], .exhibit) .panel-body {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 0 4rem;
+  }
+  .flat .beat:not([data-scene='home'], .exhibit) .panel-body > * {
+    grid-column: 2;
+  }
+  .flat .beat:not([data-scene='home'], .exhibit) .panel-body > .headline {
+    grid-area: 1 / 1 / span 4;
+  }
+  /* The heading spans rows that may be empty, so use margins instead of a row gap. */
+  .flat .beat:not([data-scene='home'], .exhibit) .panel-body > .headline + * ~ * {
+    margin-top: 1.5rem;
+  }
+}
+.flat .beat[data-scene='approach'] {
+  margin-top: 4rem;
+}
+.flat .skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2.25rem 2rem;
+  width: 100%;
+}
+.flat .skill-groups h3 {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-lead);
+  letter-spacing: -0.01em;
+}
+.flat .skill-list {
+  grid-template-columns: 1fr;
+  font-size: inherit;
+  color: var(--muted);
+}
+
+.flat .exhibit {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+.flat .exhibit .panel {
+  display: grid;
+  gap: 1.25rem;
+}
+.flat .shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+@media (min-width: 56.01rem) {
+  .flat .exhibit .panel {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+  .flat .exhibit[data-align='right'] .shot {
+    order: 2;
+  }
+}

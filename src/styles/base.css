@@ -1,0 +1,138 @@
+:root {
+  font: 400 100%/1.6 var(--sans);
+  background: var(--night);
+  scrollbar-gutter: stable;
+}
+:root:has(.flat[data-tone='day']) {
+  background: var(--day);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.site {
+  position: relative;
+  color: var(--ink);
+  font-size: var(--text-body);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-h1);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-h3);
+}
+p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.4;
+}
+.muted {
+  color: var(--muted);
+}
+.figure {
+  font-family: var(--mono);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: progress;
+}
+a,
+button {
+  text-underline-offset: 0.3em;
+}
+:is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.skip {
+  position: fixed;
+  top: 0;
+  left: 0.75rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  color: var(--ground);
+  background: var(--ink);
+  transform: translateY(-110%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Actions. The cut corner repeats the 45° ticks of the distance meter. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem clamp(1rem, 0.6rem + 1.6vw, 1.5rem);
+}
+.actions:empty {
+  display: none;
+}
+.button,
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.button {
+  --fill: var(--accent);
+  padding: 0.6rem 1.2rem;
+  color: var(--dark);
+  background: linear-gradient(-45deg, transparent 0.6rem, var(--fill) 0);
+}
+.button:hover {
+  --fill: #dcbf8c;
+}
+.link {
+  text-decoration: underline 1px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* A quiet list of technologies, read as one line of text. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  color: var(--muted);
+}
+.tags li:not(:last-child)::after {
+  content: ',';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
