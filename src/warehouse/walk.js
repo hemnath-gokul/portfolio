@@ -1,5 +1,6 @@
 import { SKILLS } from '../utils/constants'
 import { LENGTH, STOPS, ZONES } from './config'
+import { createPace } from './pace'
 import { locate, metresAt, nightAt, zoneAt } from './route'
 
 // Space the floating controls take from the scene, in pixels.
@@ -78,8 +79,8 @@ export function followWalk({ onStop, onSkill, onFail }) {
   let started = false,
     ready = false,
     frame = 0,
-    last = 0,
-    slow = 0
+    timer = 0
+  const judge = createPace(() => world?.cheaper())
 
   function show(n) {
     if (n === active) return
@@ -115,12 +116,8 @@ export function followWalk({ onStop, onSkill, onFail }) {
     canvas._drawCalls = world.drawCalls()
     canvas._quality = world.quality()
     canvas.classList.add('ready')
-    const elapsed = now - last
-    if (elapsed > 34 && elapsed < 200 && ++slow > 25) {
-      world.cheaper()
-      slow = 0
-    }
-    last = now
+    cancelAnimationFrame(timer)
+    timer = requestAnimationFrame((next) => judge(next - now))
   }
   function wake() {
     if (!frame && !signal.aborted) frame = requestAnimationFrame(draw)
@@ -258,6 +255,7 @@ export function followWalk({ onStop, onSkill, onFail }) {
     controller.abort()
     clearTimeout(restoreTimer)
     cancelAnimationFrame(frame)
+    cancelAnimationFrame(timer)
     observer.disconnect()
     canvas.classList.remove('ready')
     world?.dispose()

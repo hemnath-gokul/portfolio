@@ -55,6 +55,39 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
 
   const yieldSlice = () => new Promise((next) => setTimeout(next, 0))
   let compiled
+  let disposed = false
+
+  // The first time three.js draws an object, it sends its shapes and pictures to the graphics
+  // card. Doing that for the whole building at once freezes the page, so draw it in small
+  // groups, one per task, while the canvas is still hidden.
+  async function warmUp(signal) {
+    const groups = scene.children.filter((child) => child.visible && !child.isLight)
+    const culled = []
+    for (const group of groups) {
+      group.visible = false
+      group.traverse((part) => {
+        if (part.frustumCulled) culled.push(part)
+        part.frustumCulled = false
+      })
+    }
+    let slice = performance.now()
+    let batch = []
+    for (const [n, group] of groups.entries()) {
+      group.visible = true
+      batch.push(group)
+      if (batch.length < 4 && n < groups.length - 1) continue
+      renderer.render(scene, cam.camera)
+      for (const done of batch) done.visible = false
+      batch = []
+      if (performance.now() - slice < 8) continue
+      await yieldSlice()
+      if (signal.aborted || disposed) return
+      slice = performance.now()
+    }
+    for (const group of groups) group.visible = true
+    for (const part of culled) part.frustumCulled = true
+  }
+
   return {
     // Build rooms/stations, prepare shaders, atlas paintings, and optional portrait texture
     // across yielded frames so the main thread stays responsive during 3D startup.
@@ -100,9 +133,11 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
       }
       kit.flushAtlas()
       await Promise.all([compiled, ...asyncTasks])
+      if (!signal.aborted && !disposed) await warmUp(signal)
     },
     // Three.js keeps checking on shaders until compiled, so wait before disposing.
     async dispose() {
+      disposed = true
       await compiled?.catch(() => {})
       kit.dispose()
       scene.traverse((object) => {
