@@ -138,7 +138,7 @@ export function followWalk({ onStop, onSkill, onFail }) {
       if (w <= 896 || beat.dataset.align === 'center')
         return { x: w / 2, y: (HUD + top) / 2, w, h: Math.max(top - HUD, 110) }
       const [from, to] = beat.dataset.align === 'left' ? [text.right, w - METER] : [0, text.left]
-      return { x: (from + to) / 2, y: h / 2 + 20, w: to - from, h: h - HUD }
+      return { x: (from + to) / 2, y: h / 2 + 20, w: Math.max(to - from, w * 0.35), h: h - HUD }
     })
     // The poster and the camera share the same optical center and projection.
     const [home] = frames
