@@ -7,9 +7,11 @@ import { createServer } from 'vite'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const largeOut = new URL('../src/assets/pavilion.webp', import.meta.url)
 const smallOut = new URL('../src/assets/pavilion-small.webp', import.meta.url)
+const previewOut = new URL('../public/preview.jpg', import.meta.url)
 
 // Renders the opening plaza frame directly from the real Three.js scene so the
-// poster and the 3D canvas align pixel-for-pixel before 3D initializes.
+// poster and the 3D canvas align pixel-for-pixel before 3D initializes, plus the
+// 1200x630 social preview image in public/preview.jpg.
 async function render() {
   const server = await createServer({
     root,
@@ -26,7 +28,7 @@ async function render() {
     await page.goto(url, { waitUntil: 'domcontentloaded' })
     await page.evaluate(() => document.fonts.ready)
 
-    const { large, small } = await page.evaluate(async () => {
+    const { large, small, preview } = await page.evaluate(async () => {
       const [{ buildWarehouse }, { STOPS }] = await Promise.all([
         import('/src/warehouse/scene/index.js'),
         import('/src/warehouse/config.js'),
@@ -58,8 +60,31 @@ async function render() {
       ctx.drawImage(canvas, 0, 0, 1600, 1600)
       const smallData = smallCanvas.toDataURL('image/webp', 0.46)
 
+      // 1200x630 Open Graph card cropped cleanly around the architectural pavilion and nameplate.
+      const ogCanvas = document.createElement('canvas')
+      ogCanvas.width = 1200
+      ogCanvas.height = 630
+      const og = ogCanvas.getContext('2d')
+      og.drawImage(canvas, 320, 820, 2560, 1344, 0, 0, 1200, 630)
+      const grad = og.createLinearGradient(0, 410, 0, 630)
+      grad.addColorStop(0, 'rgba(17, 24, 32, 0)')
+      grad.addColorStop(0.55, 'rgba(17, 24, 32, 0.76)')
+      grad.addColorStop(1, 'rgba(17, 24, 32, 0.94)')
+      og.fillStyle = grad
+      og.fillRect(0, 410, 1200, 220)
+      og.fillStyle = '#c9a66b'
+      og.font = '500 18px "DM Mono", monospace'
+      og.fillText('THE ENGINEERING PAVILION', 56, 514)
+      og.fillStyle = '#f5f5f0'
+      og.font = '700 44px "Sora", sans-serif'
+      og.fillText('Hemnath Gokul · Java Full-Stack Developer', 56, 566)
+      og.fillStyle = '#c4cad0'
+      og.font = '400 22px "Sora", sans-serif'
+      og.fillText('2026 B.E. CSE Graduate · Spring Boot, React, TypeScript, MySQL & AI/ML', 56, 602)
+      const previewData = ogCanvas.toDataURL('image/jpeg', 0.88)
+
       await world.dispose()
-      return { large: largeData, small: smallData }
+      return { large: largeData, small: smallData, preview: previewData }
     })
 
     const save = (target, dataUrl) => {
@@ -69,7 +94,10 @@ async function render() {
     }
     const largeBytes = save(largeOut, large)
     const smallBytes = save(smallOut, small)
-    console.log(`Rendered pavilion.webp (${largeBytes} B) and pavilion-small.webp (${smallBytes} B)`)
+    const previewBytes = save(previewOut, preview)
+    console.log(
+      `Rendered pavilion.webp (${largeBytes} B), pavilion-small.webp (${smallBytes} B), preview.jpg (${previewBytes} B)`,
+    )
   } finally {
     await browser.close()
     await server.close()
