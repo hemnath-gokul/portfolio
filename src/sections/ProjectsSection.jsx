@@ -3,7 +3,7 @@ import Headline from '../components/Headline'
 import ProjectCard from '../components/ProjectCard'
 import { PROJECTS, PROJECTS_INTRO } from '../utils/constants'
 
-export default function ProjectsSection({ walk }) {
+export default function ProjectsSection({ walk, onOpenCase }) {
   return (
     <section id="projects" aria-labelledby="projects-title">
       <Beat stop="projects" align="center">
@@ -17,6 +17,7 @@ export default function ProjectsSection({ walk }) {
           number={n + 1}
           align={n % 2 ? 'right' : 'left'}
           walk={walk}
+          onOpenCase={onOpenCase}
         />
       ))}
     </section>

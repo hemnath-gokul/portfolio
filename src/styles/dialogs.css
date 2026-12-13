@@ -151,3 +151,191 @@ textarea {
     grid-template-columns: 3rem 1fr;
   }
 }
+
+/* Full-screen technical case studies */
+.case-study {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 4rem) max(2rem, env(safe-area-inset-bottom));
+}
+.case-head {
+  position: sticky;
+  top: calc(-1 * max(1.25rem, env(safe-area-inset-top)));
+  z-index: 2;
+  padding-block: 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+}
+.case-title {
+  margin-top: 0.2rem;
+  font-size: var(--text-h2);
+}
+.case-body {
+  display: grid;
+  gap: 2rem;
+  max-width: 62rem;
+  margin-inline: auto;
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.75rem 2.5rem;
+}
+.case-section {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+.case-section h3 {
+  font-size: var(--text-lead);
+  letter-spacing: -0.01em;
+}
+.case-list {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.case-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+.case-stack dt {
+  margin-bottom: 0.25rem;
+}
+.case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 62rem;
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Inline SVG system architecture diagrams */
+.diagram {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+.diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.diagram-node {
+  fill: var(--ground);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.diagram-node-accent {
+  stroke: var(--mark);
+  stroke-width: 2;
+}
+.diagram-node-title {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+.diagram-node-detail {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.diagram-edge {
+  stroke: var(--mark);
+  stroke-width: 1.5;
+}
+.diagram-arrow {
+  fill: var(--mark);
+}
+.diagram-edge-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.diagram-caption {
+  font-size: var(--text-small);
+}
+
+/* Print-ready résumé dialog */
+.resume-sheet {
+  width: min(52rem, 96vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.resume-doc {
+  display: grid;
+  gap: 1.25rem;
+  font-size: 0.9375rem;
+}
+.resume-header {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-family: var(--mono);
+  font-size: var(--text-small);
+}
+.resume-block {
+  display: grid;
+  gap: 0.45rem;
+}
+.resume-block h3 {
+  font-family: var(--mono);
+  font-size: var(--text-small);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mark);
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+  #root,
+  dialog.resume-sheet[open] {
+    display: block !important;
+  }
+  .site > :not(.resume-sheet) {
+    display: none !important;
+  }
+  dialog.resume-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #fff !important;
+    color: #14171a !important;
+    --ink: #14171a;
+    --muted: #3b4753;
+    --mark: #6b4f22;
+    --line: rgb(20 23 26 / 0.2);
+  }
+  .resume-sheet .dialog-head {
+    display: none !important;
+  }
+}
