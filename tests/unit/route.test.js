@@ -21,6 +21,11 @@ test('locate stays inside the route when the page overscrolls', () => {
   assert.deepEqual(locate(9999, route), { i: 2, t: 1, u: 0 })
 })
 
+test('locate counts a page that rests a fraction of a pixel short of a stop as there', () => {
+  assert.deepEqual(locate(299.7, route), { i: 1, t: 0, u: 0 })
+  assert.deepEqual(locate(499.5, route), { i: 2, t: 0, u: 0 })
+})
+
 test('settle keeps both ends, rests on each subject and never goes back', () => {
   assert.equal(settle(0, 6), 0)
   assert.equal(settle(1, 6), 1)

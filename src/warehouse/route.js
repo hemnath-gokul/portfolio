@@ -14,7 +14,8 @@ export function locate(y, route) {
   for (const [i, { start, hold }] of route.entries()) {
     if (y <= start + hold || i === route.length - 1) return { i, t: clamp((y - start) / hold), u: 0 }
     const next = route[i + 1].start
-    if (y < next) return { i, t: 1, u: (y - start - hold) / (next - start - hold) }
+    // Browsers round scroll positions, so a page can rest up to a pixel short of a stop.
+    if (y < next - 1) return { i, t: 1, u: (y - start - hold) / (next - start - hold) }
   }
 }
 
