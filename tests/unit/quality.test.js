@@ -17,6 +17,14 @@ test('selectQuality chooses high tier for capable desktop and low tier for phone
 
   const lowRamDesktop = selectQuality({ width: 1280, coarse: false, memory: 2 })
   assert.equal(lowRamDesktop.tier, 'low')
+
+  const landscapeShort = selectQuality({ width: 920, height: 410, coarse: false, memory: 8 })
+  assert.equal(landscapeShort.tier, 'low')
+  assert.equal(landscapeShort.shadows, false)
+  assert.equal(landscapeShort.reflections, false)
+
+  const dualCore = selectQuality({ width: 1440, height: 900, coarse: false, memory: 8, cores: 2 })
+  assert.equal(dualCore.tier, 'low')
 })
 
 test('stepDown lowers ratio to minDpr, then disables reflections, then shadows', () => {

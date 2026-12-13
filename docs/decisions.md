@@ -189,3 +189,22 @@ replace the current entry so Browser Back always closes the dialog and returns t
 [ambience.js](../src/audio/ambience.js) synthesizes subtle room tone with the Web Audio API and
 is imported only after a visitor turns sound on. [Cursor.jsx](../src/components/Cursor.jsx) is
 loaded only on fine-pointer devices without reduced motion.
+
+## 22. Safe areas, 44 px touch targets and mobile bar separation
+
+[index.html](../index.html) enables `viewport-fit=cover` so [hud.css](../src/styles/hud.css),
+[beats.css](../src/styles/beats.css), [dialogs.css](../src/styles/dialogs.css) and
+[simple.css](../src/styles/simple.css) respect notch insets in portrait and landscape. Under
+`56 rem`, `.hud-actions .hud-sound` hides cleanly in favor of the Menu drawer so the compact
+distance readout never overlaps the header pills down to `360 × 800`, while meter markers,
+menu exhibit links, and contact rows maintain at least `44 px` (`2.75 rem`) hit height.
+
+## 23. React error boundaries isolate optional chunks and protect core access
+
+[ErrorBoundary.jsx](../src/components/ErrorBoundary.jsx) wraps the root `<App />` in
+[main.jsx](../src/main.jsx) with an accessible recovery view carrying core profile, email, GitHub,
+and LinkedIn links, and wraps [CaseStudy.jsx](../src/components/CaseStudy.jsx),
+[ResumeSheet.jsx](../src/components/ResumeSheet.jsx) and lazy [Cursor.jsx](../src/components/Cursor.jsx)
+in [App.jsx](../src/App.jsx) so a failed chunk or subtree error cannot crash the page.
+[useCaseRoute.js](../src/hooks/useCaseRoute.js) restores opener focus without scrolling after
+`dialog.close()` and `popstate`.
