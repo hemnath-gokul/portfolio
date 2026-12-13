@@ -335,34 +335,3 @@ textarea {
   letter-spacing: 0.06em;
   color: var(--mark);
 }
-
-@media print {
-  body > * {
-    display: none !important;
-  }
-  #root,
-  dialog.resume-sheet[open] {
-    display: block !important;
-  }
-  .site > :not(.resume-sheet) {
-    display: none !important;
-  }
-  dialog.resume-sheet {
-    position: static !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    background: #fff !important;
-    color: #14171a !important;
-    --ink: #14171a;
-    --muted: #3b4753;
-    --mark: #6b4f22;
-    --line: rgb(20 23 26 / 0.2);
-  }
-  .resume-sheet .dialog-head {
-    display: none !important;
-  }
-}

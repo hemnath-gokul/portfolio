@@ -1,0 +1,134 @@
+/* Printing. An open résumé or case study prints on its own. Otherwise the whole page prints as
+   plain text, from either view. Some rules need !important because they undo layouts with
+   more specific selectors. */
+@page {
+  margin: 14mm;
+}
+@media print {
+  .site,
+  .site :is(.beat, dialog) {
+    --ground: #fff !important;
+    --ink: #14171a !important;
+    --muted: #3b4753 !important;
+    --mark: #6b4f22 !important;
+    --line: rgb(20 23 26 / 0.26) !important;
+    color-scheme: light !important;
+  }
+  /* Every size on the page follows from this one. */
+  html {
+    font-size: 75% !important;
+  }
+  html,
+  body,
+  .site {
+    min-height: 0 !important;
+    color: #14171a;
+    background: #fff !important;
+  }
+  #loader,
+  .skip,
+  .hud,
+  .meter,
+  .poster,
+  #scene,
+  .cursor-tag,
+  .site-footer,
+  .site main :is(.actions, .pick),
+  .flat #home .panel::after,
+  .walk .panel::before,
+  .site:has(> dialog[open]) > :not(dialog) {
+    display: none !important;
+  }
+
+  .site main section {
+    padding: 1.25rem 0 !important;
+  }
+  .site main .beat {
+    height: auto !important;
+    margin: 0 0 1.25rem !important;
+    break-inside: avoid;
+  }
+  .site main .panel {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+  }
+  .site main .panel-body {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    text-align: left !important;
+  }
+  .site main .panel-body > * {
+    width: 100%;
+    text-align: left !important;
+  }
+  .site main .panel-body > * + * {
+    margin-top: 0.5rem !important;
+  }
+  .flat .portrait-full {
+    display: none;
+  }
+  .headline .line > span {
+    transform: none !important;
+  }
+  .shot img {
+    max-width: 40%;
+  }
+  .skill-groups {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1rem !important;
+    width: 100%;
+  }
+  .skill-groups > * {
+    grid-area: auto !important;
+    visibility: visible !important;
+  }
+  .skill-list {
+    display: block !important;
+  }
+  .skill-chip {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  dialog:is(.resume-sheet, .case-study)[open] {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .resume-sheet .dialog-head,
+  .case-study :is(.icon-button, .case-foot) {
+    display: none !important;
+  }
+  .case-head {
+    position: static !important;
+  }
+  .case-section,
+  .resume-block {
+    break-inside: avoid;
+  }
+  /* The résumé is meant to fit on one sheet of A4. */
+  .resume-doc {
+    gap: 0.8rem;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .resume-doc p {
+    max-width: none;
+  }
+  .resume-block {
+    gap: 0.3rem;
+  }
+}

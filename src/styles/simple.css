@@ -17,12 +17,12 @@
   background: none;
   backdrop-filter: none;
 }
-.flat section {
+.flat main section {
   padding: clamp(3rem, 8vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2), env(safe-area-inset-right))
     clamp(3rem, 8vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2), env(safe-area-inset-left));
   scroll-margin-top: 4.5rem;
 }
-.flat section + section {
+.flat main section + section {
   border-top: 1px solid var(--line);
 }
 .flat #home {
