@@ -149,7 +149,9 @@ using mirrored instances under a puddle-masked surface rather than a second rend
 
 [quality.js](../src/warehouse/scene/quality.js) selects a starting tier from screen width, pointer
 type and reported device memory (`high` on capable desktops; `low` below 896 px or on coarse
-pointers, with reflections and dynamic shadows off). If sustained frames stay slower than 34 ms,
+pointers, with reflections and dynamic shadows off). [pace.js](../src/warehouse/pace.js) then times
+each drawing to the very next animation frame, because the scene is only drawn while scrolling and
+a pause between two scrolls is not a slow frame. When slow frames (over 34 ms) outnumber quick ones by 25,
 `stepDown()` lowers pixel ratio down to 0.75, then disables reflections, then disables shadows.
 
 ## 16. The opening loader tracks real milestones and opens within 6 seconds
@@ -158,6 +160,10 @@ pointers, with reflections and dynamic shadows off). If sustained frames stay sl
 the simple view active from first paint. [loader.js](../src/loader.js) advances progress only as the
 app mounts, the matching poster decodes and fonts finish loading, then splits open along the brass
 seam (or opens automatically after 6 seconds if assets stall).
+
+A small script inside the page covers the case where the site's own code fails or takes more than
+6 seconds: it removes the loader and shows the `<noscript>` text with a Try again link. If the code
+arrives after that, the full site replaces the text.
 
 ## 17. A lost graphics context recovers once before falling back
 
@@ -187,7 +193,8 @@ replace the current entry so Browser Back always closes the dialog and returns t
 ## 21. Audio and cursor load only where active
 
 [ambience.js](../src/audio/ambience.js) synthesizes subtle room tone with the Web Audio API and
-is imported only after a visitor turns sound on. [Cursor.jsx](../src/components/Cursor.jsx) is
+is imported only after a visitor turns sound on. A returning visitor who left it on hears it again
+from their first click or key. Turning it off, or hiding the tab, suspends the audio engine. [Cursor.jsx](../src/components/Cursor.jsx) is
 loaded only on fine-pointer devices without reduced motion.
 
 ## 22. Safe areas, 44 px touch targets and mobile bar separation
@@ -219,4 +226,19 @@ into the root `index.html` during dev and build without modifying `experiments/`
 
 To keep initial 3D startup responsive, [scene/index.js](../src/warehouse/scene/index.js) builds
 individual rooms and exhibits in `8 ms` yielded slices inside `prepare(signal)` before
-`compileAsync()` completes.
+`compileAsync()` completes. Shaders ready, it draws the building in groups of four objects while the
+canvas is still hidden, so the graphics card receives it over several frames. The first drawing
+used to block the page for 82–147 ms on desktop (4 starts) and now takes about 50 ms. With the
+processor slowed 4 times, that step went from 140–239 ms to about 60 ms on a phone-sized screen;
+loading and building the code still has tasks of up to about 200 ms there.
+
+## 25. Every view can be printed
+
+[print.css](../src/styles/print.css) prints an open résumé or case study on its own, and otherwise
+the whole page as plain text from either view. The résumé fits one sheet of A4.
+
+## 26. The parcel waits past each exhibit, and the gallery walls catch light
+
+In [camera.js](../src/warehouse/scene/camera.js) the parcel crosses to the far side of an exhibit
+before the visitor stops there, so it never stands in front of one. The gallery is still the dark
+room of the walk, but its walls are mid-slate and each pool of light reaches them.
