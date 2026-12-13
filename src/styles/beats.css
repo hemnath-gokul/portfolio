@@ -81,6 +81,8 @@
   position: relative;
   max-height: 100%;
   overflow: auto;
+  padding: 0.3rem;
+  scroll-padding: 0.75rem;
 }
 /* A soft-edged scrim keeps text readable over any part of the scene. It is even behind
    the text, fades out beyond it, and reaches the edge of the screen on the text's side. */
@@ -308,6 +310,7 @@
 .rows > li {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
+  align-items: center;
   gap: 0.15rem 1.5rem;
   padding-block: 0.9rem;
   border-top: 1px solid var(--line);
@@ -316,7 +319,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 1.75rem;
+  min-height: 2.75rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -350,7 +353,8 @@
   .walk .beat[data-align] .panel {
     align-content: end;
     justify-items: center;
-    padding: var(--hud) var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+    padding: var(--hud) max(var(--gutter), env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom))
+      max(var(--gutter), env(safe-area-inset-left));
   }
   .walk .panel-body {
     gap: 0.9rem;
@@ -365,9 +369,9 @@
     mask: linear-gradient(transparent, #000 var(--feather));
   }
   .rows > li {
-    grid-template-columns: 5.5rem 1fr;
-    column-gap: 1rem;
-    padding-block: 0.65rem;
+    grid-template-columns: 4.8rem 1fr;
+    column-gap: 0.75rem;
+    padding-block: 0.35rem;
   }
   /* Room for the link back to the top */
   .walk .beat[data-scene='contact'] .panel {

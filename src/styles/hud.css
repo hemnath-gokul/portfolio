@@ -7,7 +7,8 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.75rem;
-  padding: max(1rem, env(safe-area-inset-top)) clamp(0.75rem, 2vw, 2rem) 0;
+  padding: max(1rem, env(safe-area-inset-top)) max(clamp(0.75rem, 2vw, 2rem), env(safe-area-inset-right)) 0
+    max(clamp(0.75rem, 2vw, 2rem), env(safe-area-inset-left));
   pointer-events: none;
 }
 .pill {
@@ -122,8 +123,8 @@
 .meter {
   position: fixed;
   top: 6.5rem;
-  right: 1.25rem;
-  bottom: 2rem;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(2rem, env(safe-area-inset-bottom));
   z-index: 5;
   display: grid;
   grid-template: 1fr auto / auto 2.75rem;
@@ -162,10 +163,10 @@
 }
 .scale a {
   position: absolute;
-  inset: -1.1rem 0 auto;
+  inset: -1.375rem 0 auto;
   display: grid;
   place-items: center;
-  height: 2.2rem;
+  height: 2.75rem;
 }
 .scale a::before {
   content: '';
@@ -242,7 +243,7 @@
     backdrop-filter: none;
   }
   .availability,
-  .hud-sound,
+  .hud-actions .hud-sound,
   .scale,
   .walked,
   .steps {
@@ -280,9 +281,17 @@
   .brand {
     padding: 0 0.6rem;
   }
-  /* Centered between the brand and the wider menu button */
   .meter {
-    padding-right: 1.9rem;
+    inset: max(1rem, env(safe-area-inset-top)) max(5.75rem, env(safe-area-inset-right)) auto
+      max(3.85rem, env(safe-area-inset-left));
+    padding-right: 0;
+  }
+  .readout {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.6875rem;
   }
 }
 @media (max-width: 22rem) {

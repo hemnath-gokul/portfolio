@@ -64,7 +64,9 @@ textarea {
   max-height: none;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: max(1rem, env(safe-area-inset-top)) clamp(0.75rem, 2vw, 2rem) 2rem;
+  padding: max(1rem, env(safe-area-inset-top)) max(clamp(0.75rem, 2vw, 2rem), env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom)) max(clamp(0.75rem, 2vw, 2rem), env(safe-area-inset-left));
+  scroll-padding-top: 4.5rem;
   clip-path: inset(0 0 100%);
   transition:
     clip-path var(--slow) var(--ease),
@@ -126,8 +128,10 @@ textarea {
   color: var(--muted);
 }
 .menu-exhibits a {
-  display: inline-block;
-  padding-block: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.25rem;
 }
 .menu-exhibits a:hover {
   color: var(--ink);
@@ -160,7 +164,9 @@ textarea {
   max-height: none;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 4rem) max(2rem, env(safe-area-inset-bottom));
+  padding: max(1.25rem, env(safe-area-inset-top)) max(clamp(1rem, 4vw, 4rem), env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom)) max(clamp(1rem, 4vw, 4rem), env(safe-area-inset-left));
+  scroll-padding-top: 7rem;
 }
 .case-head {
   position: sticky;
@@ -275,9 +281,30 @@ textarea {
   width: min(52rem, 96vw);
   max-height: 92dvh;
   margin: auto;
-  padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+  padding: 1.5rem max(clamp(1.25rem, 3vw, 2.5rem), env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(clamp(1.25rem, 3vw, 2.5rem), env(safe-area-inset-left));
   overflow: auto;
   overscroll-behavior: contain;
+  scroll-padding-top: 5.5rem;
+}
+.resume-sheet .dialog-head {
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.resume-sheet .dialog-head .actions {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+.resume-sheet .dialog-head .button {
+  white-space: nowrap;
+}
+@media (max-width: 28rem) {
+  .resume-sheet .dialog-head .button {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+  }
 }
 .resume-doc {
   display: grid;
