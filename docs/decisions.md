@@ -131,3 +131,43 @@ The fonts are not preloaded, because on a slow connection they would compete wit
 
 **Cost:** the scaling in [tokens.css](../src/styles/tokens.css) has to be measured again if the
 typeface changes.
+
+## 14. One surface shader and one atlas draw the building
+
+[surface.js](../src/warehouse/scene/surface.js) renders cast concrete, panel joints, tie holes,
+metallic trim, a precomputed light plan and sky gradients in one shader. Static plaques and skill
+cards share a single canvas atlas in [kit.js](../src/warehouse/scene/kit.js), and repeated
+exhibits (skills, hypnogram segments, pedestrian frames, loan bars) are batched into instanced
+meshes. This brought peak draw calls down from 188 to 96 on desktop and 55 on phone.
+
+The wet concrete plaza reflects the extruded `HEMNATH` roofline letters and parting portal doors
+using mirrored instances under a puddle-masked surface rather than a second render pass.
+
+**Cost:** signs cannot be added after `prepare()` finishes without rebuilding the atlas.
+
+## 15. Quality steps down before frame rate drops
+
+[quality.js](../src/warehouse/scene/quality.js) selects a starting tier from screen width, pointer
+type and reported device memory (`high` on capable desktops; `low` below 896 px or on coarse
+pointers, with reflections and dynamic shadows off). If sustained frames stay slower than 34 ms,
+`stepDown()` lowers pixel ratio down to 0.75, then disables reflections, then disables shadows.
+
+## 16. The opening loader tracks real milestones and opens within 6 seconds
+
+[index.html](../index.html) paints the split-seam preloader before JavaScript loads, with a link to
+the simple view active from first paint. [loader.js](../src/loader.js) advances progress only as the
+app mounts, the matching poster decodes and fonts finish loading, then splits open along the brass
+seam (or opens automatically after 6 seconds if assets stall).
+
+## 17. A lost graphics context recovers once before falling back
+
+On the first `webglcontextlost`, [walk.js](../src/warehouse/walk.js) prevents default browser discard,
+frees the stale Three.js scene and waits up to 1.5 seconds for `webglcontextrestored` to rebuild
+at the visitor’s current stop. If restoration fails or a second context loss occurs, the page
+switches cleanly to the simple view.
+
+## 18. First-frame posters are rendered from the live scene
+
+[render-stills.mjs](../scripts/render-stills.mjs) drives the real Three.js plaza scene in Chrome at
+3200 × 3200 and 1600 × 1600 with matching optical framing so the opening poster matches the first
+3D frame without layout or camera jump.
