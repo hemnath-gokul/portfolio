@@ -34,9 +34,9 @@ export function building({ scene, track, box, put, shell, surface }) {
   sky.frustumCulled = false
   scene.add(sky)
 
-  // Enclosed rooms up to the dispatch door at END. Gallery is dark slate; others pale concrete.
+  // Enclosed rooms up to the dispatch door at END. Gallery is slate, left dark between its pools of light; others pale concrete.
   for (const { night, from, to } of ZONES.slice(1)) {
-    const [walls, roof, floor] = night === 1 ? [0x2d3740, 0x1d242b, 0x757d83] : [LIGHT, 0xdfe0dc, CONCRETE]
+    const [walls, roof, floor] = night === 1 ? [0x8c99a5, 0x47525c, 0x8d959b] : [LIGHT, 0xdfe0dc, CONCRETE]
     const start = zAt(from)
     const end = to === LENGTH ? END : zAt(to)
     const middle = (start + end) / 2

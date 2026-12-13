@@ -50,7 +50,7 @@ export function createMood({ scene, surface, track, quality }, { glow, sky }) {
 
     hemi.intensity = mix(2.5, 0.85, n)
     sun.intensity = mix(2.7, 0.45, n)
-    uniforms.ambientLevel.value = mix(1.08, 0.72, n)
+    uniforms.ambientLevel.value = mix(1.08, 1, n)
     uniforms.sunStrength.value = mix(1.0, 0.25, n)
     uniforms.sunlight.value.setHex(0xfffaf3).lerp(dusk, n * 0.4)
     uniforms.fillColor.value.setHex(0xd4d6d2).lerp(night, n * 0.85)
