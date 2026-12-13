@@ -36,6 +36,24 @@ test('switching views keeps the place and remembers the choice', async ({ page }
   await atStop(page, 'pedestrians')
 })
 
+test.describe('in a window where stops start between two pixels', () => {
+  // The browser rounds scroll positions, so it rests just before the start of Expertise.
+  test.use({ viewport: { width: 1000, height: 677 } })
+
+  test('returning to the 3D view shows the skills that the camera faces', async ({ page }) => {
+    await open(page)
+    await visit(page, 'expertise')
+    await page.getByRole('button', { name: 'Tools' }).click()
+    await expect(page.getByRole('button', { name: 'Tools' })).toHaveAttribute('aria-pressed', 'true')
+    await switchView(page, 'Simple view')
+    await expect(simple(page)).toBeVisible()
+    await switchView(page, '3D view')
+    await running(page)
+    await atStop(page, 'expertise')
+    await expect(page.getByRole('button', { name: 'Languages' })).toHaveAttribute('aria-pressed', 'true')
+  })
+})
+
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
