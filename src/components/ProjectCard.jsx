@@ -1,8 +1,9 @@
 import { useRef } from 'react'
+import { hasCaseStudy } from '../content/case-studies'
+import { PROJECTS, isWebLink } from '../utils/constants'
 import Beat from './Beat'
 import Headline from './Headline'
 import Icon from './Icon'
-import { PROJECTS, isWebLink } from '../utils/constants'
 
 // Each picture is named after the id of its project.
 const pictures = Object.fromEntries(
@@ -12,12 +13,12 @@ const pictures = Object.fromEntries(
 )
 
 // One exhibit. In the walk its image opens on request, because the 3D station is the picture.
-export default function ProjectCard({ project, number, align, walk }) {
+export default function ProjectCard({ project, number, align, walk, onOpenCase }) {
   const { id, title, description, github, live, liveNote, alt, stack } = project
   const preview = useRef(null)
   const links = [
-    { href: github, label: 'View on GitHub' },
-    { href: live, label: 'Live demo' + (liveNote ? ` (${liveNote})` : '') },
+    { href: github, label: 'View on GitHub', cursor: 'READ' },
+    { href: live, label: 'Live demo' + (liveNote ? ` (${liveNote})` : ''), cursor: 'VIEW' },
   ].filter(({ href }) => isWebLink(href))
   const picture = (
     <img src={pictures[id]} alt={alt} loading="lazy" decoding="async" width="960" height="540" />
@@ -46,13 +47,25 @@ export default function ProjectCard({ project, number, align, walk }) {
         ))}
       </ul>
       <div className="actions">
-        {links.map(({ href, label }, n) => (
+        {hasCaseStudy(id) && onOpenCase && (
+          <button
+            type="button"
+            className="button"
+            data-cursor="OPEN"
+            onClick={(event) => onOpenCase(id, event.currentTarget)}
+            aria-label={'Case study: ' + title}
+          >
+            Case study
+          </button>
+        )}
+        {links.map(({ href, label, cursor }, n) => (
           <a
             key={href}
-            className={n ? 'link' : 'button'}
+            className={!hasCaseStudy(id) && n === 0 ? 'button' : 'link'}
             href={href}
             target="_blank"
             rel="noreferrer"
+            data-cursor={cursor}
             aria-label={label + ': ' + title}
           >
             {label} <Icon name="external" size={16} />
@@ -62,6 +75,7 @@ export default function ProjectCard({ project, number, align, walk }) {
           <button
             className="link"
             type="button"
+            data-cursor="VIEW"
             onClick={() => preview.current.showModal()}
             aria-label={'Preview ' + title}
           >
