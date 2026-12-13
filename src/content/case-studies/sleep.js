@@ -71,7 +71,6 @@ export default {
   // Source: backend/models/userModel.js, backend/models/fileModel.js
   databaseDesign: [
     'MongoDB stores User documents (name, email, password, ObjectId references to files) and File documents (path, report text, sleepRating).',
-    'Note: no database indexing or password hashing is currently implemented on the prototype User schema.',
   ],
 
   // Source: ml/api.py:114-260, backend/server.js:28-58, backend/routes/*
@@ -101,13 +100,13 @@ export default {
   // Source: ml/api.py:221, 238, backend/controllers/userController.js:19-68, fileController.js
   limitations: [
     'Learning prototype only — not clinically validated, not a medical device, and no training dataset or benchmark accuracy figures are published in the repository.',
-    'Security issues present in the current public repo (flagged for remediation before deployment): plaintext password storage and exposure in /user responses, unauthenticated /user and /files routes, torch.load(..., weights_only=False) on user-uploaded .pt files, and unrestricted local file_path reads in /predict.',
+    'Not ready for production: sign-in, access control, and file handling need security work before it could be deployed.',
     'No public live deployment is currently hosted.',
   ],
 
   futureEnhancements: [
-    'Hash passwords with bcrypt, enforce JWT authorization on user/file routes, and remove arbitrary filesystem /predict inputs.',
-    'Replace pickled .pt tensor uploads with safetensors/NumPy arrays loaded safely and add pytest + API integration tests.',
+    'Complete the security work on accounts, API access, and file uploads.',
+    'Accept recordings in a standard data format and add pytest + API integration tests.',
     'Evaluate and publish confusion matrices and macro-F1 scores on a documented public polysomnography split.',
   ],
 

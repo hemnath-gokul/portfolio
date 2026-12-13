@@ -14,7 +14,7 @@ export default {
 
   // Source: home-loan-emi-calculator/src/App.js:12-88, src/Components/Result.js:9-62
   objectives: [
-    'Keep home value, down payment, and loan amount synchronized without NaN or negative edge-case crashes.',
+    'Keep the home value, down payment, and loan amount sliders in step, and treat text that is not a number as zero.',
     'Visualize the ratio between principal and cumulative interest immediately via an interactive Chart.js pie chart.',
     'Format monetary amounts using Indian numbering (en-IN) and handle 0%-interest or zero-term edge cases cleanly.',
   ],
@@ -53,7 +53,7 @@ export default {
 
   // Source: home-loan-emi-calculator/src/App.js:22-32, src/Components/SliderSelect.js:10-79
   workflow: [
-    'Changing Home Value automatically preserves an 80/20 Loan-to-Down-Payment split; adjusting Down Payment or Loan Amount updates its counterpart directly.',
+    'Changing Home Value automatically preserves an 80/20 Loan-to-Down-Payment split; moving the Down Payment or Loan Amount slider updates the other.',
     'toSafeNumber strips formatting commas and rejects non-finite strings before state updates.',
     'Result calls calculateEmiBreakdown on each state change and updates INR summary chips and the Chart.js Pie chart.',
   ],
@@ -77,6 +77,7 @@ export default {
 
   // Source: home-loan-emi-calculator/src/Components/Result.js, src/utils/constants.js:121
   limitations: [
+    'Typing a Down Payment or Loan Amount does not update the other; only the sliders keep them in step.',
     'Calculates a single loan scenario at a time — it does not compare multiple loan offers side by side or export a month-by-month amortization schedule.',
     'Source repository is currently private; only the live Vercel deployment is public.',
   ],
