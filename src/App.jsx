@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useEffectEvent, useRef, useState } from 'react'
 import CaseStudy from './components/CaseStudy'
 import ErrorBoundary from './components/ErrorBoundary'
 import Hud from './components/Hud'
@@ -13,7 +13,7 @@ import ExpertiseSection from './sections/ExpertiseSection'
 import HeroSection from './sections/HeroSection'
 import JourneySection from './sections/JourneySection'
 import ProjectsSection from './sections/ProjectsSection'
-import { save } from './utils/storage'
+import { load, save } from './utils/storage'
 import { STOPS } from './warehouse/config'
 import { useWalkthrough } from './warehouse/useWalkthrough'
 
@@ -42,22 +42,42 @@ export default function App() {
 
   useEffect(() => () => ambienceRef.current?.dispose(), [])
 
-  async function toggleSound() {
-    if (sound) {
-      ambienceRef.current?.stop()
-      save('sound', 'off')
-      setSound(false)
-      return
-    }
-    if (!ambienceRef.current) {
-      const { createAmbience } = await import('./audio/ambience')
-      ambienceRef.current = createAmbience()
-    }
+  async function startSound() {
+    const { createAmbience } = await import('./audio/ambience')
+    ambienceRef.current ??= createAmbience()
     if (ambienceRef.current.start(tone)) {
       save('sound', 'on')
       setSound(true)
     }
   }
+  function toggleSound() {
+    if (!sound) {
+      startSound().catch(() => {})
+      return
+    }
+    ambienceRef.current?.stop()
+    save('sound', 'off')
+    setSound(false)
+  }
+
+  // A returning visitor who left the sound on hears it again from their first click or key.
+  // Browsers don't allow sound before that.
+  const resumeSound = useEffectEvent(({ target }) => {
+    if (load('sound') === 'on' && !target.closest?.('.sound-toggle')) startSound().catch(() => {})
+  })
+  useEffect(() => {
+    const controller = new AbortController()
+    for (const event of ['click', 'keydown'])
+      addEventListener(
+        event,
+        (first) => {
+          controller.abort()
+          resumeSound(first)
+        },
+        { signal: controller.signal },
+      )
+    return () => controller.abort()
+  }, [])
 
   function openResume(trigger) {
     resumeOpenerRef.current = trigger ?? document.activeElement
