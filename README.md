@@ -41,7 +41,7 @@ Most edits happen in [src/utils/constants.js](src/utils/constants.js). Search fo
 | --- | --- |
 | Projects | Edit `ALL_PROJECTS`. Their order is the gallery order. A project stays hidden until it has a GitHub or live URL. A new `id` also needs a picture, a size in `plan.js` and an exhibit in `scene/stations`. |
 | Screenshots | Replace the files in `src/assets/projects/`. Each is named after the `id` of its project. The walk opens the entire image in a dialog. The simple view shows a 16∶10 crop. |
-| Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
+| Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time; until then, the résumé button opens a print-ready fallback built from `constants.js`. |
 | Coding profiles | Fill in each public `url` and a verified `value` in `ALL_PROFILES`. Profiles without a URL stay hidden. Those without a value show their description. |
 | Milestones | Add a `date` and `text` to `MILESTONES`, newest first. Only list what has been finished. |
 | Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. They appear in the Journey chapter. |
@@ -63,6 +63,7 @@ The ID is public in the client bundle. Keep secrets out of `VITE_` variables. Wi
 ## Check and publish
 
 ```sh
+npm run check:content
 npm run lint -- --max-warnings=0
 npm test
 npm run test:e2e

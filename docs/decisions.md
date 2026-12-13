@@ -171,3 +171,21 @@ switches cleanly to the simple view.
 [render-stills.mjs](../scripts/render-stills.mjs) drives the real Three.js plaza scene in Chrome at
 3200 × 3200 and 1600 × 1600 with matching optical framing so the opening poster matches the first
 3D frame without layout or camera jump.
+
+## 19. Technology relationships derive from project metadata
+
+[relations.js](../src/utils/relations.js) derives all category filters, technology matches, and
+co-occurring technologies directly from `SKILLS` and `PROJECTS` in [constants.js](../src/utils/constants.js).
+Nothing is maintained in two places.
+
+## 20. Case studies load on demand and use replace-on-step history
+
+Each project’s case study in `src/content/case-studies/` is dynamically imported only when opened,
+keeping the initial bundle unaffected. Opening pushes `#/projects/<id>`, while Previous and Next
+replace the current entry so Browser Back always closes the dialog and returns to the gallery.
+
+## 21. Audio and cursor load only where active
+
+[ambience.js](../src/audio/ambience.js) synthesizes subtle room tone with the Web Audio API and
+is imported only after a visitor turns sound on. [Cursor.jsx](../src/components/Cursor.jsx) is
+loaded only on fine-pointer devices without reduced motion.

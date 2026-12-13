@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test",
+    "check:content": "node scripts/content-checklist.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
