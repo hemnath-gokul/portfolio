@@ -114,7 +114,7 @@ export default {
   ],
 
   futureEnhancements: [
-    'Read-only sandbox demo login button on the sign-in screen for immediate recruiter walkthroughs.',
+    'Read-only guest sign-in, so visitors can try the live demo without an account.',
     'Multi-warehouse stock locations and inter-warehouse transfer movements.',
   ],
 

@@ -72,7 +72,7 @@ export default {
   // Source: README.md:66-85
   solutions: [
     'Exploited linearity of LinearSVC: computed normalized HOG blocks once per pyramid level and summed 105 pre-weighted block dot products per window.',
-    'Ran 3 iterative hard-negative mining rounds, lifting AP@0.5 from 0.317 (no mining) to 0.518 (+63% relative) and halving false positives at 0.1 FPPI.',
+    'Ran 3 iterative hard-negative mining rounds, lifting AP@0.5 from 0.317 (no mining) to 0.518 (+63% relative) and recall at 0.1 false positives per image from 0.129 to 0.224.',
   ],
 
   // Source: README.md:13-25, 58, 81, results/metrics.md, .github/workflows/tests.yml
