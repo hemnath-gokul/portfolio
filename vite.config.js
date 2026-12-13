@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 const resume = 'Hemnath_Gokul_Resume.pdf'
 
 export default defineConfig({
+  // Relative links, so one build works at any address, including a subpath.
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
