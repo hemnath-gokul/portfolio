@@ -43,6 +43,24 @@ export function followPage({ onStop }) {
   }
 }
 
+// A mouse wheel moves in steps, and the camera would jump with each one. Lenis spreads a
+// step over a few frames without changing its length. Everything else scrolls natively.
+async function smoothWheel(signal) {
+  if (!matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
+  const { default: Lenis } = await import('lenis')
+  if (signal.aborted) return
+  const lenis = new Lenis({
+    lerp: 0.12,
+    autoRaf: true,
+    allowNestedScroll: true,
+    prevent: (node) => node.localName === 'dialog',
+  })
+  // Links, keys, the scrollbar and the Back button take over at once.
+  for (const event of ['pointerdown', 'keydown', 'click', 'popstate'])
+    addEventListener(event, () => lenis.reset(), { signal, capture: true })
+  signal.addEventListener('abort', () => lenis.destroy())
+}
+
 // 3D view: scrolling moves the camera, the meter and the text together.
 export function followWalk({ onStop, onSkill, onFail }) {
   const site = document.querySelector('.site')
@@ -139,6 +157,7 @@ export function followWalk({ onStop, onSkill, onFail }) {
       onFail()
     }
     canvas.addEventListener('webglcontextlost', () => fail('The graphics context was lost.'), { signal })
+    smoothWheel(signal).catch((reason) => console.warn('Smooth scrolling is unavailable.', reason))
     Promise.all([import('./scene'), document.fonts.ready])
       .then(async ([{ buildWarehouse }]) => {
         if (signal.aborted) return
