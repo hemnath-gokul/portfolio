@@ -3,11 +3,24 @@ import { EXHIBITS } from '../warehouse/config'
 import { CHAPTERS } from '../warehouse/plan'
 import Icon from './Icon'
 import ResumeLink from './ResumeLink'
+import SoundToggle from './SoundToggle'
 import ThemeToggle from './ThemeToggle'
 
 // Full-screen menu. The native dialog keeps focus inside, closes on Escape and gives
 // focus back to the button that opened it.
-export default function Menu({ ref, chapter, current, walk, canWalk, setView, theme, toggleTheme }) {
+export default function Menu({
+  ref,
+  chapter,
+  current,
+  walk,
+  canWalk,
+  setView,
+  theme,
+  toggleTheme,
+  sound,
+  onToggleSound,
+  onOpenResume,
+}) {
   const close = () => ref.current.close()
   return (
     <dialog ref={ref} className="menu" aria-label="Menu">
@@ -62,7 +75,13 @@ export default function Menu({ ref, chapter, current, walk, canWalk, setView, th
               </button>
             )}
             {!walk && <ThemeToggle theme={theme} onToggle={toggleTheme} />}
-            <ResumeLink />
+            <SoundToggle sound={sound} onToggle={onToggleSound} className="link" />
+            <ResumeLink
+              onOpenResume={(trigger) => {
+                close()
+                onOpenResume?.(trigger)
+              }}
+            />
           </div>
           <ul className="rows">
             {SOCIALS.map(({ label, href, text }) => (

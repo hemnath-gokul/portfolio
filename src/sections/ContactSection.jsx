@@ -71,7 +71,7 @@ function ContactForm() {
   )
 }
 
-export default function ContactSection() {
+export default function ContactSection({ onOpenResume }) {
   const dialog = useRef(null)
   return (
     <section id="contact" aria-labelledby="contact-title">
@@ -94,7 +94,7 @@ export default function ContactSection() {
               Send a message
             </button>
           )}
-          <ResumeLink />
+          <ResumeLink onOpenResume={onOpenResume} />
         </div>
         {formId && (
           <dialog ref={dialog} className="sheet" aria-label="Send a message">
