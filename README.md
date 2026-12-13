@@ -27,7 +27,7 @@ The menu also switches to the simple view, which has the same content as a norma
 | [src/warehouse/plan.js](src/warehouse/plan.js) | Floor plan: the order and length of each chapter |
 | [src/warehouse/route.js](src/warehouse/route.js) | Turns the scroll position into a place on the walk |
 | [src/warehouse/walk.js](src/warehouse/walk.js) | Connects scrolling to the scene, the meter and the text |
-| [src/warehouse/scene.js](src/warehouse/scene.js) | The building, the exhibits and the camera |
+| [src/warehouse/scene](src/warehouse/scene) | The building, its rooms, the exhibits and the camera |
 | [src/styles/tokens.css](src/styles/tokens.css) | Colors, type sizes and spacing |
 | [tests/](tests/) | Unit tests in `unit/` and browser tests in `e2e/` |
 
@@ -39,7 +39,7 @@ Most edits happen in [src/utils/constants.js](src/utils/constants.js). Search fo
 
 | Item | How to update it |
 | --- | --- |
-| Projects | Edit `ALL_PROJECTS`. Their order is the gallery order. A project stays hidden until it has a GitHub or live URL. A new `id` also needs a picture, a size in `plan.js` and an exhibit in `scene.js`. |
+| Projects | Edit `ALL_PROJECTS`. Their order is the gallery order. A project stays hidden until it has a GitHub or live URL. A new `id` also needs a picture, a size in `plan.js` and an exhibit in `scene/stations`. |
 | Screenshots | Replace the files in `src/assets/projects/`. Each is named after the `id` of its project. The walk opens the entire image in a dialog. The simple view shows a 16∶10 crop. |
 | Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time. Both download links stay hidden until it exists. |
 | Coding profiles | Fill in each public `url` and a verified `value` in `ALL_PROFILES`. Profiles without a URL stay hidden. Those without a value show their description. |

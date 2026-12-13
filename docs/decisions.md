@@ -21,7 +21,7 @@ the page is still.
 scene, the meter, the menu and the tests all read the same plan. Another project makes the gallery
 longer and moves everything after it, and the meter's total follows.
 
-**Cost:** a new project needs a size in `plan.js` and an exhibit in `scene.js` before it can appear
+**Cost:** a new project needs a size in `plan.js` and an exhibit in `scene/stations` before it can appear
 in 3D.
 
 ## 3. The 3D walk and the simple view share one page
