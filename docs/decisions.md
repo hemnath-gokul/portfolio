@@ -208,3 +208,15 @@ and LinkedIn links, and wraps [CaseStudy.jsx](../src/components/CaseStudy.jsx),
 in [App.jsx](../src/App.jsx) so a failed chunk or subtree error cannot crash the page.
 [useCaseRoute.js](../src/hooks/useCaseRoute.js) restores opener focus without scrolling after
 `dialog.close()` and `popstate`.
+
+## 24. Build-time SEO, JSON-LD, sitemap and `<noscript>` derive from constants
+
+[constants.js](../src/utils/constants.js) defines one canonical `SITE_URL`, and
+[seo.js](../src/utils/seo.js) builds `<title>`, canonical `<link>`, Open Graph and Twitter metadata,
+Schema.org JSON-LD (`Person`, `WebSite`, `ItemList`), `sitemap.xml`, `robots.txt` and the
+accessible `<noscript>` portfolio summary. [vite.config.js](../vite.config.js) injects these tags
+into the root `index.html` during dev and build without modifying `experiments/`.
+
+To keep initial 3D startup responsive, [scene/index.js](../src/warehouse/scene/index.js) builds
+individual rooms and exhibits in `8 ms` yielded slices inside `prepare(signal)` before
+`compileAsync()` completes.

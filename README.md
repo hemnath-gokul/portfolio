@@ -23,13 +23,14 @@ The menu also switches to the simple view, which has the same content as a norma
 
 | File | What it does |
 | --- | --- |
-| [src/utils/constants.js](src/utils/constants.js) | Profile, skills, projects, links and messages |
+| [src/utils/constants.js](src/utils/constants.js) | Profile, skills, projects, canonical `SITE_URL`, links and messages |
+| [src/utils/seo.js](src/utils/seo.js) | SEO tags, Schema.org JSON-LD, sitemap and `<noscript>` builder |
 | [src/warehouse/plan.js](src/warehouse/plan.js) | Floor plan: the order and length of each chapter |
 | [src/warehouse/route.js](src/warehouse/route.js) | Turns the scroll position into a place on the walk |
 | [src/warehouse/walk.js](src/warehouse/walk.js) | Connects scrolling to the scene, the meter and the text |
 | [src/warehouse/scene](src/warehouse/scene) | The building, its rooms, the exhibits and the camera |
 | [src/styles/tokens.css](src/styles/tokens.css) | Colors, type sizes and spacing |
-| [tests/](tests/) | Unit tests in `unit/` and browser tests in `e2e/` |
+| [tests/](tests/) | Unit tests in `unit/`, E2E and snapshot tests in `e2e/` |
 
 [docs/decisions.md](docs/decisions.md) explains why it is built this way.
 
@@ -40,13 +41,13 @@ Most edits happen in [src/utils/constants.js](src/utils/constants.js). Search fo
 | Item | How to update it |
 | --- | --- |
 | Projects | Edit `ALL_PROJECTS`. Their order is the gallery order. A project stays hidden until it has a GitHub or live URL. A new `id` also needs a picture, a size in `plan.js` and an exhibit in `scene/stations`. |
-| Screenshots | Replace the files in `src/assets/projects/`. Each is named after the `id` of its project. The walk opens the entire image in a dialog. The simple view shows a 16∶10 crop. |
+| Screenshots | Replace the files in `src/assets/projects/`. Each is named after the id of its project. The walk opens the entire image in a dialog. The simple view shows a 16∶10 crop. |
 | Résumé | Add `public/Hemnath_Gokul_Resume.pdf`. Vite checks for this file at startup and build time; until then, the résumé button opens a print-ready fallback built from `constants.js`. |
 | Coding profiles | Fill in each public `url` and a verified `value` in `ALL_PROFILES`. Profiles without a URL stay hidden. Those without a value show their description. |
 | Milestones | Add a `date` and `text` to `MILESTONES`, newest first. Only list what has been finished. |
 | Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. They appear in the Journey chapter. |
-| Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the parcel icon. |
-| First picture | `src/assets/pavilion.webp` (3200 × 3200) and `pavilion-small.webp` (1600 × 1600) are rendered from the plaza scene by running `node scripts/render-stills.mjs` after changing the plaza, opening camera or roofline name. |
+| Search and sharing | Canonical URL, Open Graph tags, Schema.org JSON-LD, `sitemap.xml`, `robots.txt` and `<noscript>` copy are generated from `constants.js` via `src/utils/seo.js` and `vite.config.js`. |
+| First picture & OG card | `src/assets/pavilion.webp` (3200 × 3200), `pavilion-small.webp` (1600 × 1600) and `public/preview.jpg` (1200 × 630) are rendered from the plaza scene by running `node scripts/render-stills.mjs`. |
 
 Restart Vite after adding optional files or changing configuration. Rebuild before publishing. Files in `public/` are included in the published site, so use a résumé intended for public download.
 
