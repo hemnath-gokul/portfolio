@@ -9,6 +9,7 @@ export function createAmbience() {
   let oscFifth = null
   let lfo = null
   let active = false
+  let rest = 0
   let tone = 'night'
 
   function ensureGraph() {
@@ -62,13 +63,23 @@ export function createAmbience() {
     master.gain.setTargetAtTime(target, ctx.currentTime, 0.25)
   }
 
+  function fadeIn() {
+    clearTimeout(rest)
+    ctx.resume?.().catch(() => {})
+    applyLevel(0.035)
+  }
+
+  // Once it is silent, stop the audio engine as well, so that it uses no power.
+  function fadeOut() {
+    applyLevel(0)
+    clearTimeout(rest)
+    rest = setTimeout(() => ctx?.suspend?.().catch(() => {}), 1500)
+  }
+
   function onVisibility() {
     if (!ctx || !active) return
-    if (document.hidden) applyLevel(0)
-    else {
-      ctx.resume?.().catch(() => {})
-      applyLevel(0.035)
-    }
+    if (document.hidden) fadeOut()
+    else fadeIn()
   }
 
   return {
@@ -80,8 +91,7 @@ export function createAmbience() {
       if (!ensureGraph()) return false
       active = true
       document.addEventListener('visibilitychange', onVisibility)
-      ctx.resume?.().catch(() => {})
-      applyLevel(document.hidden ? 0 : 0.035)
+      if (!document.hidden) fadeIn()
       return true
     },
     setTone(nextTone) {
@@ -92,11 +102,12 @@ export function createAmbience() {
     stop() {
       active = false
       document.removeEventListener('visibilitychange', onVisibility)
-      applyLevel(0)
+      if (ctx) fadeOut()
     },
     dispose() {
       active = false
       document.removeEventListener('visibilitychange', onVisibility)
+      clearTimeout(rest)
       try {
         oscLow?.stop()
         oscFifth?.stop()
