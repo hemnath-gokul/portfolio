@@ -96,6 +96,10 @@
   gap: 2.25rem 2rem;
   width: 100%;
 }
+.flat .skill-groups > [data-group-active] {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--mark);
+}
 .flat .skill-groups h3 {
   margin-bottom: 0.5rem;
   font-size: var(--text-lead);
@@ -103,6 +107,7 @@
 }
 .flat .skill-list {
   grid-template-columns: 1fr;
+  gap: 0.15rem;
   font-size: inherit;
   color: var(--muted);
 }
