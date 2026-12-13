@@ -88,10 +88,33 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
     for (const part of culled) part.frustumCulled = true
   }
 
+  // Adds what loads in the background, such as the statue. Its shader and pictures are made ready
+  // before it is shown, so the walk doesn't stutter when it arrives.
+  function welcome(signal, redraw) {
+    const gone = () => signal.aborted || disposed
+    for (const load of kit.later)
+      load(async (object) => {
+        if (gone()) return false
+        const ready = renderer.compileAsync(object, cam.camera, scene)
+        compiled = Promise.all([compiled, ready])
+        await ready
+        for (const picture of gone() ? [] : kit.texturesOf(object)) {
+          renderer.initTexture(picture)
+          await yieldSlice()
+          if (gone()) break
+        }
+        if (gone()) return false
+        redraw?.()
+        return true
+      })
+        .catch((reason) => console.warn('Part of the 3D view did not load.', reason))
+        .finally(() => disposed && kit.dispose())
+  }
+
   return {
-    // Build rooms/stations, prepare shaders, atlas paintings, and optional portrait texture
-    // across yielded frames so the main thread stays responsive during 3D startup.
-    async prepare(signal) {
+    // Build rooms and exhibits, prepare shaders and paint the atlas across yielded frames, so
+    // the main thread stays responsive during 3D startup. `redraw` runs when more arrives later.
+    async prepare(signal, redraw) {
       const buildSteps = [
         () => rooms.push(plaza(kit)),
         () => rooms.push(hall(kit)),
@@ -133,7 +156,9 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
       }
       kit.flushAtlas()
       await Promise.all([compiled, ...asyncTasks])
-      if (!signal.aborted && !disposed) await warmUp(signal)
+      if (signal.aborted || disposed) return
+      await warmUp(signal)
+      welcome(signal, redraw)
     },
     // Three.js keeps checking on shaders until compiled, so wait before disposing.
     async dispose() {
