@@ -1,8 +1,12 @@
-import sleep from '../assets/projects/sleep.svg'
-import inventory from '../assets/projects/inventory.webp'
-import pedestrians from '../assets/projects/pedestrians.webp'
-import loan from '../assets/projects/loan.svg'
-import student from '../assets/projects/student.svg'
+// Facts, links and copy for the whole site. Keep this file free of image imports so
+// that Node can load it in tests.
+
+export function isWebLink(url) {
+  return /^https?:\/\//i.test(url) && URL.canParse(url)
+}
+
+// A project or profile appears on the site once it has a public link to back it up.
+const isPublic = ({ github, live, url }) => [github, live, url].some((link) => link && isWebLink(link))
 
 export const EDUCATION = {
   degree: 'B.E. in Computer Science and Engineering',
@@ -12,10 +16,10 @@ export const EDUCATION = {
 
 export const PROFILE = {
   name: 'Hemnath Gokul',
-  initials: 'HG',
-  badge: 'Fresher · Software Engineer · Java & Full-Stack',
-  status: EDUCATION.year + ' graduate | Fresher | Open to Software Engineer roles',
-  summary: 'B.E. CSE from ' + EDUCATION.institute + '.',
+  role: 'Java Full-Stack Developer',
+  statement: 'Building reliable software, intelligent systems, and meaningful digital experiences.',
+  status: EDUCATION.year + ' Computer Science graduate from Chennai, looking for a first role.',
+  availability: 'Open to entry-level roles',
   about: [
     'I graduated from ' +
       EDUCATION.institute +
@@ -24,7 +28,22 @@ export const PROFILE = {
       ' with a ' +
       EDUCATION.degree +
       '. I’m a fresher looking for my first Software Engineer role.',
-    'I build full-stack applications with Java, Spring Boot and React. In my AI/ML projects, I use Python to turn EEG recordings into sleep-stage reports and detect pedestrians in images.',
+    'I build full-stack applications: REST APIs in Java and Spring Boot, data in MySQL, and React interfaces on top. In my AI/ML projects, I use Python to turn EEG recordings into sleep-stage reports and detect pedestrians in images.',
+  ],
+  // Each point describes something that can be checked in a public repository.
+  approach: [
+    {
+      title: 'Keep each rule in one place',
+      text: 'In StockLedger, every stock change goes through a single service that also writes the history, so the count and its record are saved together.',
+    },
+    {
+      title: 'Test what is likely to break',
+      text: 'One test sends two orders for the last item at the same moment and checks that only one succeeds.',
+    },
+    {
+      title: 'Measure it, then say where it falls short',
+      text: 'The pedestrian detector is scored against OpenCV’s on the same images, and its README lists its limits.',
+    },
   ],
 }
 
@@ -36,118 +55,110 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hemnathcs/', text: 'linkedin.com/in/hemnathcs' },
 ]
 
-export const CERTIFICATIONS = [
-  // TODO: Add verified entries as { title, url }.
-]
-
-export const NAV_LINKS = [
-  { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'coding', label: 'Profiles' },
-  { id: 'education', label: 'Education' },
-  ...(CERTIFICATIONS.length ? [{ id: 'certifications', label: 'Certifications' }] : []),
-  { id: 'contact', label: 'Contact' },
-]
-
+// Each shelving bay in the 3D scene has room for six.
 export const SKILLS = [
-  { category: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
+  { category: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL'] },
   {
     category: 'Backend',
     items: ['Spring Boot', 'Spring Data JPA', 'Spring Security', 'REST APIs', 'FastAPI', 'Node/Express'],
   },
-  { category: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS'] },
-  { category: 'AI/ML', items: ['PyTorch', 'TensorFlow', 'OpenCV', 'CNN-LSTM'] },
-  { category: 'Databases', items: ['MySQL', 'MongoDB'] },
-  { category: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'Postman', 'Maven'] },
+  { category: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS', 'Material UI'] },
+  { category: 'AI/ML', items: ['PyTorch', 'OpenCV', 'CNN-LSTM'] },
+  { category: 'Databases', items: ['MySQL', 'MongoDB', 'Flyway'] },
+  {
+    category: 'Tools',
+    items: ['Git', 'GitHub Actions', 'Docker', 'Postman', 'Maven', 'Testcontainers'],
+  },
 ]
 
 export const PROJECTS_INTRO = 'Personal and academic projects in full-stack development and AI/ML.'
 
-export const PROJECTS = [
+// Listed in gallery order.
+export const ALL_PROJECTS = [
   {
+    id: 'inventory',
+    title: 'StockLedger',
+    description: [
+      'An inventory and order management system with role-based login, low-stock alerts and a sales dashboard.',
+      'Each order locks the product it sells, so two people can’t buy the same last item.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'MySQL', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
+    github: GITHUB + '/inventory-order-management',
+    live: 'https://inventory-order-management-system-ashen-two.vercel.app',
+    liveNote: 'sign-in required',
+    alt: 'StockLedger dashboard showing sales, orders, low stock and revenue trends',
+  },
+  {
+    id: 'sleep',
     title: 'SleepSense AI',
     description: [
-      'Classifies sleep stages from EEG signals using a CNN-LSTM model.',
-      'Turns predictions into readable sleep reports with Gemini.',
+      'Classifies sleep stages from EEG recordings with a CNN-LSTM model, then turns the result into a readable report with Gemini.',
+      'It is a learning project, not a clinical tool.',
     ],
     stack: ['PyTorch', 'CNN-LSTM', 'FastAPI', 'React', 'Node.js', 'MongoDB', 'Gemini', 'Docker Compose'],
     github: GITHUB + '/SleepSense_AI',
-    id: 'sleep',
-    image: sleep,
     alt: 'Illustration of an EEG signal and a sleep-stage chart',
-    featured: true,
   },
   {
-    title: 'Inventory & Order Management System',
-    description: [
-      'Combines role-based login, low-stock alerts and a sales dashboard for tracking orders.',
-      'Built with feature branches, pull requests and CI checks.',
-    ],
-    stack: ['Java', 'Spring Boot', 'MySQL', 'Spring Data JPA', 'Spring Security', 'React', 'GitHub Actions'],
-    github: GITHUB + '/inventory-order-management',
-    live: 'https://inventory-order-management-system-ashen-two.vercel.app',
-    id: 'inventory',
-    image: inventory,
-    alt: 'StockLedger dashboard showing sales, orders, low stock and revenue trends',
-    featured: true,
-  },
-  {
+    id: 'pedestrians',
     title: 'Pedestrian Detection',
     description: [
-      'Detects pedestrians in street images using HOG features and a linear classifier.',
-      'Compares the predicted boxes with OpenCV detections.',
+      'Finds pedestrians in street images using HOG features written from scratch in NumPy and a linear classifier.',
+      'Scored against OpenCV’s built-in detector on the same test images.',
     ],
-    stack: ['Python', 'OpenCV', 'HOG', 'SVM'],
+    stack: ['Python', 'NumPy', 'scikit-learn', 'OpenCV'],
     github: GITHUB + '/hog-pedestrian-detection',
-    id: 'pedestrians',
-    image: pedestrians,
     alt: 'Street photographs with bounding boxes comparing predicted and labelled pedestrians',
-    featured: false,
   },
   {
+    id: 'loan',
     title: 'Home Loan EMI Calculator',
     description: [
-      'Estimates monthly repayments from the loan amount, interest rate and term.',
-      'Lets borrowers compare repayment options in a React app hosted on Vercel.',
+      'Estimates the monthly repayment from the loan amount, interest rate and term.',
+      'A chart shows how much of the total goes to interest.',
     ],
-    stack: ['React', 'Vercel'],
-    github: '', // TODO: Public repository URL
-    live: '', // TODO: Vercel deployment URL
-    id: 'loan',
-    image: loan,
+    stack: ['React', 'Material UI', 'Chart.js'],
+    github: '', // The repository is private.
+    live: 'https://loan-emi-calculator-livid.vercel.app',
     alt: 'Illustration of a house and a rupee calculator',
-    featured: false,
   },
   {
+    id: 'student',
     title: 'Student Management System',
     description: [
       'Manages student records through Spring Boot REST APIs.',
       'Stores records in SQL so they can be retrieved and updated.',
     ],
     stack: ['Java', 'Spring Boot', 'REST APIs', 'SQL'],
-    github: '', // TODO: Public repository URL
-    id: 'student',
-    image: student,
+    github: '', // TODO: Public repository URL. The exhibit stays hidden until there is one.
     alt: 'Illustration of student records in a table',
-    featured: false,
   },
 ]
+export const PROJECTS = ALL_PROJECTS.filter(isPublic)
 
-export function isWebLink(url) {
-  return /^https?:\/\//i.test(url) && URL.canParse(url)
-}
+export const MILESTONES = [
+  { date: 'Dec 2026', text: 'Published StockLedger, SleepSense AI and Pedestrian Detection on GitHub.' },
+  { date: 'Mar 2026', text: 'Published the Home Loan EMI Calculator.' },
+]
 
-export const PROFILES = [
+export const ALL_PROFILES = [
   // TODO: Fill in public profile URLs and verified values.
+  { name: 'GitHub', description: 'Source code and project repositories', url: GITHUB, value: '' },
   { name: 'LeetCode', description: 'Data structures and algorithms', url: '', value: '' },
   { name: 'HackerRank', description: 'Programming challenges', url: '', value: '' },
-  { name: 'GitHub', description: 'Source code and project repositories', url: GITHUB, value: '' },
+]
+export const PROFILES = ALL_PROFILES.filter(isPublic)
+
+export const CERTIFICATIONS = [
+  // TODO: Add verified entries as { title, url }.
+]
+
+export const ARTICLES = [
+  // TODO: Add published technical writing as { title, url }.
 ]
 
 export const CONTACT = {
-  heading: 'Open to fresher roles and opportunities',
+  heading: 'Let’s build something meaningful.',
   invitation: 'Have a Software Engineer opening or a question about a project? Get in touch.',
   messages: {
     sending: 'Sending your message…',

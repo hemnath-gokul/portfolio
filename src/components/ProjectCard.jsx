@@ -1,73 +1,81 @@
 import { useRef } from 'react'
+import Beat from './Beat'
+import Headline from './Headline'
 import Icon from './Icon'
-import { isWebLink } from '../utils/constants'
+import { PROJECTS, isWebLink } from '../utils/constants'
 
-export default function ProjectCard({ project, walk }) {
-  const { id, title, description, github, live, image, alt, stack, featured } = project
+// Each picture is named after the id of its project.
+const pictures = Object.fromEntries(
+  Object.entries(import.meta.glob('../assets/projects/*', { eager: true, import: 'default' })).map(
+    ([path, url]) => [path.split('/').at(-1).split('.')[0], url],
+  ),
+)
+
+// One exhibit. In the walk its image opens on request, because the 3D station is the picture.
+export default function ProjectCard({ project, number, align, walk }) {
+  const { id, title, description, github, live, liveNote, alt, stack } = project
   const preview = useRef(null)
-  const picture = <img src={image} alt={alt} loading="lazy" decoding="async" width="960" height="540" />
+  const links = [
+    { href: github, label: 'View on GitHub' },
+    { href: live, label: 'Live demo' + (liveNote ? ` (${liveNote})` : '') },
+  ].filter(({ href }) => isWebLink(href))
+  const picture = (
+    <img src={pictures[id]} alt={alt} loading="lazy" decoding="async" width="960" height="540" />
+  )
   return (
-    <article className={'stop project' + (featured ? ' featured' : '')} id={id} data-scene>
-      {!walk && <div className="shot">{picture}</div>}
-      <div className="panel">
-        <div className="ticket">
-          <span>Personal &amp; academic projects</span>
-          {featured && (
-            <strong>
-              <Icon name="star" size={15} /> Featured
-            </strong>
-          )}
-        </div>
-        <h3>{title}</h3>
-        <p>{description.join(' ')}</p>
-        <ul className="tags">
-          {stack.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-        <div className="actions">
-          {isWebLink(github) && (
-            <a
-              className="button primary"
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={'View on GitHub — ' + title}
-            >
-              View on GitHub <Icon name="external" size={16} />
-            </a>
-          )}
-          {isWebLink(live) && (
-            <a
-              className="button"
-              href={live}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={'Live Demo — ' + title}
-            >
-              Live Demo <Icon name="external" size={16} />
-            </a>
-          )}
-          {walk && (
-            <button
-              className="link"
-              type="button"
-              onClick={() => preview.current.showModal()}
-              aria-label={'Preview ' + title}
-            >
-              Preview
-            </button>
-          )}
-        </div>
+    <Beat
+      as="article"
+      id={id}
+      stop={id}
+      align={align}
+      className="exhibit"
+      aria-labelledby={id + '-title'}
+      media={!walk && <div className="shot">{picture}</div>}
+    >
+      <p className="figure muted">
+        <span className="sr-only">Project </span>
+        {number} / {PROJECTS.length}
+      </p>
+      <Headline as="h3" id={id + '-title'}>
+        {title}
+      </Headline>
+      <p>{description.join(' ')}</p>
+      <ul className="tags" aria-label="Technologies">
+        {stack.map((tech) => (
+          <li key={tech}>{tech}</li>
+        ))}
+      </ul>
+      <div className="actions">
+        {links.map(({ href, label }, n) => (
+          <a
+            key={href}
+            className={n ? 'link' : 'button'}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label + ': ' + title}
+          >
+            {label} <Icon name="external" size={16} />
+          </a>
+        ))}
+        {walk && (
+          <button
+            className="link"
+            type="button"
+            onClick={() => preview.current.showModal()}
+            aria-label={'Preview ' + title}
+          >
+            Preview
+          </button>
+        )}
       </div>
       {walk && (
-        <dialog ref={preview} aria-label={title}>
+        <dialog ref={preview} className="sheet" aria-label={title}>
           <div className="dialog-head">
-            <strong>{title}</strong>
+            {title}
             <button
               type="button"
               aria-label="Close preview"
-              autoFocus
               className="icon-button"
               onClick={() => preview.current.close()}
             >
@@ -77,6 +85,6 @@ export default function ProjectCard({ project, walk }) {
           {picture}
         </dialog>
       )}
-    </article>
+    </Beat>
   )
 }

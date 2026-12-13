@@ -1,24 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { load, save } from '../utils/storage'
+import { useMedia } from './useMedia'
 
 const STORAGE_KEY = 'portfolio-theme'
 
+// The color theme of the simple view. It follows the system until the visitor picks one.
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored === 'light' || stored === 'dark') return stored
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
+  const system = useMedia('(prefers-color-scheme: dark)') ? 'dark' : 'light'
+  const [choice, setChoice] = useState(() => load(STORAGE_KEY))
+  const theme = choice === 'light' || choice === 'dark' ? choice : system
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#181411' : '#fffdf7')
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    save(STORAGE_KEY, next)
+    setChoice(next)
   }
 
   return { theme, toggleTheme }
