@@ -16,7 +16,7 @@
 }
 .flat section {
   padding: clamp(3rem, 8vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2));
-  scroll-margin-top: 2.5rem;
+  scroll-margin-top: 4.5rem;
 }
 .flat section + section {
   border-top: 1px solid var(--line);
@@ -61,6 +61,34 @@
 }
 .flat .beat[data-scene='approach'] {
   margin-top: 4rem;
+}
+.flat [data-scene='about'] .panel {
+  display: grid;
+  gap: 2rem;
+}
+.flat .portrait-full {
+  width: min(100%, 15.5rem);
+  aspect-ratio: 1200 / 2040;
+  justify-self: center;
+}
+.flat .portrait-full img {
+  height: 100%;
+}
+@media (min-width: 56.01rem) {
+  .flat [data-scene='about'] .panel {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+    gap: 3.5rem;
+  }
+  .flat [data-scene='about'] .panel-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flat [data-scene='about'] .panel-body > * {
+    grid-column: 1;
+  }
+  .flat [data-scene='about'] .panel-body > .headline {
+    grid-area: auto;
+  }
 }
 .flat .skill-groups {
   display: grid;

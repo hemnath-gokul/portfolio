@@ -1,0 +1,26 @@
+/* Preloader reveal transitions along the central glowing seam. Initial paint rules also
+   live inline in index.html so the loader paints before JavaScript runs. */
+.loader[data-state='open'] {
+  pointer-events: none;
+}
+.loader[data-state='open'] .loader-wing.left {
+  transform: translateX(-101%);
+}
+.loader[data-state='open'] .loader-wing.right {
+  transform: translateX(101%);
+}
+.loader[data-state='open'] .loader-seam,
+.loader[data-state='open'] .loader-ui {
+  opacity: 0;
+}
+.loader-wing {
+  transition: transform 0.5s var(--ease);
+}
+.loader-seam,
+.loader-ui {
+  transition: opacity 0.25s var(--ease);
+}
+.loader-skip:hover {
+  border-color: var(--accent);
+  color: var(--light);
+}

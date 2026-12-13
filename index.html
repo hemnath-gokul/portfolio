@@ -13,8 +13,114 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Hemnath Gokul | Software Engineer (Fresher)" />
     <meta name="twitter:description" content="2026 B.E. CSE graduate seeking a first Software Engineer role. Java, React, Spring Boot and AI/ML projects." />
+    <script>
+      ;(() => {
+        try {
+          const asked = new URLSearchParams(location.search).get('view')
+          const saved = localStorage.getItem('view')
+          const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+          const short = matchMedia('(max-height: 26rem)').matches
+          if (asked === 'flat' || (!asked && (saved === 'flat' || (!saved && reduced))) || short) {
+            document.documentElement.dataset.skipLoader = '1'
+          }
+        } catch {}
+      })()
+    </script>
+    <style>
+      [data-skip-loader='1'] #loader {
+        display: none;
+      }
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        color: #f5f5f0;
+        font-family: ui-monospace, Consolas, monospace;
+        overflow: hidden;
+      }
+      .loader-wing {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: 50.5%;
+        background: #111820;
+      }
+      .loader-wing.left {
+        left: 0;
+      }
+      .loader-wing.right {
+        right: 0;
+      }
+      .loader-seam {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: linear-gradient(transparent, #c9a66b 25%, #e6caa0 50%, #c9a66b 75%, transparent);
+        box-shadow: 0 0 18px rgb(201 166 107 / 0.65);
+        transform: translateX(-0.5px);
+      }
+      .loader-ui {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1.25rem 1.75rem;
+        background: rgb(17 24 32 / 0.88);
+      }
+      .loader-pct {
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        letter-spacing: 0.14em;
+      }
+      .loader-skip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 1.15rem;
+        border: 1px solid rgb(245 245 240 / 0.35);
+        border-radius: 2rem;
+        color: #f5f5f0;
+        font-family: system-ui, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .loader-skip:focus-visible {
+        outline: 2px solid #f5f5f0;
+        outline-offset: 3px;
+      }
+    </style>
+    <noscript>
+      <style>
+        #loader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <div id="loader" class="loader" role="region" aria-label="Loading Engineering Pavilion">
+      <div class="loader-wing left" aria-hidden="true"></div>
+      <div class="loader-wing right" aria-hidden="true"></div>
+      <div class="loader-seam" aria-hidden="true"></div>
+      <div class="loader-ui">
+        <span
+          class="loader-pct"
+          data-loader-pct
+          role="progressbar"
+          aria-label="Loading progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >000</span>
+        <span class="sr-only" role="status" aria-live="polite" data-loader-status>Loading architectural view</span>
+        <a class="loader-skip" href="?view=flat">Simple view</a>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

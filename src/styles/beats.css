@@ -135,6 +135,53 @@
   transform: translateY(115%);
 }
 
+/* Portrait architectural slab: pale backing keeps the dark suit crisp in both tones. */
+.portrait-frame {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eae9e4 68%, #c7c8c3);
+  border: 1px solid rgb(20 23 26 / 0.16);
+}
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+}
+.portrait-monogram {
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+.about-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.portrait-inset {
+  width: 3.75rem;
+  height: 4.75rem;
+}
+.portrait-inset img {
+  height: 100%;
+}
+
 /* Expertise */
 .pick {
   display: flex;

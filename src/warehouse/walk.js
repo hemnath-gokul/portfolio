@@ -112,6 +112,8 @@ export function followWalk({ onStop, onSkill, onFail }) {
       return
     }
     world.draw(position)
+    canvas._drawCalls = world.drawCalls()
+    canvas._quality = world.quality()
     canvas.classList.add('ready')
     const elapsed = now - last
     if (elapsed > 34 && elapsed < 200 && ++slow > 25) {
@@ -147,29 +149,92 @@ export function followWalk({ onStop, onSkill, onFail }) {
     wake()
   }
 
+  let losses = 0
+  let restoreTimer = 0
+  let generation = 0
+
+  async function initWorld(run) {
+    const { buildWarehouse } = await import('./scene/index')
+    if (signal.aborted || run !== generation) return
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
+    if (!gl || gl.isContextLost()) {
+      throw new Error('WebGL 2 is not supported.')
+    }
+    const nextWorld = buildWarehouse(canvas, STOPS)
+    if (signal.aborted || run !== generation) {
+      nextWorld.dispose()
+      return
+    }
+    world = nextWorld
+    layout()
+    await world.prepare(signal)
+    if (signal.aborted || run !== generation) {
+      world?.dispose()
+      world = null
+      return
+    }
+    ready = true
+    wake()
+  }
+
   // Three.js loads when the visitor starts to move, so it never delays the first screen.
   function start() {
     if (started || signal.aborted) return
     started = true
+    const run = ++generation
     const fail = (reason) => {
       if (signal.aborted) return
       console.warn('The 3D view is unavailable.', reason)
+      clearTimeout(restoreTimer)
       onFail()
     }
-    canvas.addEventListener('webglcontextlost', () => fail('The graphics context was lost.'), { signal })
+
+    canvas.addEventListener(
+      'webglcontextlost',
+      (event) => {
+        if (signal.aborted) return
+        event.preventDefault()
+        losses += 1
+        generation += 1
+        ready = false
+        canvas.classList.remove('ready')
+        cancelAnimationFrame(frame)
+        frame = 0
+        const stale = world
+        world = null
+        stale?.dispose()
+        if (losses >= 2) {
+          fail('The graphics context was lost repeatedly.')
+          return
+        }
+        clearTimeout(restoreTimer)
+        restoreTimer = setTimeout(() => {
+          if (!signal.aborted && !ready) fail('The graphics context was lost.')
+        }, 1500)
+      },
+      { signal },
+    )
+
+    canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        if (signal.aborted || losses >= 2) return
+        clearTimeout(restoreTimer)
+        const restoredRun = ++generation
+        initWorld(restoredRun).catch(fail)
+      },
+      { signal },
+    )
+
     smoothWheel(signal).catch((reason) => console.warn('Smooth scrolling is unavailable.', reason))
     Promise.all([import('./scene/index'), document.fonts.ready])
-      .then(async ([{ buildWarehouse }]) => {
-        if (signal.aborted) return
-        if (!canvas.getContext('webgl2', { antialias: true, alpha: false }))
-          return fail('WebGL 2 is not supported.')
-        world = buildWarehouse(canvas, STOPS)
-        layout()
-        await world.prepare(signal)
-        ready = true
-        wake()
+      .then(() => {
+        if (signal.aborted || run !== generation) return
+        return initWorld(run)
       })
-      .catch(fail)
+      .catch((reason) => {
+        if (run === generation) fail(reason)
+      })
   }
 
   addEventListener('scroll', wake, { signal, passive: true })
@@ -191,9 +256,11 @@ export function followWalk({ onStop, onSkill, onFail }) {
 
   return () => {
     controller.abort()
+    clearTimeout(restoreTimer)
     cancelAnimationFrame(frame)
     observer.disconnect()
     canvas.classList.remove('ready')
     world?.dispose()
+    world = null
   }
 }

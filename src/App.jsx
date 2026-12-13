@@ -40,7 +40,7 @@ export default function App() {
       )}
       <main id="main" tabIndex={-1}>
         <HeroSection walk={walk} canWalk={canWalk} setView={setView} />
-        <AboutSection />
+        <AboutSection walk={walk} />
         <ExpertiseSection walk={walk} skill={skill} />
         <ProjectsSection walk={walk} />
         <JourneySection />
