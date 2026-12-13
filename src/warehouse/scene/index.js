@@ -28,18 +28,12 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
   const kit = createKit(quality)
   const { scene } = kit
   const setMood = createMood(kit, building(kit))
-  const front = plaza(kit)
   conveyor(kit)
   const box = parcel(kit)
-  const rooms = [front, box.move, hall(kit), skills(kit)]
-  const exhibits = EXHIBITS.map(({ id, at }) => ({
-    id,
-    index: stops.findIndex((stop) => stop.id === id),
-    ...STATIONS[id](kit, zAt(at)),
-  }))
-  rooms.push(corridor(kit), terrace(kit))
-  kit.assemble()
-  const { camera, pose, resize } = createCamera(stops, exhibits, box.group)
+  const rooms = [box.move]
+  const exhibits = []
+  let cam = null
+  let pendingFrames = null
 
   function move({ i, t, u }) {
     const walk = {
@@ -59,19 +53,49 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
     }
   }
 
+  const yieldSlice = () => new Promise((next) => setTimeout(next, 0))
   let compiled
   return {
-    // Prepare shaders, atlas paintings, and optional portrait texture without blocking the main thread.
+    // Build rooms/stations, prepare shaders, atlas paintings, and optional portrait texture
+    // across yielded frames so the main thread stays responsive during 3D startup.
     async prepare(signal) {
-      compiled = renderer.compileAsync(scene, camera)
-      const asyncTasks = []
+      const buildSteps = [
+        () => rooms.push(plaza(kit)),
+        () => rooms.push(hall(kit)),
+        () => rooms.push(skills(kit)),
+        ...EXHIBITS.map(({ id, at }) => () => {
+          exhibits.push({
+            id,
+            index: stops.findIndex((stop) => stop.id === id),
+            ...STATIONS[id](kit, zAt(at)),
+          })
+        }),
+        () => rooms.push(corridor(kit), terrace(kit)),
+        () => {
+          kit.assemble()
+          cam = createCamera(stops, exhibits, box.group)
+          if (pendingFrames) cam.resize(W, H, pendingFrames)
+        },
+      ]
       let slice = performance.now()
+      for (const step of buildSteps) {
+        if (signal.aborted) return
+        step()
+        if (performance.now() - slice >= 8) {
+          await yieldSlice()
+          slice = performance.now()
+        }
+      }
+      if (signal.aborted) return
+      compiled = renderer.compileAsync(scene, cam.camera)
+      const asyncTasks = []
+      slice = performance.now()
       for (const picture of kit.pictures) {
         if (signal.aborted) return
         if (picture.load) asyncTasks.push(picture.load(signal))
         picture.paint()
         if (performance.now() - slice < 8) continue
-        await new Promise((next) => setTimeout(next))
+        await yieldSlice()
         slice = performance.now()
       }
       kit.flushAtlas()
@@ -94,15 +118,17 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
     resize(w, h, free) {
       W = w
       H = h
-      resize(w, h, free)
+      pendingFrames = free
+      cam?.resize(w, h, free)
       renderer.setDrawingBufferSize(W, H, state.ratio)
     },
     draw(position) {
+      if (!cam) return
       const metres = metresAt(position, stops)
-      pose(position, metres)
+      cam.pose(position, metres)
       move(position)
-      setMood(metres, camera.position)
-      renderer.render(scene, camera)
+      setMood(metres, cam.camera.position)
+      renderer.render(scene, cam.camera)
     },
     drawCalls() {
       return renderer.info.render.calls
