@@ -158,7 +158,7 @@ export function followWalk({ onStop, onSkill, onFail }) {
     }
     canvas.addEventListener('webglcontextlost', () => fail('The graphics context was lost.'), { signal })
     smoothWheel(signal).catch((reason) => console.warn('Smooth scrolling is unavailable.', reason))
-    Promise.all([import('./scene'), document.fonts.ready])
+    Promise.all([import('./scene/index'), document.fonts.ready])
       .then(async ([{ buildWarehouse }]) => {
         if (signal.aborted) return
         if (!canvas.getContext('webgl2', { antialias: true, alpha: false }))
