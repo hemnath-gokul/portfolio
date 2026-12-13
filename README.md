@@ -46,7 +46,7 @@ Most edits happen in [src/utils/constants.js](src/utils/constants.js). Search fo
 | Milestones | Add a `date` and `text` to `MILESTONES`, newest first. Only list what has been finished. |
 | Certifications | Add objects with a `title` and optional public credential `url` to `CERTIFICATIONS`. They appear in the Journey chapter. |
 | Search and sharing | Update `index.html` for page metadata and `public/favicon.svg` for the parcel icon. |
-| First picture | `src/assets/pavilion.webp` is the scene's first frame at 3200 × 3200, with the camera centered on a 1120 × 800 viewing area. `pavilion-small.webp` is the same picture at 1600 × 1600. Render both again after changing the plaza, the opening camera or the name on the building. |
+| First picture | `src/assets/pavilion.webp` (3200 × 3200) and `pavilion-small.webp` (1600 × 1600) are rendered from the plaza scene by running `node scripts/render-stills.mjs` after changing the plaza, opening camera or roofline name. |
 
 Restart Vite after adding optional files or changing configuration. Rebuild before publishing. Files in `public/` are included in the published site, so use a résumé intended for public download.
 
