@@ -1,26 +1,75 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import CaseStudy from './components/CaseStudy'
 import Hud from './components/Hud'
+import ResumeSheet from './components/ResumeSheet'
 import Wayfinder from './components/Wayfinder'
+import { useCaseRoute } from './hooks/useCaseRoute'
+import { useMedia } from './hooks/useMedia'
 import { useTheme } from './hooks/useTheme'
-import HeroSection from './sections/HeroSection'
 import AboutSection from './sections/AboutSection'
-import ExpertiseSection from './sections/ExpertiseSection'
-import ProjectsSection from './sections/ProjectsSection'
-import JourneySection from './sections/JourneySection'
 import ContactSection from './sections/ContactSection'
+import ExpertiseSection from './sections/ExpertiseSection'
+import HeroSection from './sections/HeroSection'
+import JourneySection from './sections/JourneySection'
+import ProjectsSection from './sections/ProjectsSection'
+import { save } from './utils/storage'
 import { STOPS } from './warehouse/config'
 import { useWalkthrough } from './warehouse/useWalkthrough'
+
+const Cursor = lazy(() => import('./components/Cursor'))
 
 export default function App() {
   const { walk, canWalk, current, skill, setView } = useWalkthrough()
   const { theme, toggleTheme } = useTheme()
+  const { activeCase, openCase, stepCase, closeCase } = useCaseRoute(current)
+  const fineCursor = useMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)')
+
+  const [resumeOpen, setResumeOpen] = useState(false)
+  const resumeOpenerRef = useRef(null)
+
+  const [sound, setSound] = useState(false)
+  const ambienceRef = useRef(null)
+
   const { chapter } = STOPS.find(({ id }) => id === current)
   // In the walk, light follows the chapters. The simple view follows the visitor's theme.
   const tone = walk || theme === 'dark' ? 'night' : 'day'
 
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]').content = tone === 'night' ? '#111820' : '#eae9e4'
+    ambienceRef.current?.setTone(tone)
   }, [tone])
+
+  useEffect(() => () => ambienceRef.current?.dispose(), [])
+
+  async function toggleSound() {
+    if (sound) {
+      ambienceRef.current?.stop()
+      save('sound', 'off')
+      setSound(false)
+      return
+    }
+    if (!ambienceRef.current) {
+      const { createAmbience } = await import('./audio/ambience')
+      ambienceRef.current = createAmbience()
+    }
+    if (ambienceRef.current.start(tone)) {
+      save('sound', 'on')
+      setSound(true)
+    }
+  }
+
+  function openResume(trigger) {
+    resumeOpenerRef.current = trigger ?? document.activeElement
+    setResumeOpen(true)
+  }
+
+  function closeResume() {
+    setResumeOpen(false)
+    requestAnimationFrame(() => {
+      const opener = resumeOpenerRef.current
+      if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus()
+    })
+  }
 
   return (
     <div
@@ -31,7 +80,20 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Hud {...{ chapter, current, walk, canWalk, setView, theme, toggleTheme }} />
+      <Hud
+        {...{
+          chapter,
+          current,
+          walk,
+          canWalk,
+          setView,
+          theme,
+          toggleTheme,
+          sound,
+          onToggleSound: toggleSound,
+          onOpenResume: openResume,
+        }}
+      />
       {walk && (
         <>
           <canvas id="scene" aria-hidden="true" />
@@ -39,14 +101,21 @@ export default function App() {
         </>
       )}
       <main id="main" tabIndex={-1}>
-        <HeroSection walk={walk} canWalk={canWalk} setView={setView} />
+        <HeroSection walk={walk} canWalk={canWalk} setView={setView} onOpenResume={openResume} />
         <AboutSection walk={walk} />
-        <ExpertiseSection walk={walk} skill={skill} />
-        <ProjectsSection walk={walk} />
+        <ExpertiseSection walk={walk} skill={skill} onOpenCase={openCase} />
+        <ProjectsSection walk={walk} onOpenCase={openCase} />
         <JourneySection />
-        <ContactSection />
+        <ContactSection onOpenResume={openResume} />
       </main>
       {walk && <Wayfinder current={current} chapter={chapter} />}
+      <CaseStudy caseId={activeCase} onStep={stepCase} onClose={closeCase} />
+      <ResumeSheet open={resumeOpen} onClose={closeResume} />
+      {fineCursor && (
+        <Suspense fallback={null}>
+          <Cursor />
+        </Suspense>
+      )}
       <footer className="site-footer">
         <a className="link" href="#home">
           Back to top
