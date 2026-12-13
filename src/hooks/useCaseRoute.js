@@ -9,6 +9,17 @@ export function useCaseRoute(currentStop) {
   const pushedRef = useRef(false)
   const openerRef = useRef(null)
 
+  const restoreFocus = useCallback(() => {
+    const focusOpener = () => {
+      const opener = openerRef.current
+      if (opener && opener.isConnected && typeof opener.focus === 'function') {
+        opener.focus({ preventScroll: true })
+      }
+    }
+    focusOpener()
+    requestAnimationFrame(focusOpener)
+  }, [])
+
   const openCase = useCallback((id, trigger) => {
     openerRef.current = trigger ?? document.activeElement
     if (parseCaseHash(location.hash) === id) {
@@ -26,29 +37,27 @@ export function useCaseRoute(currentStop) {
   }, [])
 
   const closeCase = useCallback(() => {
-    setActiveCase((prev) => {
-      if (!prev) return null
-      if (parseCaseHash(location.hash)) {
-        if (pushedRef.current) {
-          pushedRef.current = false
-          history.back()
-        } else {
-          const fallbackHash = currentStop && currentStop !== 'home' ? '#' + currentStop : '#projects'
-          history.replaceState(history.state, '', fallbackHash)
-        }
+    setActiveCase(null)
+    if (parseCaseHash(location.hash)) {
+      if (pushedRef.current) {
+        pushedRef.current = false
+        history.back()
+      } else {
+        const fallbackHash = currentStop && currentStop !== 'home' ? '#' + currentStop : '#projects'
+        history.replaceState(history.state, '', fallbackHash)
       }
-      return null
-    })
-    requestAnimationFrame(() => {
-      const opener = openerRef.current
-      if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus()
-    })
+    }
   }, [currentStop])
 
   useEffect(() => {
     const sync = () => {
       const next = parseCaseHash(location.hash)
-      if (!next) pushedRef.current = false
+      if (!next) {
+        pushedRef.current = false
+        setActiveCase(null)
+        requestAnimationFrame(() => restoreFocus())
+        return
+      }
       setActiveCase(next)
     }
     addEventListener('popstate', sync)
@@ -57,7 +66,7 @@ export function useCaseRoute(currentStop) {
       removeEventListener('popstate', sync)
       removeEventListener('hashchange', sync)
     }
-  }, [])
+  }, [restoreFocus])
 
-  return { activeCase, openCase, stepCase, closeCase }
+  return { activeCase, openCase, stepCase, closeCase, restoreFocus }
 }

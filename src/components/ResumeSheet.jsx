@@ -30,7 +30,7 @@ export default function ResumeSheet({ open, onClose }) {
       }}
     >
       <div className="dialog-head">
-        <span>Résumé (Print / Save PDF)</span>
+        <span>Résumé</span>
         <div className="actions">
           <button type="button" className="button" onClick={() => window.print()}>
             <Icon name="download" size={16} /> Print / Save PDF

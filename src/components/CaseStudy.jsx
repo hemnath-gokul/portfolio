@@ -20,7 +20,7 @@ function BulletSection({ title, items }) {
 }
 
 // Full-screen accessible technical case study dialog, dynamically loaded per project.
-export default function CaseStudy({ caseId, onStep, onClose }) {
+export default function CaseStudy({ caseId, onStep, onClose, onAfterClose }) {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const [study, setStudy] = useState(null)
@@ -35,8 +35,9 @@ export default function CaseStudy({ caseId, onStep, onClose }) {
       closeRef.current?.focus()
     } else if (dialog.open) {
       dialog.close()
+      onAfterClose?.()
     }
-  }, [caseId, study?.id])
+  }, [caseId, study?.id, onAfterClose])
 
   useEffect(() => {
     if (!caseId) return

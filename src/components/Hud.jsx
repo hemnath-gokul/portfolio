@@ -9,7 +9,7 @@ export default function Hud(props) {
   const menu = useRef(null)
   function openMenu() {
     menu.current.showModal()
-    menu.current.querySelector('[aria-current]').focus()
+    menu.current.querySelector('[aria-current]')?.focus()
   }
   return (
     <header className="hud">

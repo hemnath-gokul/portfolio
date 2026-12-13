@@ -120,7 +120,8 @@ export default function SkillMatrix({ walk, skill, onOpenCase }) {
                       type="button"
                       className="link matrix-case"
                       data-cursor="OPEN"
-                      onClick={() => onOpenCase(id)}
+                      aria-label={'Case study: ' + title}
+                      onClick={(event) => onOpenCase(id, event.currentTarget)}
                     >
                       Case study
                     </button>

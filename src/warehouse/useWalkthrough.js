@@ -43,7 +43,7 @@ export function useWalkthrough() {
   // Start at the linked stop, and keep the visitor's place when the view changes.
   useLayoutEffect(() => {
     const stop = place.current ?? linkedStop()
-    if (stop) document.querySelector(`[data-scene="${stop}"]`).scrollIntoView({ behavior: 'instant' })
+    if (stop) document.querySelector(`[data-scene="${stop}"]`)?.scrollIntoView({ behavior: 'instant' })
   }, [walk])
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function useWalkthrough() {
     const redirect = () => {
       if (parseCaseHash(location.hash)) return
       const id = OLD_LINKS[location.hash.slice(1)]
-      if (id) document.querySelector(`[data-scene="${id}"]`).scrollIntoView()
+      if (id) document.querySelector(`[data-scene="${id}"]`)?.scrollIntoView()
     }
     addEventListener('hashchange', redirect)
     return () => removeEventListener('hashchange', redirect)

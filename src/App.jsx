@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import CaseStudy from './components/CaseStudy'
+import ErrorBoundary from './components/ErrorBoundary'
 import Hud from './components/Hud'
 import ResumeSheet from './components/ResumeSheet'
 import Wayfinder from './components/Wayfinder'
@@ -21,7 +22,7 @@ const Cursor = lazy(() => import('./components/Cursor'))
 export default function App() {
   const { walk, canWalk, current, skill, setView } = useWalkthrough()
   const { theme, toggleTheme } = useTheme()
-  const { activeCase, openCase, stepCase, closeCase } = useCaseRoute(current)
+  const { activeCase, openCase, stepCase, closeCase, restoreFocus } = useCaseRoute(current)
   const fineCursor = useMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)')
 
   const [resumeOpen, setResumeOpen] = useState(false)
@@ -109,12 +110,18 @@ export default function App() {
         <ContactSection onOpenResume={openResume} />
       </main>
       {walk && <Wayfinder current={current} chapter={chapter} />}
-      <CaseStudy caseId={activeCase} onStep={stepCase} onClose={closeCase} />
-      <ResumeSheet open={resumeOpen} onClose={closeResume} />
+      <ErrorBoundary fallback={null} onError={closeCase}>
+        <CaseStudy caseId={activeCase} onStep={stepCase} onClose={closeCase} onAfterClose={restoreFocus} />
+      </ErrorBoundary>
+      <ErrorBoundary fallback={null} onError={closeResume}>
+        <ResumeSheet open={resumeOpen} onClose={closeResume} />
+      </ErrorBoundary>
       {fineCursor && (
-        <Suspense fallback={null}>
-          <Cursor />
-        </Suspense>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <Cursor />
+          </Suspense>
+        </ErrorBoundary>
       )}
       <footer className="site-footer">
         <a className="link" href="#home">
