@@ -1,823 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Hemnath Gokul in 3D</title>
-<meta name="claude:search" content="Interactive 3D portfolio of Hemnath Gokul, a Java and Spring Boot software engineer. Scrolling follows one orange carton through a warehouse, from a roller shutter painted with the name, past racks of skills and scenes for three projects, to a dispatch door with contact details. A button switches to a plain flat page. Also known as a 3D developer portfolio or scroll walk-through.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hemnath Gokul, software engineer working in Java and Spring Boot. Projects, skills and contact details.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
-<style>
-/* ---------- Design tokens ---------- */
-:root {
-  color-scheme: light dark;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Hemnath Gokul | Java Full-Stack Developer (2026 CSE)</title>
+    <link rel="canonical" href="https://hemnath-gokul.github.io/portfolio/" />
+    <meta name="description" content="Hemnath Gokul — 2026 Computer Science graduate from Chennai, looking for a first role. Building reliable software, intelligent systems, and meaningful digital experiences. Built with Java, Spring Boot, React, TypeScript, MySQL, and Python." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hemnath Gokul" />
+    <meta property="og:url" content="https://hemnath-gokul.github.io/portfolio/" />
+    <meta property="og:title" content="Hemnath Gokul | Java Full-Stack Developer (2026 CSE)" />
+    <meta property="og:description" content="Hemnath Gokul — 2026 Computer Science graduate from Chennai, looking for a first role. Building reliable software, intelligent systems, and meaningful digital experiences. Built with Java, Spring Boot, React, TypeScript, MySQL, and Python." />
+    <meta property="og:image" content="https://hemnath-gokul.github.io/portfolio/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hemnath Gokul — The Engineering Pavilion architectural plaza showing extruded HEMNATH lettering" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hemnath Gokul | Java Full-Stack Developer (2026 CSE)" />
+    <meta name="twitter:description" content="Hemnath Gokul — 2026 Computer Science graduate from Chennai, looking for a first role. Building reliable software, intelligent systems, and meaningful digital experiences. Built with Java, Spring Boot, React, TypeScript, MySQL, and Python." />
+    <meta name="twitter:image" content="https://hemnath-gokul.github.io/portfolio/preview.jpg" />
+    <meta name="twitter:image:alt" content="Hemnath Gokul — The Engineering Pavilion architectural plaza showing extruded HEMNATH lettering" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://hemnath-gokul.github.io/portfolio/#person","name":"Hemnath Gokul","jobTitle":"Java Full-Stack Developer","description":"I graduated from Sathyabama Institute of Science and Technology, Chennai, in 2026 with a B.E. in Computer Science and Engineering. I’m a fresher looking for my first Software Engineer role.","url":"https://hemnath-gokul.github.io/portfolio/","email":"mailto:hemsist@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Sathyabama Institute of Science and Technology, Chennai"},"sameAs":["https://github.com/hemnath-gokul","https://www.linkedin.com/in/hemnathcs/"],"knowsAbout":["Java","Python","JavaScript","TypeScript","SQL","Spring Boot","Spring Data JPA","Spring Security","REST APIs","FastAPI","Node/Express","React","Vite","Tailwind CSS","Material UI","PyTorch","OpenCV","CNN-LSTM","MySQL","MongoDB","Flyway","Git","GitHub Actions","Docker","Postman","Maven","Testcontainers"]},{"@type":"WebSite","@id":"https://hemnath-gokul.github.io/portfolio/#website","name":"Hemnath Gokul — The Engineering Pavilion","url":"https://hemnath-gokul.github.io/portfolio/","description":"Hemnath Gokul — 2026 Computer Science graduate from Chennai, looking for a first role. Building reliable software, intelligent systems, and meaningful digital experiences. Built with Java, Spring Boot, React, TypeScript, MySQL, and Python.","author":{"@id":"https://hemnath-gokul.github.io/portfolio/#person"}},{"@type":"ItemList","@id":"https://hemnath-gokul.github.io/portfolio/#projects","name":"Software Engineering Projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","name":"StockLedger","description":"An inventory and order management system with role-based login, low-stock alerts and a sales dashboard. Each order locks the product it sells, so two people can’t buy the same last item.","url":"https://inventory-order-management-system-ashen-two.vercel.app","codeRepository":"https://github.com/hemnath-gokul/inventory-order-management","programmingLanguage":["Java","Spring Boot","Spring Security","MySQL","React","TypeScript","Docker","GitHub Actions"],"author":{"@id":"https://hemnath-gokul.github.io/portfolio/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"SleepSense AI","description":"Classifies sleep stages from EEG recordings with a CNN-LSTM model, then turns the result into a readable report with Gemini. It is a learning project, not a clinical tool.","url":"https://github.com/hemnath-gokul/SleepSense_AI","codeRepository":"https://github.com/hemnath-gokul/SleepSense_AI","programmingLanguage":["PyTorch","CNN-LSTM","FastAPI","React","Node.js","MongoDB","Gemini","Docker Compose"],"author":{"@id":"https://hemnath-gokul.github.io/portfolio/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","name":"Pedestrian Detection","description":"Finds pedestrians in street images using HOG features written from scratch in NumPy and a linear classifier. Scored against OpenCV’s built-in detector on the same test images.","url":"https://github.com/hemnath-gokul/hog-pedestrian-detection","codeRepository":"https://github.com/hemnath-gokul/hog-pedestrian-detection","programmingLanguage":["Python","NumPy","scikit-learn","OpenCV"],"author":{"@id":"https://hemnath-gokul.github.io/portfolio/#person"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareSourceCode","name":"Home Loan EMI Calculator","description":"Estimates the monthly repayment from the loan amount, interest rate and term. A chart shows how much of the total goes to interest.","url":"https://loan-emi-calculator-livid.vercel.app","programmingLanguage":["React","Material UI","Chart.js"],"author":{"@id":"https://hemnath-gokul.github.io/portfolio/#person"}}}]}]}</script>
+    <meta name="theme-color" content="#111820" />
+    <script>
+      ;(() => {
+        try {
+          const asked = new URLSearchParams(location.search).get('view')
+          const saved = localStorage.getItem('view')
+          const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+          const short = matchMedia('(max-height: 26rem)').matches
+          if (asked === 'flat' || (!asked && (saved === 'flat' || (!saved && reduced))) || short) {
+            document.documentElement.dataset.skipLoader = '1'
+          }
+        } catch {}
 
-  /* Colour: first value is light, second is dark */
-  --bg: light-dark(#ffffff, #120d0b);
-  --ink: light-dark(#14100e, #f8f2ee);
-  --muted: light-dark(#5c5450, #b9aea8);
-  --line: light-dark(#d9d4d1, #3d3430);
-  --accent: #ff4a1c;   /* same in both themes, always carries black text */
-  --black: #14100e;
-  --paper: #ffffff;
-  --focus: var(--ink);
-
-  /* Type */
-  --display: "Sofia Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "Instrument Sans", system-ui, "Segoe UI", sans-serif;
-  --t-small: .875rem;
-  --t-body: 1.0625rem;
-  --t-lead: clamp(1.1875rem, 1.05rem + .6vw, 1.4375rem);
-  --t-h3: clamp(1.625rem, 1.45rem + .8vw, 2.125rem);
-  --t-h2: clamp(2.25rem, 1.9rem + 1.6vw, 3.25rem);
-  --t-h1: clamp(3.25rem, 2.3rem + 4.4vw, 5.75rem);
-
-  /* Spacing */
-  --s1: .5rem;
-  --s2: 1rem;
-  --s3: 1.5rem;
-  --s4: 2.5rem;
-  --s5: 4rem;
-  --band: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  --gutter: max(1.25rem, 5vw, calc((100vw - 77.5rem) / 2));
-}
-:root[data-theme=light] { color-scheme: light }
-:root[data-theme=dark] { color-scheme: dark }
-
-/* ---------- Base ---------- */
-* { box-sizing: border-box; min-width: 0 }
-html { scroll-padding-top: 3.25rem; -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.55 var(--body); overflow-x: clip }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; margin: 0; text-wrap: balance }
-h2 { font-size: var(--t-h2) }
-h3 { font-size: var(--t-h3) }
-p { margin: 0; max-width: 62ch; text-wrap: pretty }
-ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none }
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px }
-a:hover { text-decoration-color: var(--accent) }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
-section { padding: var(--band) var(--gutter) }
-.skip { position: absolute; left: var(--s2); top: -5rem; z-index: 3; background: var(--ink); color: var(--bg); padding: .75rem 1rem }
-.skip:focus { top: var(--s1) }
-
-/* ---------- Nav ---------- */
-.bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); padding-inline: var(--gutter) }
-.brand { display: none; font: 800 1.375rem/1 var(--display); text-decoration: none }
-nav { width: 100%; overflow-x: auto; margin-inline: -.625rem }
-nav ul { display: flex; justify-content: space-between }
-nav a { display: flex; align-items: center; min-height: 3.25rem; padding-inline: .625rem; font-size: .9375rem; font-weight: 600; text-decoration: none }
-nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px }
-nav a:focus-visible, .brand:focus-visible { outline-offset: -4px }
-
-/* ---------- Hero ---------- */
-.hero { padding: 0; display: grid }
-.intro { padding: var(--s5) var(--gutter); display: grid; gap: var(--s3); align-content: center; justify-items: start }
-h1 { font-size: var(--t-h1); line-height: .9 }
-.role { font-size: var(--t-lead); font-weight: 600 }
-.value { font-size: var(--t-lead); line-height: 1.4; max-width: 34ch }
-.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--s1) }
-.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .5rem 1.5rem; border: 2px solid var(--ink); font-weight: 600; text-decoration: none }
-.btn.main { background: var(--ink); color: var(--bg) }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--black) }
-
-/* Hero drawing: two orders, one unit */
-.lock { --focus: var(--black); background: var(--accent); color: var(--black); padding: var(--s4) var(--gutter); display: grid; align-content: center }
-.scene { width: 100%; max-width: 34rem; margin-inline: auto }
-.orders { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) }
-.order { padding: 1rem; background: var(--paper); box-shadow: 6px 6px 0 rgb(20 16 14 / .28) }
-.order b { display: block; font: 800 1.625rem/1 var(--display); margin-bottom: .375rem }
-.order span { display: block; font-size: var(--t-small) }
-.wires { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); height: 3.75rem }
-.wires i { justify-self: center; width: 6px; background: var(--black) }
-.wires i + i { height: 55%; background: repeating-linear-gradient(var(--black) 0 6px, transparent 6px 11px); position: relative }
-.wires i + i::after { content: ""; position: absolute; left: -17px; bottom: -6px; width: 40px; height: 6px; background: var(--black) }
-.unit { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s2); background: var(--black); color: #fff; padding: 1rem 1.25rem }
-.unit svg { width: 2.5rem; height: auto; display: block }
-.unit strong { display: block; font-weight: 600 }
-.unit span { font-size: var(--t-small); color: #d6ccc7 }
-.unit output { font: 800 clamp(2.75rem, 2rem + 3vw, 4rem)/1 var(--display); white-space: nowrap }
-.entries { background: var(--paper); padding: .375rem 1.25rem .75rem; box-shadow: 6px 6px 0 rgb(20 16 14 / .28) }
-.entries li { display: grid; grid-template-columns: 1fr 3rem 4.5rem; padding-block: .5rem; border-bottom: 1px solid #d9d4d1; font-size: .9375rem; font-variant-numeric: tabular-nums }
-.entries li:last-child { border: 0; font-weight: 600 }
-.entries span + span { text-align: right }
-.lock figcaption { margin-top: var(--s3); font-size: .9375rem; max-width: 48ch }
-
-/* ---------- About ---------- */
-.about { display: grid; gap: var(--s3) }
-.about div { display: grid; gap: var(--s3) }
-.about p:first-child { font-size: var(--t-lead); line-height: 1.45 }
-
-/* ---------- Skills ---------- */
-.skills { background: var(--black); color: #f8f2ee; --focus: #f8f2ee }
-.groups { display: grid; gap: var(--s4) var(--s3); margin-top: var(--s4) }
-.groups h3 { font-size: 1.625rem; padding-bottom: .75rem; border-bottom: 3px solid var(--accent); margin-bottom: .75rem }
-.groups li { padding-block: .25rem }
-
-/* ---------- Projects ---------- */
-.list { display: grid; gap: var(--s5) var(--s4); margin-top: var(--s4) }
-.project { display: grid; gap: var(--s3); align-content: start }
-.text { display: grid; gap: var(--s2); align-content: start; justify-items: start }
-.tags { display: flex; flex-wrap: wrap; gap: .375rem }
-.tags li { border: 1px solid var(--line); padding: .1875rem .625rem; font-size: var(--t-small) }
-.links { display: flex; flex-wrap: wrap; gap: 0 var(--s3) }
-.links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600 }
-
-/* Project image slots. A real <img> dropped inside .shot fills the same box. */
-.shot { aspect-ratio: 16 / 10; display: flex; flex-direction: column; gap: var(--s2); justify-content: space-between; padding: clamp(1rem, 3vw, 1.75rem); color: var(--black) }
-.shot img { width: 100%; height: 100%; object-fit: cover; display: block }
-.shot:has(img) { padding: 0; min-height: 0; overflow: hidden }
-.shot p { font-weight: 600; font-size: .9375rem }
-.shot svg { display: block; width: 100%; flex: 1; min-height: 0 }
-.s-ledger { background: var(--accent) }
-.s-sleep, .s-walk { aspect-ratio: 7 / 6 }
-.s-sleep { background: #23307a; color: #fff }
-.s-walk { background: #e3ddd5 }
-.bars { display: grid; gap: .75rem; width: 100% }
-.bars dt { display: flex; justify-content: space-between; align-items: end; padding-bottom: .25rem; line-height: 1.2; gap: var(--s2); font-size: .9375rem }
-.bars dt b { font: 800 1.5rem/1 var(--display) }
-.bars dd { height: clamp(.75rem, 2.4vw, 1.375rem); background: var(--black); width: var(--w) }
-.bars .win { background: var(--accent) }
-
-/* ---------- Experience ---------- */
-.exp { border-top: 1px solid var(--line) }
-.time { margin-top: var(--s4) }
-.time li { display: grid; gap: .25rem var(--s4); padding-block: var(--s3); border-top: 1px solid var(--line) }
-.time time, .time .when { font: 800 1.5rem/1.15 var(--display) }
-.time h3 { font: 600 1.1875rem/1.35 var(--body) }
-.time p { color: var(--muted) }
-
-/* ---------- Contact ---------- */
-footer { --focus: var(--black); background: var(--accent); color: var(--black); padding: var(--band) var(--gutter) var(--s4) }
-footer a:hover { text-decoration-color: var(--paper) }
-footer p { margin-top: var(--s2); font-size: var(--t-lead) }
-.mail { display: inline-block; margin-block: var(--s4); font: 800 clamp(2rem, .9rem + 5.4vw, 5rem)/1.1 var(--display); text-decoration-thickness: .06em; overflow-wrap: anywhere }
-.social { display: flex; flex-wrap: wrap; gap: 0 var(--s4) }
-.social a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600 }
-
-/* ---------- Wider screens ---------- */
-@media (min-width: 40rem) {
-  .groups { grid-template-columns: repeat(2, 1fr) }
-  .time li { grid-template-columns: 9rem 1fr }
-  .time p { grid-column: 2 }
-}
-@media (min-width: 48rem) {
-  .list { grid-template-columns: repeat(2, 1fr) }
-  .lead { grid-column: 1 / -1 }
-  .brand { display: flex; align-items: center; min-height: 3.25rem; flex: none }
-  nav { width: auto; margin-inline: 0 -.625rem }
-}
-@media (min-width: 60rem) {
-  .hero { grid-template-columns: 1fr 1fr; min-height: min(46rem, calc(100vh - 3.3rem)) }
-  .intro { padding-right: var(--s4) }
-  .lock { padding-left: var(--s5) }
-  .scene { margin-inline: 0 }
-  .s-sleep, .s-walk { aspect-ratio: 16 / 10 }
-  .about { grid-template-columns: 1fr 2fr }
-  .groups { grid-template-columns: repeat(5, 1fr) }
-  .lead { grid-template-columns: 3fr 2fr; gap: var(--s4); align-items: center }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth }
-}
-
-/* ---------- 3D walk-through ----------
-   Without the "walk" class the page is the flat layout above.
-   With it, each .stop is a tall scroll area with one panel pinned over the scene. */
-div.panel.wrap { display: contents }
-.pick, .rail { display: none }
-nav { scrollbar-width: none }
-@media (max-width: 24rem) { nav { margin-inline: -.375rem } nav a { padding-inline: .375rem; font-size: .875rem } }
-#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: none }
-.mode { position: absolute; z-index: 2; top: calc(3.25rem + .75rem); right: 1rem; min-height: 2.75rem; padding: .25rem 1rem; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 600 .9375rem/1 var(--body); cursor: pointer }
-.mode:hover { background: var(--accent); color: var(--black) }
-.mode[hidden] { display: none }
-
-html.walk:root { color-scheme: light; scroll-padding-top: 0; background: #dfe8ec }
-.walk body { background: none }
-.walk #scene { display: block }
-.walk .mode { position: fixed }
-.walk .rail { display: block; position: fixed; z-index: 2; top: 3.25rem; left: 0; width: 100%; height: 4px; background: var(--accent); transform-origin: 0 0; transform: scaleX(0) }
-.walk nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px }
-.walk #projects { padding: 0 }
-.walk .list { display: block; margin: 0 }
-.walk #h-projects, .walk .groups > div:not(.on) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.walk .lock, .walk .shot { display: none }
-
-.walk .stop { --focus: var(--black); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0; height: calc(100vh + var(--hold, 100vh)); height: calc(100svh + var(--hold, 100vh)); min-height: 0; padding: 0 var(--gutter) 2rem; border: 0; background: none; color: var(--black) }
-.walk .stop > .panel { position: sticky; bottom: 2rem; display: grid; gap: var(--s2); align-content: start; justify-items: start; width: 27rem; max-width: 100%; margin: 0; padding: var(--s3); background: var(--paper); color: var(--black); font-size: 1rem; line-height: 1.5 }
-.walk .panel h1 { font-size: 3.5rem }
-.walk .panel h2, .walk .panel h3 { font-size: 2.25rem }
-.walk .panel > p, .walk .about p:first-child, .walk .panel .value { font-size: 1rem; line-height: 1.5 }
-.walk .panel .role { font-size: 1.125rem }
-.walk #top { --hold: 130vh }
-.walk #skills { --hold: 260vh }
-.walk #experience { --hold: 180vh }
-.walk #contact { --hold: 70vh }
-
-.walk .pick { display: flex; flex-wrap: wrap; gap: .375rem }
-.pick button { min-height: 2.75rem; padding: .25rem .75rem; border: 1px solid var(--black); background: none; color: inherit; font: 600 .9375rem/1.2 var(--body); cursor: pointer }
-.pick button:hover { background: #ece7e3 }
-.pick button[aria-pressed=true] { background: var(--accent) }
-.walk .groups { display: block; margin: 0; width: 100% }
-.walk .groups h3 { font-size: 1.5rem; padding-bottom: .5rem; margin-bottom: .5rem }
-.walk .groups ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s2) }
-.walk .time { margin: 0; width: 100% }
-.walk .time li { display: block; padding: .625rem .75rem; border-top: 1px solid #d9d4d1 }
-.walk .time li.on { background: var(--accent) }
-.walk .time .when, .walk .time time { font-size: 1.25rem }
-.walk .time li h3 { font: 600 1rem/1.35 var(--body) }
-.walk .time p { color: #5c5450; font-size: .9375rem; line-height: 1.4 }
-.walk .time li.on p { color: var(--black) }
-.walk .mail { font-size: 2.25rem; margin: 0 }
-
-@media (max-width: 56rem) {
-  .walk .stop { padding: 0 .75rem .75rem; align-items: center }
-  .walk .stop > .panel { bottom: .75rem; width: 36rem; padding: 1rem; gap: .625rem; font-size: .9375rem; line-height: 1.42 }
-  .walk .panel > p, .walk .about p:first-child, .walk .panel .value { font-size: .9375rem; line-height: 1.42 }
-  .walk .panel h1 { font-size: 2.75rem }
-  .walk .panel h2, .walk .panel h3 { font-size: 1.875rem }
-  .walk .panel .about-text { gap: .625rem }
-  .walk .panel .btn { min-height: 2.75rem; padding: .25rem 1rem }
-  .walk .tags li { font-size: .8125rem; padding: 0 .5rem }
-  .walk .time li { padding: .375rem .5rem }
-  .walk .time li:not(.on) p { display: none }
-  .walk .time .when, .walk .time time { font-size: 1.125rem }
-  .walk .pick button { padding: .25rem .5rem; font-size: .875rem }
-  .mode { right: .75rem; top: calc(3.25rem + .5rem) }
-}
-</style>
-<script>
-/* Choose the 3D walk before first paint; reduced motion or no WebGL keeps the flat page */
-{
-  const r = document.documentElement; let saved = null, gl = null;
-  try { saved = localStorage.getItem('view') } catch {}
-  try { gl = document.createElement('canvas').getContext('webgl2') } catch {}
-  if (!gl) r.dataset.gl = 'none';
-  else { gl.getExtension('WEBGL_lose_context')?.loseContext(); if (saved == '3d' || saved != 'flat' && !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('walk') }
-}
-</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <a class="brand" href="#top">Hemnath Gokul</a>
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-<div class="rail" aria-hidden="true"></div>
-<button class="mode" type="button">Turn off 3D</button>
-<canvas id="scene" aria-hidden="true"></canvas>
-
-<main id="main">
-  <section class="hero stop" id="top" aria-label="Introduction">
-    <div class="intro panel">
-      <h1>Hemnath Gokul</h1>
-      <p class="role">Software engineer, Java and Spring Boot</p>
-      <p class="value">I build backends that keep the numbers right, even when two people buy the last one at the same moment.</p>
-      <div class="cta">
-        <a class="btn main" href="#projects">View projects</a>
-        <a class="btn" href="mailto:hemsist@gmail.com">Email me</a>
+        // If the page's own code can't load or run, show the text written for browsers without
+        // JavaScript. React replaces it if the code arrives later.
+        const root = () => document.getElementById('root')
+        const showText = () => {
+          if (!root() || root().hasChildNodes()) return
+          document.getElementById('loader')?.remove()
+          root().innerHTML = document.querySelector('noscript').textContent
+          root()
+            .querySelector('main')
+            .insertAdjacentHTML('afterbegin', '<p>The interactive version did not load. <a href="">Try again</a></p>')
+        }
+        const whenParsed = () =>
+          document.readyState === 'loading' ? addEventListener('DOMContentLoaded', showText) : showText()
+        addEventListener('error', ({ target }) => target.type === 'module' && whenParsed(), true)
+        setTimeout(whenParsed, 6000)
+      })()
+    </script>
+    <style>[data-skip-loader="1"] #loader{display:none}.loader{z-index:50;color:#f5f5f0;place-items:center;font-family:ui-monospace,Consolas,monospace;display:grid;position:fixed;inset:0;overflow:hidden}.loader-wing{background:#111820;width:50.5%;position:fixed;top:0;bottom:0}.loader-wing.left{left:0}.loader-wing.right{right:0}.loader-seam{background:linear-gradient(#0000,#c9a66b 25%,#e6caa0 50%,#c9a66b 75%,#0000);width:1px;position:fixed;top:0;bottom:0;left:50%;transform:translate(-.5px);box-shadow:0 0 18px #c9a66ba6}.loader-ui{z-index:1;background:#111820e0;justify-items:center;gap:1rem;padding:1.25rem 1.75rem;display:grid;position:relative}.loader-pct{letter-spacing:.14em;font-size:clamp(1.5rem,3vw,2.5rem)}.loader-skip{color:#f5f5f0;border:1px solid #f5f5f059;border-radius:2rem;align-items:center;min-height:2.75rem;padding:0 1.15rem;font-family:system-ui,sans-serif;font-size:.875rem;font-weight:600;text-decoration:none;display:inline-flex}.loader-skip:focus-visible{outline-offset:3px;outline:2px solid #f5f5f0}</style>
+    <script type="module" crossorigin src="./assets/index-CKMpjgxd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_ZKqSRn.css">
+  </head>
+  <body>
+    <div id="loader" class="loader" role="region" aria-label="Loading Engineering Pavilion">
+      <div class="loader-wing left" aria-hidden="true"></div>
+      <div class="loader-wing right" aria-hidden="true"></div>
+      <div class="loader-seam" aria-hidden="true"></div>
+      <div class="loader-ui">
+        <span
+          class="loader-pct"
+          data-loader-pct
+          role="progressbar"
+          aria-label="Loading progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >000</span>
+        <span class="sr-only" role="status" aria-live="polite" data-loader-status>Loading architectural view</span>
+        <a class="loader-skip" href="?view=flat">Simple view</a>
       </div>
     </div>
-
-    <figure class="lock">
-      <div class="scene">
-        <div class="orders">
-          <div class="order"><b>Order A</b><span>Wants 1 bottle</span><span>Takes the row lock</span></div>
-          <div class="order"><b>Order B</b><span>Wants 1 bottle</span><span>Waits, then is refused</span></div>
-        </div>
-        <div class="wires" aria-hidden="true"><i></i><i></i></div>
-        <div class="unit">
-          <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M10 22v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#fff" stroke-width="5"/><rect x="3" y="21" width="34" height="25" fill="#ff4a1c"/><path d="M20 29v9" stroke="#14100e" stroke-width="5"/></svg>
-          <div><strong>Steel bottle</strong><span>In stock</span></div>
-          <output aria-label="1, then 0">1 → 0</output>
-        </div>
-        <ul class="entries" aria-label="Stock ledger">
-          <li><span>Received</span><span>+12</span><span>12 left</span></li>
-          <li><span>Sold earlier</span><span>−11</span><span>1 left</span></li>
-          <li><span>Sold to order A</span><span>−1</span><span>0 left</span></li>
-        </ul>
-        <figcaption>How StockLedger, my inventory system, sells the last unit exactly once. Sample data.</figcaption>
-      </div>
-    </figure>
-  </section>
-
-  <section class="about stop" id="about" aria-labelledby="h-about">
-    <div class="panel wrap">
-    <h2 id="h-about">About</h2>
-    <div class="about-text">
-      <p>I’m a final-year Computer Science Engineering student who likes the part of software people only notice when it breaks: transactions, permissions, migrations and the tests that hold them in place.</p>
-      <p>Java and Spring Boot are my home ground. I also build in Python, where I have written a pedestrian detector from its published paper and put a sleep-stage model behind an API. I’m looking for a software engineering placement or internship.</p>
-    </div>
-    </div>
-  </section>
-
-  <section class="skills stop" id="skills" aria-labelledby="h-skills">
-    <div class="panel wrap">
-    <h2 id="h-skills">Skills</h2>
-    <div class="pick" role="group" aria-label="Skill groups"><button type="button">Backend</button><button type="button">Data</button><button type="button">Frontend</button><button type="button">ML and vision</button><button type="button">Testing and delivery</button></div>
-    <div class="groups">
-      <div><h3>Backend</h3><ul><li>Java 21</li><li>Spring Boot</li><li>Spring Security, JWT</li><li>JPA and Hibernate</li></ul></div>
-      <div><h3>Data</h3><ul><li>MySQL</li><li>Flyway migrations</li><li>Transactions and locking</li><li>Schema design</li></ul></div>
-      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Material UI</li><li>TanStack Query</li></ul></div>
-      <div><h3>ML and vision</h3><ul><li>Python, NumPy</li><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li></ul></div>
-      <div><h3>Testing and delivery</h3><ul><li>JUnit 5, Mockito</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions</li></ul></div>
-    </div>
-    </div>
-  </section>
-
-  <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects">Featured projects</h2>
-    <div class="list">
-
-      <article class="stop project lead">
-        <!-- SCREENSHOT 1: replace everything inside .shot with
-             <img src="stockledger.png" alt="StockLedger admin dashboard"> (1600 x 1000) -->
-        <div class="shot s-ledger">
-          <p>StockLedger: stock falls, crosses the reorder line, gets restocked</p>
-          <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="#14100e"><path d="M0 20h42v240H0zM62 52h42v208H62zM124 88h42v172h-42zM186 118h42v142h-42zM248 150h42v110h-42zM372 36h42v224h-42zM434 64h42v196h-42zM496 96h42v164h-42zM558 124h42v136h-42z"/></g>
-            <path d="M310 206h42v54h-42z" fill="#fff"/>
-            <path d="M0 184h600" stroke="#fff" stroke-width="4" stroke-dasharray="14 9"/>
-          </svg>
-        </div>
-        <div class="text panel">
-          <h3>StockLedger</h3>
-          <p>Shops oversell when two counters check out at once. StockLedger sends every stock change through one service that locks product rows in a fixed order and writes a permanent ledger entry, so concurrent orders neither oversell nor deadlock.</p>
-          <p>It covers point-of-sale orders, supplier purchasing, low-stock alerts and reports. The CI build fails if service test coverage drops below 70%.</p>
-          <ul class="tags" aria-label="Built with"><li>Java 21</li><li>Spring Boot</li><li>MySQL</li><li>Flyway</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
-          <div class="links">
-            <a href="https://inventory-order-management-system-ashen-two.vercel.app">Open StockLedger</a>
-            <a href="https://github.com/hemnath-gokul/inventory-order-management">StockLedger code</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="stop project">
-        <!-- SCREENSHOT 2: replace everything inside .shot with
-             <img src="sleepsense.png" alt="SleepSense AI results page"> (1600 x 1000) -->
-        <div class="shot s-sleep">
-          <p>SleepSense AI: a night in five stages, illustrative</p>
-          <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 14H600M0 72H600M0 130H600M0 188H600M0 246H600" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
-            <path d="M0 14H40V130H70V188H110V246H180V188H205V72H240V188H275V246H325V188H350V72H400V188H450V130H470V72H540V130H565V14H600" fill="none" stroke="#fff" stroke-width="7"/>
-            <path d="M205 72H240M350 72H400M470 72H540" stroke="#ff4a1c" stroke-width="13"/>
-          </svg>
-        </div>
-        <div class="text panel">
-          <h3>SleepSense AI</h3>
-          <p>Scoring a sleep recording by hand means reading the brain signal one slice at a time. SleepSense filters an uploaded EEG file and uses a CNN-LSTM to label each slice as Wake, N1, N2, N3 or REM, then turns the results into a readable report.</p>
-          <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>React</li><li>Node.js</li><li>Docker</li></ul>
-          <div class="links"><a href="https://github.com/hemnath-gokul/SleepSense_AI">SleepSense AI code</a></div>
-        </div>
-      </article>
-
-      <article class="stop project">
-        <!-- SCREENSHOT 3: replace everything inside .shot with
-             <img src="pedestrians.jpg" alt="Pedestrians boxed by the detector in a street photo"> (1600 x 1000) -->
-        <div class="shot s-walk">
-          <p>Average precision on 51 unseen test images</p>
-          <dl class="bars">
-            <div><dt>My first model <b>0.317</b></dt><dd style="--w:61.2%"></dd></div>
-            <div><dt>OpenCV’s pretrained detector <b>0.483</b></dt><dd style="--w:93.2%"></dd></div>
-            <div><dt>Mine, retrained on its mistakes <b>0.518</b></dt><dd class="win" style="--w:100%"></dd></div>
-          </dl>
-        </div>
-        <div class="text panel">
-          <h3>Pedestrian detector</h3>
-          <p>I wanted to understand detection without a black box, so I wrote HOG features in plain NumPy and trained a linear SVM on 119 photos. Feeding its false alarms back into training put it ahead of OpenCV’s detector on this dataset, though OpenCV still runs about 13 times faster.</p>
-          <ul class="tags" aria-label="Built with"><li>Python</li><li>NumPy</li><li>scikit-learn</li><li>OpenCV</li><li>pytest</li></ul>
-          <div class="links"><a href="https://github.com/hemnath-gokul/hog-pedestrian-detection">Pedestrian detector code</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="exp stop" id="experience" aria-labelledby="h-exp">
-    <div class="panel wrap">
-    <h2 id="h-exp">Experience</h2>
-    <!-- Add your college, graduation date and internship organisation here. -->
-    <ol class="time">
-      <li><time datetime="2024-08">Aug 2024</time><h3>AWS with Python coursework</h3><p>Completed a set of five assignments covering Python fundamentals.</p></li>
-      <li><time datetime="2026-06">Jun 2026</time><h3>Web and product development internship assignment</h3><p>Designed and built a responsive marketing site in HTML, CSS and JavaScript, with no framework.</p></li>
-      <li><time datetime="2026-12">Dec 2026</time><h3>Published three engineering projects</h3><p>StockLedger, SleepSense AI and the pedestrian detector, all with public source.</p></li>
-      <li><span class="when">Now</span><h3>B.E. Computer Science Engineering, final year</h3><p>Focused on Java, data structures and algorithms, and database systems.</p></li>
-    </ol>
-    </div>
-  </section>
-</main>
-
-<footer id="contact" class="stop">
-  <div class="panel wrap">
-  <h2>Contact</h2>
-  <p>Hiring for a placement or internship? Email is the quickest way to reach me.</p>
-  <a class="mail" href="mailto:hemsist@gmail.com">hemsist@gmail.com</a>
-  <ul class="social">
-    <li><a href="https://github.com/hemnath-gokul">github.com/hemnath-gokul</a></li>
-    <li><a href="https://www.linkedin.com/in/hemnathcs/">linkedin.com/in/hemnathcs</a></li>
-  </ul>
-  </div>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js" integrity="sha384-Lwojr+0fOVR25P8bdL6E0T2dv0q0ZT4Yy2Ia1dGOz6b5jLSzWZkdqlw0cKTQYKzT" crossorigin="anonymous"></script>
-<script>
-{
-const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const stops = $$('.stop'), panels = stops.map(s => $('.panel', s)), canvas = $('#scene'), modeBtn = $('.mode'), rail = $('.rail');
-const links = $$('nav a'), picks = $$('.pick button'), groups = $$('.groups > div'), marks = $$('.time li');
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
-const ramp = (a, b, t) => { t = clamp((t - a) / (b - a)); return t * t * (3 - 2 * t) };
-const remember = v => { try { localStorage.setItem('view', v) } catch {} };
-let world = null, dead = false, raf = 0, tops = [], sy = 0, curStop = 0;
-
-/* ---------- Switching between 3D and flat ---------- */
-function keepPlace(change) {
-  const here = root.classList.contains('walk') ? stops[curStop] : stops.reduce((a, s) => s.getBoundingClientRect().top < innerHeight / 2 ? s : a, stops[0]);
-  change();
-  if (scrollY > 10) here.scrollIntoView({ behavior: 'instant' });
-}
-function flat(forGood) {
-  if (forGood) { dead = true; modeBtn.hidden = true }
-  keepPlace(() => root.classList.remove('walk'));
-  cancelAnimationFrame(raf); raf = 0;
-  links.forEach(a => a.removeAttribute('aria-current'));
-  modeBtn.textContent = 'Turn on 3D';
-}
-function walk() {
-  if (dead) return;
-  keepPlace(() => root.classList.add('walk'));
-  modeBtn.textContent = 'Turn off 3D';
-  if (!world) { try { world = build() } catch (e) { console.warn('3D unavailable:', e); return flat(true) } }
-  layout(); sy = scrollY; wake();
-}
-modeBtn.addEventListener('click', () => { const on = root.classList.contains('walk'); remember(on ? 'flat' : '3d'); on ? flat() : walk() });
-
-/* ---------- Scroll position to place on the route ---------- */
-function layout() {
-  if (!world || !root.classList.contains('walk')) return;
-  const W = root.clientWidth, H = innerHeight;
-  /* Very short windows or very large text: the panels no longer fit, so use the flat page */
-  if (H < 480 || panels.some(p => p.offsetHeight > H * .86)) { world.squeezed = true; return flat() }
-  tops = stops.map(s => { const r = s.getBoundingClientRect(); return [r.top + scrollY, r.height - H] });
-  const low = W < 896;
-  world.resize(W, H, panels.map(p => low ? { x: W / 2, y: (56 + H - p.offsetHeight - 12) / 2, w: W, h: H - p.offsetHeight - 68 }
-    : { x: (p.getBoundingClientRect().right + W) / 2, y: H / 2 + 20, w: W - p.getBoundingClientRect().right, h: H - 60 }));
-}
-function locate(y) {
-  for (let i = 0; i < tops.length; i++) {
-    const [a, hold] = tops[i];
-    if (y <= a + hold || i == tops.length - 1) return { i, t: clamp((y - a) / hold), u: 0 };
-    if (y < tops[i + 1][0]) return { i, t: 1, u: (y - a - hold) / (tops[i + 1][0] - a - hold) };
-  }
-}
-function page(at) {
-  const i = at.u > .5 ? at.i + 1 : at.i, t = at.u > .5 ? 0 : at.t;
-  curStop = i;
-  const id = stops[i].closest('section, footer').id;
-  links.forEach(a => a.hash == '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  const g = i > 2 ? 4 : i < 2 ? 0 : Math.round(t * 4);
-  groups.forEach((e, n) => e.classList.toggle('on', n == g));
-  picks.forEach((b, n) => b.setAttribute('aria-pressed', n == g));
-  const m = i < 6 ? 0 : i > 6 ? 3 : Math.round(t * 3);
-  marks.forEach((e, n) => e.classList.toggle('on', n == m));
-  rail.style.transform = `scaleX(${clamp(scrollY / (root.scrollHeight - innerHeight))})`;
-}
-picks.forEach((b, n) => b.addEventListener('click', () => scrollTo({ top: tops[2][0] + tops[2][1] * n / 4, behavior: 'smooth' })));
-
-let last = 0, slow = 0;
-function tick(now) {
-  raf = 0;
-  const raw = now - last, dt = Math.min(.25, raw / 1000 || .016); last = now;
-  sy += (scrollY - sy) * (1 - Math.exp(-dt * 7));
-  if (Math.abs(scrollY - sy) < .4) sy = scrollY;
-  world.draw(locate(sy)); page(locate(scrollY));
-  if (raw > 26 && raw < 200) { if (++slow > 45) { slow = 0; world.cheaper() } } else if (slow) slow--;
-  if (sy != scrollY) wake();
-}
-function wake() { if (!raf && world && tops.length && root.classList.contains('walk') && !document.hidden) raf = requestAnimationFrame(tick) }
-addEventListener('scroll', () => { if (!raf) last = performance.now() - 16; wake() }, { passive: true });
-document.addEventListener('visibilitychange', wake);
-let sizing = 0;
-addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => {
-  if (world?.squeezed && innerHeight >= 480) { world.squeezed = false; return walk() }
-  layout(); wake();
-}, 80) });
-
-/* ---------- The warehouse ---------- */
-function build() {
-  const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z);
-  const RED = 0xff4a1c, BLACK = 0x1b1614, WHITE = 0xf7f6f3, KRAFT = [0xd8b588, 0xcda777, 0xe0c29a, 0xc89f6e];
-  const DISPLAY = '"Sofia Sans Condensed", "Arial Narrow", sans-serif', BODY = '"Instrument Sans", system-ui, sans-serif';
-  const gl = new T.WebGLRenderer({ canvas, antialias: true });
-  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
-  let ratio = Math.min(devicePixelRatio, innerWidth < 896 ? 1.5 : 2);
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(true) });
-
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .1, 88);
-  const day = new T.Color(0xcfe2ea), night = new T.Color(0x151d52), air = new T.Color();
-  scene.background = air; scene.fog = new T.Fog(air, 26, 82);
-  const hemi = new T.HemisphereLight(0xffffff, 0xc6c6c9, 2.1), sun = new T.DirectionalLight(0xfffaf3, 2.3);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
-  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 50 });
-  scene.add(hemi, sun, sun.target);
-
-  const lambert = (color, extra) => new T.MeshLambertMaterial({ color, ...extra });
-  const cube = new T.BoxGeometry(1, 1, 1);
-  const add = (m, x, y, z, parent = scene) => { m.position.set(x, y, z); parent.add(m); return m };
-  const box = (w, h, d, mat, x = 0, y = 0, z = 0, parent = scene) => {
-    const m = add(new T.Mesh(cube, mat.isMaterial || Array.isArray(mat) ? mat : lambert(mat)), x, y, z, parent);
-    m.scale.set(w, h, d); m.castShadow = m.receiveShadow = true; return m;
-  };
-  /* Everything that never moves is collected here and drawn in one go */
-  const still = [], put = (w, h, d, color, x, y, z) => still.push([w, h, d, color, x, y, z]);
-
-  /* Text and drawings become textures */
-  const redraw = [];
-  function paint(w, h, draw) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
-    const go = () => { const g = c.getContext('2d'); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; draw(g, w, h); t.needsUpdate = true };
-    go(); redraw.push(go); return t;
-  }
-  const write = (g, s, x, y, size, max, font = DISPLAY, weight = 800) => {
-    g.font = `${weight} ${size}px ${font}`;
-    const w = g.measureText(s).width; if (w > max) g.font = `${weight} ${size * max / w}px ${font}`;
-    g.fillText(s, x, y);
-  };
-  const sheet = (w, h, tex, x, y, z, parent = scene, basic) => {
-    const M = basic ? T.MeshBasicMaterial : T.MeshLambertMaterial;
-    const m = add(new T.Mesh(new T.PlaneGeometry(w, h), new M({ map: tex, transparent: true })), x, y, z, parent); m.receiveShadow = !basic; return m;
-  };
-  const sheetGeo = new T.PlaneGeometry(1, 1);
-  const faceAisle = m => { m.rotation.y = Math.PI / 2; return m };
-
-  /* Building */
-  const END = -138;
-  const ground = new T.Mesh(new T.PlaneGeometry(240, 320), lambert(0xa9a8a6)); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.03, -60); ground.receiveShadow = true; scene.add(ground);
-  const floor = new T.Mesh(new T.PlaneGeometry(19, 138), lambert(0xc4c1bc)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, END / 2); floor.receiveShadow = true; scene.add(floor);
-  const shell = (w, h, d, c, x, y, z) => { const m = box(w, h, d, c, x, y, z); m.castShadow = false; return m };
-  shell(.3, 9, 138, WHITE, -9.4, 4.5, END / 2); shell(.3, 9, 138, WHITE, 9.4, 4.5, END / 2);
-  const roof = shell(19, .2, 138, 0xf0efec, 0, 9, END / 2);
-  const glow = new T.MeshBasicMaterial({ color: 0xffffff });
-  for (const x of [-5, 0, 5]) { const m = shell(1, .08, 134, glow, x, 8.84, END / 2); m.receiveShadow = false }
-  for (let z = -6; z > END; z -= 6) { put(18.6, .3, .18, BLACK, 0, 8.55, z); for (const x of [-9.15, 9.15]) put(.22, 8.6, .3, BLACK, x, 4.3, z) }
-  for (const x of [-1.55, 1.55]) put(.1, .012, 118, RED, x, .006, -66);
-
-  /* Front of the building and the shutter with the name on it */
-  const DOOR = 12.6, HIGH = 6.6;
-  for (const s of [-1, 1]) { shell(9, 9.6, .4, WHITE, s * (DOOR / 2 + 4.5), 4.8, 0); put(.35, HIGH + .3, .7, BLACK, s * (DOOR / 2 + .1), HIGH / 2, .1) }
-  shell(DOOR, 9.6 - HIGH, .4, WHITE, 0, HIGH + (9.6 - HIGH) / 2, 0); put(31.2, .35, .7, BLACK, 0, 9.7, .1);
-  put(DOOR + .9, .5, .9, BLACK, 0, HIGH + .2, .15);
-  for (let x = -15.2; x <= 15.2; x += .8) if (Math.abs(x) > DOOR / 2 + .5) put(.07, 9.5, .06, 0xe6e3de, x, 4.75, .22); else put(.07, 2.5, .06, 0xe6e3de, x, HIGH + 1.7, .22);
-  for (const s of [-1, 1]) { put(.36, 1.1, .36, RED, s * 7.6, .55, 2.4); put(.38, .16, .38, WHITE, s * 7.6, .75, 2.4); put(.6, .35, .5, BLACK, s * 8.4, 5.4, .45) }
-  const nameTex = paint(2048, 1090, (g, w, h) => {
-    g.fillStyle = '#ff4a1c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#14100e'; write(g, 'HEMNATH', w / 2, h * .29, 600, w * .86); write(g, 'GOKUL', w / 2, h * .74, 600, w * .86);
-    for (let y = 0; y < h; y += h / 22) { g.fillStyle = 'rgba(20,16,14,.22)'; g.fillRect(0, y, w, 5); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0, y + 5, w, 3) }
-  });
-  const shutter = box(DOOR - .3, HIGH, .12, [0, 1, 2, 3].map(() => lambert(0xc93a14)).concat(lambert(0xffffff, { map: nameTex }), lambert(RED)), 0, HIGH / 2, -.34);
-  shutter.castShadow = false;
-
-  /* Conveyor */
-  const beltTo = -133;
-  put(1.5, .1, 14 - beltTo, 0x3a3330, 0, .7, (14 + beltTo) / 2);
-  for (const x of [-.82, .82]) put(.12, .2, 14 - beltTo, BLACK, x, .72, (14 + beltTo) / 2);
-  for (let z = 13; z > beltTo; z -= 3) for (const x of [-.78, .78]) put(.09, .64, .09, BLACK, x, .32, z);
-  for (let z = 13.6; z > beltTo; z -= .75) put(1.46, .03, .12, 0x6d6460, 0, .76, z);
-
-  /* The carton you follow */
-  const carton = new T.Group(); scene.add(carton);
-  box(1.15, .95, 1.15, RED, 0, 1.255, 0, carton); box(1.16, .955, .16, 0xffb39d, 0, 1.255, 0, carton);
-  const stuck = [];
-  const label = paint(512, 340, (g, w, h) => {
-    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#14100e';
-    write(g, 'Hemnath Gokul', w / 2, 62, 84, w * .9); write(g, 'hemsist@gmail.com', w / 2, 150, 60, w * .9, BODY, 600);
-    for (let x = 40, n = 7; x < w - 44; n = (n * 13 + 5) % 17) { g.fillRect(x, 208, 3 + n % 6, 100); x += 8 + n % 9 }
-  });
-  stuck.push(sheet(1, .664, label, 0, 1.28, .59, carton));
-  const top = sheet(1, .664, label, 0, 1.742, 0, carton); top.rotation.x = -Math.PI / 2; stuck.push(top);
-  stuck.push(faceAisle(sheet(1, .664, label, .59, 1.28, 0, carton)));
-
-  /* Receiving: a press stamps the label */
-  const P = -13;
-  for (const x of [-1.5, 1.5]) put(.35, 4, .9, BLACK, x, 2, P);
-  put(3.35, .5, 1, BLACK, 0, 4.1, P);
-  const press = new T.Group(); press.position.set(0, 0, P); scene.add(press);
-  box(1.3, .3, 1.1, RED, 0, 0, 0, press); box(.3, 2.2, .3, 0x8d8580, 0, 1.2, 0, press);
-  const sign = (s, z, y = 5.3) => { put(5, 1.1, .2, BLACK, -4.4, y, z); sheet(4.8, 1, paint(960, 200, (g, w, h) => { g.fillStyle = '#fff'; write(g, s, w / 2, h / 2 + 8, 170, w * .94) }), -4.4, y, z + .11) };
-  sign('RECEIVING', P - 2.5);
-  put(3.2, .1, 1.3, 0xb98f5f, -5, 1, P); for (const x of [-6.4, -3.6]) put(.12, 1, 1.1, BLACK, x, .5, P);
-  put(1.1, .7, .06, BLACK, -5.2, 1.55, P - .2); put(.1, .3, .1, BLACK, -5.2, 1.15, P - .2); put(.8, .04, .3, WHITE, -5.1, 1.07, P + .3);
-  for (const [x, y, z, s] of [[-7.6, .5, -10, 1], [-7.4, 1.4, -10, .8], [-6.4, .45, -9.4, .9], [-7.7, .55, -16, 1.1], [4.6, .5, -15, 1], [5.8, .6, -15.2, 1.2], [5.3, 1.5, -15.1, .8]]) put(s, s, s, KRAFT[Math.round(s * 10) % 4], x, y, z);
-
-  /* Racking */
-  function rack(x, z, wide, fill, levels = [1, 2.75, 4.5]) {
-    for (const s of [-1, 1]) for (const d of [-.6, .6]) put(.12, 6, .12, BLACK, x + d, 3, z + s * wide / 2);
-    for (const y of levels) { put(1.4, .1, wide, 0x4a423e, x, y, z); for (const d of [-.66, .66]) put(.08, .2, wide, BLACK, x + d, y - .05, z) }
-    levels.forEach((y, n) => { for (let k = 0; k < fill[n]; k++) {
-      const r = Math.abs(Math.sin(z * 7.1 + x * 3.3 + n * 5.7 + k * 2.9)), s = wide / fill[n] * (.62 + r * .26), h = .65 + r * .7;
-      put(1.05, h, s, KRAFT[(k + n + Math.round(r * 9)) % 4], x, y + .05 + h / 2, z + (k + .5 - fill[n] / 2) * wide / fill[n]);
-    } });
-  }
-  const bayZ = [-25, -31, -37, -43, -49], bays = groups.map((g, n) => {
-    const z = bayZ[n]; rack(-4.7, z, 5.8, [0, 0, 4]);
-    const items = $$('li', g).map(e => e.textContent), dim = lambert(0xffffff);
-    const boxes = items.map((s, k) => {
-      const tint = KRAFT[(k + n) % 4], plain = lambert(tint);
-      const face = lambert(0xffffff, { map: paint(640, 320, (c, w, h) => {
-        c.fillStyle = '#' + tint.toString(16).padStart(6, '0'); c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(0, 0, w, 26);
-        c.fillStyle = '#14100e';
-        const words = s.split(/(?<=,|and) /); if (words.length > 1 && s.length > 14) { write(c, words[0], w / 2, h * .36, 118, w * .88); write(c, words[1], w / 2, h * .73, 118, w * .88) } else write(c, s, w / 2, h * .55, 140, w * .88);
-      }) });
-      const by = (k < 2 ? 1.05 : 2.8) + .65, bz = z + (k % 2 ? -1.37 : 1.37);
-      box(1.15, 1.3, 2.6, plain, -4.6, by, bz); const front = faceAisle(add(new T.Mesh(sheetGeo, face), -4.02, by, bz)); front.scale.set(2.6, 1.3, 1); front.receiveShadow = true;
-      return [face, plain, tint];
-    });
-    const lit = lambert(BLACK); box(.16, .85, 5.2, lit, -3.95, 5.75, z).castShadow = false;
-    const name = $('h3', g).textContent;
-    faceAisle(sheet(5, .8, paint(1000, 160, (c, w, h) => { c.fillStyle = '#fff'; write(c, name, w / 2, h / 2 + 8, 130, w * .94) }), -3.86, 5.75, z));
-    const strip = lambert(RED); const s = box(.5, .02, 5.6, strip, -3.2, .012, z); s.castShadow = false;
-    return { boxes, lit, strip: s };
-  });
-  for (let z = -22; z > -56; z -= 6) rack(6.6, z, 5.8, [4, 3, 4]);
-
-  /* StockLedger: two robot arms, one box */
-  const Q = -64;
-  put(1.5, .12, 2.2, WHITE, -4.6, 1.5, Q); for (const s of [-1, 1]) put(1.2, 1.45, .12, BLACK, -4.6, .72, Q + s * .9);
-  const kraft = lambert(KRAFT[2]), lastBox = box(1, .95, 1.1, [lambert(0xffffff, { map: paint(400, 360, (g, w, h) => { g.fillStyle = '#e0c29a'; g.fillRect(0, 0, w, h); g.fillStyle = '#14100e'; write(g, 'Steel', w / 2, h * .34, 130, w * .8); write(g, 'bottle', w / 2, h * .68, 130, w * .8) }) }), kraft, kraft, kraft, kraft, kraft], -4.6, 0, Q);
-  put(2, .25, 9, BLACK, -5.6, 6.35, Q); for (const s of [-1, 1]) put(.25, 6.4, .25, BLACK, -6.2, 3.2, Q + s * 4.3);
-  let soldOut = false; const boardAt = redraw.length;
-  const boardTex = paint(1100, 400, (g, w, h) => {
-    const sold = soldOut; g.fillStyle = '#14100e'; g.fillRect(0, 0, w, h); g.textAlign = 'left'; g.fillStyle = '#fff';
-    write(g, 'Steel bottle', 50, 80, 110, 600); g.font = `600 52px ${BODY}`;
-    g.fillText(sold ? 'Order A  sold, −1' : 'Order A  asking for 1', 50, 205); g.fillStyle = sold ? '#ff8a68' : '#fff'; g.fillText(sold ? 'Order B  refused' : 'Order B  asking for 1', 50, 285);
-    g.textAlign = 'center'; g.fillStyle = sold ? '#ff4a1c' : '#fff'; write(g, sold ? '0' : '1', w - 180, h / 2 - 5, 330, 260); g.fillStyle = '#fff'; g.font = `600 38px ${BODY}`; g.fillText('in stock', w - 180, h - 42);
-  });
-  faceAisle(sheet(6.2, 2.25, boardTex, -4.55, 5.35, Q, scene, true));
-  const gate = new T.Group(); gate.position.set(-4.4, 0, Q - 1.05); scene.add(gate);
-  box(1.2, 2.6, .2, RED, 0, 0, 0, gate);
-  faceAisle(sheet(.95, .95, paint(200, 200, (g) => { g.fillStyle = '#14100e'; g.beginPath(); g.arc(100, 100, 98, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 15; g.beginPath(); g.arc(100, 82, 28, Math.PI, 0); g.lineTo(128, 100); g.moveTo(72, 82); g.lineTo(72, 100); g.stroke(); g.fillStyle = '#fff'; g.fillRect(58, 96, 84, 58) }), .66, .3, 0, gate));
-  const L1 = 1.95, L2 = 1.85;
-  function arm(z0, name) {
-    const g = new T.Group(); g.position.set(-4.5, 0, z0); scene.add(g);
-    const steel = lambert(0xf2efea), dark = lambert(BLACK);
-    const base = add(new T.Mesh(new T.CylinderGeometry(.5, .65, .9, 20), dark), 0, .45, 0, g); base.castShadow = true;
-    const limb = (len, w) => { const p = new T.Group(); g.add(p); box(w, len, w, steel, 0, len / 2, 0, p); const j = new T.Mesh(new T.CylinderGeometry(w * .78, w * .78, w * 1.35, 18), dark); j.rotation.z = Math.PI / 2; j.castShadow = true; p.add(j); return p };
-    const a = limb(L1, .34), b = limb(L2, .27); a.position.y = 1;
-    const hand = new T.Group(); g.add(hand); box(.75, .75, .12, dark, 0, 0, 0, hand); for (const y of [-.32, .32]) box(.6, .1, .4, RED, 0, y, -Math.sign(z0 - Q) * .2, hand);
-    faceAisle(sheet(1.7, .55, paint(400, 130, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#14100e'; write(c, name, w / 2, h / 2 + 6, 110, w * .9) }), .72, 1.25, 0, g));
-    return (z, y) => {
-      const dz = z - z0, dy = y - 1, D = Math.min(L1 + L2 - .02, Math.hypot(dz, dy)), th = Math.atan2(dz, dy);
-      const al = Math.acos(clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1)), q = th - Math.sign(th) * al;
-      const ey = 1 + L1 * Math.cos(q), ez = L1 * Math.sin(q);
-      a.rotation.x = q; b.position.set(0, ey, ez); b.rotation.x = Math.atan2(dz - ez, y - ey); hand.position.set(0, y, dz);
-    };
-  }
-  const armA = arm(Q + 3.4, 'Order A'), armB = arm(Q - 3.4, 'Order B');
-
-  /* SleepSense: one night drawn as a glowing line */
-  const N = -80, ZW = 9.6, stages = ['Wake', 'REM', 'N1', 'N2', 'N3'], lev = n => 5.35 - n * 1;
-  shell(.2, 6.2, 12.6, new T.MeshBasicMaterial({ color: 0x23307a }), -6.3, 3.3, N + .5);
-  const route = [[0, 0], [40, 2], [70, 3], [110, 4], [180, 3], [205, 1], [240, 3], [275, 4], [325, 3], [350, 1], [400, 3], [450, 2], [470, 1], [540, 2], [565, 0], [600, 0]];
-  const zAt = x => N + ZW / 2 - 1 - x / 600 * (ZW - 1), segs = [], white = new T.MeshBasicMaterial({ color: 0xffffff }), hot = new T.MeshBasicMaterial({ color: RED });
-  const faint = new T.MeshBasicMaterial({ color: 0x4552a5 });
-  stages.forEach((s, n) => {
-    const l = new T.Mesh(cube, faint); l.scale.set(.02, .03, ZW - 1); add(l, -6.17, lev(n), zAt(300));
-    faceAisle(sheet(1.5, .6, paint(300, 120, (g, w, h) => { g.fillStyle = '#fff'; g.textAlign = 'right'; g.font = `600 76px ${BODY}`; g.fillText(s, w - 10, h / 2) }), -6.1, lev(n), zAt(0) + 1.05, scene, true));
-  });
-  route.slice(0, -1).forEach(([x, n], k) => {
-    const [x2, n2] = route[k + 1], run = new T.Mesh(cube, n == 1 ? hot : white); scene.add(run);
-    segs.push({ m: run, x, x2, set: f => { const z = zAt(x), e = zAt(mix(x, x2, f)); run.scale.set(.1, n == 1 ? .22 : .13, Math.abs(e - z) + .13); run.position.set(-6, lev(n), (z + e) / 2) } });
-    if (n2 != n) { const drop = new T.Mesh(cube, white); scene.add(drop); drop.scale.set(.1, Math.abs(n2 - n), .13); drop.position.set(-6.01, (lev(n) + lev(n2)) / 2, zAt(x2)); segs.push({ m: drop, x: x2, x2: x2, set() {} }) }
-  });
-  const pen = new T.Mesh(new T.SphereGeometry(.2, 20, 14), hot); scene.add(pen);
-  for (const s of [-1, 1]) rack(-6.6, N + .5 + s * 8.6, 4, [3, 2, 3]);
-
-  /* Pedestrian detector */
-  const D = -99.5;
-  put(.2, 5.4, 15, 0xe3ddd5, -8.6, 2.8, D); put(5.6, .02, 14, 0x5d5652, -5, .012, D);
-  for (let z = D - 6.3; z < D + 7; z += 1.4) put(5, .012, .7, WHITE, -5, .026, z);
-  const tag = paint(320, 80, (g, w, h) => { g.fillStyle = '#ff4a1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#14100e'; write(g, 'person', w / 2, h / 2 + 2, 74, w * .9) });
-  const skin = [0x8d5a3b, 0xc98f67, 0x6e4530, 0xe0ae86, 0xa56f4b], wear = [0x24346f, 0xf2efea, 0x8a2f1a, 0x2b2522, 0xc9a24b], legs = [0x2b2522, 0x3d4a78, 0x2b2522, 0x8d8580, 0x24346f];
-  const ball = new T.SphereGeometry(.2, 18, 14), torso = new T.CapsuleGeometry(.25, .5, 4, 14), leg = new T.CapsuleGeometry(.1, .62, 3, 10);
-  const people = [[-4, 4.6, -1], [-6, 2, 1], [-3.8, .1, 1], [-5.8, -2.4, -1], [-4.3, -4.6, 1]].map(([x, z, dir], n) => {
-    const g = new T.Group(); g.position.set(x, 0, D + z); scene.add(g); const s = .94 + (n * 37 % 5) * .03; g.scale.setScalar(s * 1.15);
-    const part = (geo, c, y, px = 0) => { const m = add(new T.Mesh(geo, lambert(c)), px, y, 0, g); m.castShadow = true; return m };
-    part(ball, skin[n], 1.72); part(torso, wear[n], 1.2); const hair = part(ball, 0x1b1614, 1.78); hair.scale.set(1.04, .8, 1.04);
-    const limbs = [-.12, .12].map(px => { const p = new T.Group(); p.position.set(px, .92, 0); g.add(p); const m = add(new T.Mesh(leg, lambert(legs[n])), 0, -.44, 0, p); m.castShadow = true; return p });
-    const arms = [-.33, .33].map(px => { const p = new T.Group(); p.position.set(px, 1.48, 0); g.add(p); const m = add(new T.Mesh(leg, lambert(wear[n])), 0, -.34, 0, p); m.scale.set(.75, .8, .75); m.castShadow = true; return p });
-    const f = new T.Group(); scene.add(f); const W = 1.15, H = 2.35;
-    for (const [w, h, y, z] of [[W, .07, H, 0], [W, .07, 0, 0], [.07, H, H / 2, W / 2], [.07, H, H / 2, -W / 2]]) { const m = new T.Mesh(cube, hot); m.scale.set(.05, h, w); add(m, 0, y - H / 2, z, f) }
-    faceAisle(sheet(1.15, .29, tag, .03, H / 2 + .16, 0, f, true));
-    return { g, f, x, z: D + z, dir, limbs, arms, n };
-  });
-
-  /* Dates on the floor */
-  const dateZ = [-110, -116, -122, -128].map((z, n) => {
-    const when = marks[n].firstElementChild.textContent, m = sheet(4.6, 2.5, paint(920, 500, (g, w, h) => { g.fillStyle = '#ff4a1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#14100e'; write(g, when, w / 2, h / 2 + 16, 330, w * .88) }), 3.9, .02, z); m.rotation.x = -Math.PI / 2; return z;
-  });
-  for (let z = -113; z > -134; z -= 6) rack(-6, z, 5.8, [4, 3, 4]);
-
-  /* Dispatch door and the truck outside */
-  const DW = 8, DH = 5.4;
-  for (const s of [-1, 1]) { shell(5.5, 9, .4, WHITE, s * (DW / 2 + 2.75), 4.5, END); put(.3, DH, .6, BLACK, s * (DW / 2 + .1), DH / 2, END + .1) }
-  shell(DW, 9 - DH, .4, WHITE, 0, DH + (9 - DH) / 2, END); put(DW + .8, .4, .8, BLACK, 0, DH + .15, END + .1);
-  sheet(6, 1, paint(1200, 200, (g, w, h) => { g.fillStyle = '#14100e'; write(g, 'DISPATCH', w / 2, h / 2 + 8, 190, w * .9) }), 0, DH + 1.5, END + .22);
-  const exit = box(DW, DH, .1, 0xd5d0ca, 0, DH / 2, END + .3); exit.castShadow = false;
-  put(3.6, 3.6, .1, 0x2b2522, 0, 2.5, -147); put(4, .25, 9, BLACK, 0, .62, -151); for (const s of [-1, 1]) { put(.2, 3.9, 9, WHITE, s * 1.9, 2.6, -147.5); put(1.8, 3.8, .12, WHITE, s * 2.85, 2.6, -143); put(.4, 1, 1, BLACK, s * 1.5, .5, -145) } put(4, .2, 9, WHITE, 0, 4.6, -147.5);
-  for (const [x, w, h] of [[-26, 12, 9], [-13, 9, 6], [15, 12, 7], [29, 10, 11]]) put(w, h, 8, 0xc3cdd2, x, h / 2, -182);
-
-  /* Draw all still objects as one instanced mesh */
-  const mass = new T.InstancedMesh(cube, lambert(0xffffff), still.length), mat = new T.Matrix4(), q0 = new T.Quaternion(), tint = new T.Color();
-  still.forEach(([w, h, d, c, x, y, z], n) => { mass.setMatrixAt(n, mat.compose(V(x, y, z), q0, V(w, h, d))); mass.setColorAt(n, tint.set(c)) });
-  mass.castShadow = mass.receiveShadow = true; mass.frustumCulled = false; scene.add(mass);
-
-  /* ---------- Camera route: [position, look at] at the start and end of each stop ---------- */
-  const key = (a, b, c, d) => [V(...a), V(...b), V(...c), V(...d)];
-  const R = [
-    key([0, 3.4, 15.5], [0, 3.5, 0], [0, 3.1, 9], [0, 2.4, -6]),
-    key([4.2, 3.5, -6.2], [-1, 1.9, -13], [3.9, 3.1, -7.4], [-1, 1.8, -14]),
-    key([3.6, 2.9, -25], [-4.7, 3.1, -25], [3.6, 2.9, -49], [-4.7, 3.1, -49]),
-    key([4.6, 3.2, Q], [-4.6, 3.3, Q], [4.2, 3.2, Q], [-4.6, 3.3, Q]),
-    key([4.4, 3.2, N + 1], [-6, 3.3, N + .8], [4.4, 3.2, N + .7], [-6, 3.3, N + .6]),
-    key([4.6, 3.7, D + .6], [-5, 1.5, D + .2], [4.2, 3.6, D - .4], [-5, 1.5, D - .2]),
-    key([3.2, 3.9, -104], [2.6, 0, -110.5], [3.2, 3.9, -121], [2.6, 0, -128.5]),
-    key([2.7, 2.9, -126.4], [0, 1.9, -133.5], [1.9, 2.5, -127.8], [0, 1.9, -133.5])
-  ];
-  const parcel = [t => mix(8.2, -1, ramp(.35, 1, t)), t => mix(-8.5, P, ramp(0, .4, t)) + mix(0, -2, ramp(.72, 1, t)), t => mix(-26.6, -50.6, t), t => Q + mix(3.5, -3.5, t), t => N + mix(5, -5, t), t => D + mix(5, -5, t), t => mix(-109, -127, t), t => mix(-130.5, -131.6, t)];
-  const pos = V(0, 0, 0), look = V(0, 0, 0), p2 = V(0, 0, 0), l2 = V(0, 0, 0);
-  let W = 1, H = 1, frames = [], sold = null;
-
-  function pose({ i, t, u }) {
-    const a = R[i]; pos.lerpVectors(a[0], a[2], t); look.lerpVectors(a[1], a[3], t);
-    let f = frames[i], z = parcel[i](t);
-    if (u > 0) {
-      const e = ramp(0, 1, u), b = R[i + 1], g = frames[i + 1];
-      pos.lerp(b[0], e); look.lerp(b[1], e); z = mix(z, parcel[i + 1](0), e);
-      f = { x: mix(f.x, g.x, e), y: mix(f.y, g.y, e), w: mix(f.w, g.w, e), h: mix(f.h, g.h, e) };
-    }
-    /* Field of view wide enough for the part of the screen the panel leaves free */
-    const half = Math.max(.56 * H / f.w, .4 * H / f.h);
-    cam.fov = Math.min(112, 2 * Math.atan(half) * 180 / Math.PI); cam.aspect = W / H;
-    cam.setViewOffset(W, H, W / 2 - f.x, H / 2 - f.y, W, H);
-    cam.position.copy(pos); cam.lookAt(look); carton.position.z = z;
-  }
-  function act({ i, t, u }) {
-    const at = n => i == n ? t : i > n ? 1 : 0; /* progress inside stop n */
-    const open = 1 - .97 * ramp(.08, .7, at(0)); shutter.scale.y = HIGH * open; shutter.position.y = HIGH * (1 - open / 2); nameTex.repeat.y = open;
-    const s = at(1), hit = ramp(.45, .55, s) - ramp(.62, .75, s); press.position.y = 3.1 - hit * 1.2; stuck.forEach(m => m.visible = s > .55);
-    const b = i < 2 ? (i == 1 && u > .3 ? 0 : -1) : i == 2 && u < .7 ? Math.round(t * 4) : -1;
-    bays.forEach((y, n) => { const on = n == b; y.lit.color.set(on ? 0xc2320b : BLACK); y.strip.visible = on; y.boxes.forEach(([face, plain, c]) => { face.color.setScalar(on ? 1 : .8); plain.color.set(c).multiplyScalar(on ? 1 : .8) }) });
-
-    const k = at(3), reach = ramp(.05, .38, k), lift = ramp(.6, .92, k);
-    const az = mix(mix(Q + 2.2, Q + .68, reach), Q + 1.7, lift), ay = mix(mix(3.3, 2.05, reach), 3.35, lift);
-    armA(az, ay); armB(mix(Q - 2.2, Q - 1.45, ramp(.1, .42, k)) - .5 * ramp(.6, .9, k), mix(3.3, 2.15, ramp(.1, .42, k)) + .5 * ramp(.6, .9, k));
-    lastBox.position.y = 2.04 + (ay - 2.05) * (lift > 0 ? 1 : 0); lastBox.position.z = Q + (lift > 0 ? az - Q - .68 : 0);
-    gate.position.y = mix(5, 2.1, ramp(.12, .34, k)); gate.visible = k > .02;
-    const now = k > .5; if (now != sold) { sold = soldOut = now; redraw[boardAt]() }
-
-    const x = ramp(0, .9, at(4)) * 600; segs.forEach(g => { g.m.visible = x > g.x || (x >= g.x && g.x == g.x2); if (g.m.visible) g.set(clamp((x - g.x) / (g.x2 - g.x || 1))) });
-    let r = 0; while (r < route.length - 2 && x >= route[r + 1][0]) r++; pen.position.set(-5.95, lev(route[r][1]), zAt(x));
-
-    const d = at(5) + (i == 4 ? u - 1 : 0) + (i == 5 ? u : 0);
-    people.forEach(m => {
-      const z = m.z + m.dir * (d - .5) * 2.2, w = Math.sin(z * 4.2) * .5; m.g.position.z = z; m.g.rotation.y = m.dir > 0 ? 0 : Math.PI;
-      m.limbs[0].rotation.x = w; m.limbs[1].rotation.x = -w; m.arms[0].rotation.x = -w * .8; m.arms[1].rotation.x = w * .8;
-      const e = ramp(.08 + m.n * .12, .2 + m.n * .12, at(5)); m.f.visible = e > 0; m.f.scale.setScalar(mix(1.7, 1, e) * m.g.scale.x / 1.06); m.f.position.set(m.x + .55, 1.12 * m.g.scale.x, z);
-    });
-    exit.position.y = DH / 2 + (i == 6 ? ramp(.3, 1, u) : i > 6 ? 1 : 0) * (DH - .2);
-  }
-  function light() {
-    const n = ramp(12, 5, Math.abs(pos.z - N)); air.lerpColors(day, night, n);
-    hemi.intensity = mix(2.5, .8, n); sun.intensity = mix(2.7, .4, n); glow.color.setHex(0xffffff).lerp(night, n * .8);
-    const z = Math.round((pos.z - 5) * 2) / 2; sun.position.set(9, 17, z + 13); sun.target.position.set(-1, 0, z);
-  }
-  const api = {
-    squeezed: false, gl,
-    resize(w, h, f) { W = w; H = h; frames = f; gl.setPixelRatio(ratio); gl.setSize(W, H, false) },
-    draw(at) { pose(at); act(at); light(); gl.render(scene, cam) },
-    cheaper() { if (ratio > .8) { ratio = Math.max(.75, ratio * .8); gl.setPixelRatio(ratio); gl.setSize(W, H, false) } },
-    letter() { redraw.forEach(f => f()) }
-  };
-  return api;
-}
-
-/* ---------- Start ---------- */
-modeBtn.hidden = root.dataset.gl == 'none' || !window.THREE;
-if (modeBtn.hidden) flat(true);
-else if (root.classList.contains('walk')) walk(); else flat();
-Promise.all(['800 60px "Sofia Sans Condensed"', '600 40px "Instrument Sans"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => { if (world) { world.letter(); layout(); wake() } });
-}
-</script>
-</body>
+    <div id="root"></div>
+    <noscript>
+      <style>#loader{display:none!important}.nojs{color:#f5f5f0;background:#111820;max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;font-family:system-ui,sans-serif;line-height:1.6}.nojs a{color:#c9a66b}.nojs section{border-top:1px solid #f5f5f038;margin-top:2rem;padding-top:1.5rem}.nojs ul{padding-left:1.2rem}</style>
+      <main class="nojs">
+        <header>
+          <p>Open to entry-level roles</p>
+          <h1>Hemnath Gokul</h1>
+          <p><strong>Java Full-Stack Developer</strong> — 2026 Computer Science graduate from Chennai, looking for a first role.</p>
+          <p>Building reliable software, intelligent systems, and meaningful digital experiences.</p>
+        </header>
+        <section>
+          <h2>About</h2>
+          <p>I graduated from Sathyabama Institute of Science and Technology, Chennai, in 2026 with a B.E. in Computer Science and Engineering. I’m a fresher looking for my first Software Engineer role.</p><p>I build full-stack applications: REST APIs in Java and Spring Boot, data in MySQL, and React interfaces on top. In my AI/ML projects, I use Python to turn EEG recordings into sleep-stage reports and detect pedestrians in images.</p>
+        </section>
+        <section>
+          <h2>Technical Expertise</h2>
+          <ul><li><strong>Languages:</strong> Java, Python, JavaScript, TypeScript, SQL</li><li><strong>Backend:</strong> Spring Boot, Spring Data JPA, Spring Security, REST APIs, FastAPI, Node/Express</li><li><strong>Frontend:</strong> React, Vite, Tailwind CSS, Material UI</li><li><strong>AI/ML:</strong> PyTorch, OpenCV, CNN-LSTM</li><li><strong>Databases:</strong> MySQL, MongoDB, Flyway</li><li><strong>Tools:</strong> Git, GitHub Actions, Docker, Postman, Maven, Testcontainers</li></ul>
+        </section>
+        <section>
+          <h2>Projects</h2>
+          <ul><li>
+      <h3>StockLedger</h3>
+      <p>An inventory and order management system with role-based login, low-stock alerts and a sales dashboard. Each order locks the product it sells, so two people can’t buy the same last item.</p>
+      <p><small>Stack: Java, Spring Boot, Spring Security, MySQL, React, TypeScript, Docker, GitHub Actions</small></p>
+      <p><a href="https://github.com/hemnath-gokul/inventory-order-management">GitHub</a> · <a href="https://inventory-order-management-system-ashen-two.vercel.app">Live demo (sign-in required)</a></p>
+    </li><li>
+      <h3>SleepSense AI</h3>
+      <p>Classifies sleep stages from EEG recordings with a CNN-LSTM model, then turns the result into a readable report with Gemini. It is a learning project, not a clinical tool.</p>
+      <p><small>Stack: PyTorch, CNN-LSTM, FastAPI, React, Node.js, MongoDB, Gemini, Docker Compose</small></p>
+      <p><a href="https://github.com/hemnath-gokul/SleepSense_AI">GitHub</a></p>
+    </li><li>
+      <h3>Pedestrian Detection</h3>
+      <p>Finds pedestrians in street images using HOG features written from scratch in NumPy and a linear classifier. Scored against OpenCV’s built-in detector on the same test images.</p>
+      <p><small>Stack: Python, NumPy, scikit-learn, OpenCV</small></p>
+      <p><a href="https://github.com/hemnath-gokul/hog-pedestrian-detection">GitHub</a></p>
+    </li><li>
+      <h3>Home Loan EMI Calculator</h3>
+      <p>Estimates the monthly repayment from the loan amount, interest rate and term. A chart shows how much of the total goes to interest.</p>
+      <p><small>Stack: React, Material UI, Chart.js</small></p>
+      <p><a href="https://loan-emi-calculator-livid.vercel.app">Live demo</a></p>
+    </li></ul>
+        </section>
+        <section>
+          <h2>Journey &amp; Education</h2>
+          <p><strong>B.E. in Computer Science and Engineering</strong> — Sathyabama Institute of Science and Technology, Chennai (2026)</p>
+          <ul><li><strong>Dec 2026:</strong> Published StockLedger, SleepSense AI and Pedestrian Detection on GitHub.</li><li><strong>Mar 2026:</strong> Published the Home Loan EMI Calculator.</li></ul>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <p>Let’s build something meaningful. Have a Software Engineer opening or a question about a project? Get in touch.</p>
+          <ul><li><strong>Email:</strong> <a href="mailto:hemsist@gmail.com">hemsist@gmail.com</a></li><li><strong>GitHub:</strong> <a href="https://github.com/hemnath-gokul">github.com/hemnath-gokul</a></li><li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/hemnathcs/">linkedin.com/in/hemnathcs</a></li></ul>
+        </section>
+      </main>
+    </noscript>
+  </body>
 </html>
