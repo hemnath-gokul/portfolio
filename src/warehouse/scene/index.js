@@ -6,7 +6,8 @@ import { building } from './building'
 import { createCamera } from './camera'
 import { createKit } from './kit'
 import { createMood } from './mood'
-import { conveyor, parcel } from './parcel'
+import { parcel, conveyor } from './parcel'
+import { detectQuality, stepDown } from './quality'
 import { STATIONS } from './stations'
 import { corridor } from './zones/corridor'
 import { hall } from './zones/hall'
@@ -14,16 +15,17 @@ import { plaza } from './zones/plaza'
 import { skills } from './zones/skills'
 import { terrace } from './zones/terrace'
 
-// Builds the pavilion. `stops` are the planned stops that the page shows, in order.
-export function buildWarehouse(canvas, stops) {
+// Builds the Engineering Pavilion. `stops` are the planned stops that the page shows, in order.
+export function buildWarehouse(canvas, stops, qualityOverride) {
+  const quality = { ...(qualityOverride ?? detectQuality()) }
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
-  renderer.shadowMap.enabled = true
+  renderer.shadowMap.enabled = quality.shadows
   renderer.shadowMap.type = T.PCFSoftShadowMap
-  let ratio = Math.min(devicePixelRatio, innerWidth < 896 ? 1.2 : 1.5)
+  const state = { ...quality, ratio: Math.min(devicePixelRatio || 1, quality.dprCap) }
   let W = 1
   let H = 1
 
-  const kit = createKit()
+  const kit = createKit(quality)
   const { scene } = kit
   const setMood = createMood(kit, building(kit))
   const front = plaza(kit)
@@ -59,24 +61,26 @@ export function buildWarehouse(canvas, stops) {
 
   let compiled
   return {
-    // The slow work before the first frame. The graphics driver compiles in the background
-    // and the pictures are drawn a few at a time, so the page stays responsive. Set the size
-    // first: changing it later would make the page wait for all of this work to finish.
+    // Prepare shaders, atlas paintings, and optional portrait texture without blocking the main thread.
     async prepare(signal) {
       compiled = renderer.compileAsync(scene, camera)
+      const asyncTasks = []
       let slice = performance.now()
       for (const picture of kit.pictures) {
         if (signal.aborted) return
+        if (picture.load) asyncTasks.push(picture.load(signal))
         picture.paint()
         if (performance.now() - slice < 8) continue
         await new Promise((next) => setTimeout(next))
         slice = performance.now()
       }
-      await compiled
+      kit.flushAtlas()
+      await Promise.all([compiled, ...asyncTasks])
     },
-    // Three.js keeps checking on the shaders until they are compiled, so they have to stay until then.
+    // Three.js keeps checking on shaders until compiled, so wait before disposing.
     async dispose() {
-      await compiled
+      await compiled?.catch(() => {})
+      kit.dispose()
       scene.traverse((object) => {
         object.geometry?.dispose()
         object.dispose?.()
@@ -91,20 +95,26 @@ export function buildWarehouse(canvas, stops) {
       W = w
       H = h
       resize(w, h, free)
-      renderer.setDrawingBufferSize(W, H, ratio)
+      renderer.setDrawingBufferSize(W, H, state.ratio)
     },
     draw(position) {
       const metres = metresAt(position, stops)
       pose(position, metres)
       move(position)
-      setMood(metres)
+      setMood(metres, camera.position)
       renderer.render(scene, camera)
     },
+    drawCalls() {
+      return renderer.info.render.calls
+    },
+    quality() {
+      return { ...state }
+    },
     cheaper() {
-      if (ratio > 0.8) {
-        ratio = Math.max(0.75, ratio * 0.8)
-        renderer.setDrawingBufferSize(W, H, ratio)
-      }
+      const changed = stepDown(state)
+      if (changed === 'ratio') renderer.setDrawingBufferSize(W, H, state.ratio)
+      else if (changed === 'reflections') kit.setReflect(false)
+      else if (changed === 'shadows') renderer.shadowMap.enabled = false
     },
   }
 }
