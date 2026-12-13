@@ -49,6 +49,7 @@ export const PROFILE = {
 
 export const GITHUB = 'https://github.com/hemnath-gokul'
 export const EMAIL = 'hemsist@gmail.com'
+export const SITE_URL = 'https://hemnath-gokul.github.io/portfolio/'
 export const SOCIALS = [
   { label: 'Email', href: 'mailto:' + EMAIL, text: EMAIL },
   { label: 'GitHub', href: GITHUB, text: GITHUB.slice('https://'.length) },
