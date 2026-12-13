@@ -3,7 +3,7 @@ import { CERTIFICATIONS, EDUCATION, PROFILES } from '../../../utils/constants'
 import { PLACES } from '../../config'
 import { MONITOR, zAt } from '../../plan'
 import { clamp, ramp } from '../../route'
-import { BRASS, DARK, LIGHT, lambert } from '../materials'
+import { BRASS, DARK, FINISH, LIGHT } from '../materials'
 
 // Corridor: the graduation cap, then any certificates and the public profiles.
 export function corridor({ scene, add, box, put, paint, write, sheet, faceAisle, plaque }) {
@@ -11,7 +11,7 @@ export function corridor({ scene, add, box, put, paint, write, sheet, faceAisle,
   const cap = new T.Group()
   scene.add(cap)
   cap.position.set(-4.8, 3.8, school)
-  add(new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 1.1, 32), lambert(DARK)), 0, -0.6, 0, cap)
+  add(new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 1.1, 32), new T.MeshLambertMaterial({ color: DARK })), 0, -0.6, 0, cap)
   const tile = box(4, 0.18, 4, 0x2a333b, 0, 0, 0, cap)
   tile.rotation.y = Math.PI / 4
   box(0.065, 0.065, 2.4, BRASS, 0, 0.16, 1.2, cap)
@@ -21,17 +21,17 @@ export function corridor({ scene, add, box, put, paint, write, sheet, faceAisle,
 
   if (CERTIFICATIONS.length) {
     const z = zAt(PLACES.certificates)
-    put(0.25, 5, 7, DARK, -5.3, 3, z)
-    put(0.2, 4.6, 6.6, LIGHT, -5.1, 3, z)
+    put(0.25, 5, 7, DARK, -5.3, 3, z, FINISH.slate)
+    put(0.2, 4.6, 6.6, LIGHT, -5.1, 3, z, FINISH.concrete)
     plaque(z, 'CERTIFICATIONS', 3, 5.6, '#3b4753')
   }
 
   const monitors = PROFILES.map(({ name }, index) => {
     const z = zAt(PLACES.profiles) + ((PROFILES.length - 1) / 2 - index) * MONITOR
-    put(0.5, 2.35, 3.14, DARK, -5, 3.15, z)
-    put(0.5, 1.5, 0.36, DARK, -5, 1.3, z)
-    put(2, 0.15, 2.3, DARK, -5, 0.65, z)
-    put(3, 0.4, 3.3, 0xaeb1ad, -5, 0.38, z)
+    put(0.5, 2.35, 3.14, DARK, -5, 3.15, z, FINISH.slate)
+    put(0.5, 1.5, 0.36, DARK, -5, 1.3, z, FINISH.slate)
+    put(2, 0.15, 2.3, DARK, -5, 0.65, z, FINISH.slate)
+    put(3, 0.4, 3.3, 0xaeb1ad, -5, 0.38, z, FINISH.concrete)
     const screen = paint(512, 332, (g, w, h) => {
       g.fillStyle = '#111820'
       g.fillRect(0, 0, w, h)

@@ -1,18 +1,19 @@
 import * as T from 'three'
 import { EMAIL, PROFILE } from '../../utils/constants'
 import { END } from './building'
-import { BRASS, DARK } from './materials'
+import { BRASS, DARK, FINISH, SLATE } from './materials'
 
+// Architectural brass-inlaid guide channel connecting the plaza approach to the terrace.
 export function conveyor({ put }) {
-  const from = 22
+  const from = 17.2
   const to = END + 5
   const length = from - to
   const middle = (from + to) / 2
-  put(1.5, 0.1, length, 0x2b333b, 0, 0.7, middle)
-  for (const x of [-0.82, 0.82]) put(0.12, 0.2, length, DARK, x, 0.72, middle)
-  for (let z = from - 1; z > to; z -= 3)
-    for (const x of [-0.78, 0.78]) put(0.09, 0.64, 0.09, DARK, x, 0.32, z)
-  for (let z = from - 0.4; z > to; z -= 0.75) put(1.46, 0.03, 0.12, 0x5a646d, 0, 0.76, z)
+  put(1.25, 0.08, length, DARK, 0, 0.7, middle, FINISH.slate)
+  for (const x of [-0.66, 0.66]) put(0.07, 0.14, length, SLATE, x, 0.73, middle, FINISH.slate)
+  for (const x of [-0.62, 0.62]) put(0.03, 0.02, length, BRASS, x, 0.81, middle, FINISH.brass)
+  for (let z = from - 1; z > to; z -= 4)
+    for (const x of [-0.62, 0.62]) put(0.08, 0.66, 0.08, DARK, x, 0.33, z, FINISH.slate)
 }
 
 // The parcel you follow. Its labels appear once the press in the entrance hall has stamped it.
