@@ -164,7 +164,7 @@ export function followWalk({ onStop, onSkill, onFail }) {
     }
     world = nextWorld
     layout()
-    await world.prepare(signal)
+    await world.prepare(signal, wake)
     if (signal.aborted || run !== generation) {
       world?.dispose()
       world = null

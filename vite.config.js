@@ -1,10 +1,13 @@
 import { existsSync } from 'node:fs'
+import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { buildHeadTags, buildNoscriptHtml } from './src/utils/seo.js'
 
 const resume = 'Hemnath_Gokul_Resume.pdf'
+// The browser tests also build the site without the PDF, to check the résumé page that replaces it.
+const hasResume = !process.env.WITHOUT_RESUME_PDF && existsSync(new URL('./public/' + resume, import.meta.url))
 
 function seoPlugin() {
   return {
@@ -30,14 +33,12 @@ export default defineConfig({
       input: ['index.html', 'experiments/portfolio-3d.html'],
       output: {
         codeSplitting: {
-          groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }],
+          groups: [{ name: 'three', test: /node_modules[\\/]three[\\/](?!examples)/ }],
         },
       },
     },
   },
   define: {
-    'import.meta.env.RESUME_FILE': JSON.stringify(
-      existsSync(new URL('./public/' + resume, import.meta.url)) ? resume : '',
-    ),
+    'import.meta.env.RESUME_FILE': JSON.stringify(hasResume ? resume : ''),
   },
 })

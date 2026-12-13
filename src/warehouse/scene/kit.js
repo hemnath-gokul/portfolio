@@ -43,6 +43,9 @@ export function createKit(quality) {
     return item
   }
 
+  // Loaders for things that may arrive after the visitor has started walking.
+  const later = []
+
   function add(object, x, y, z, parent = scene) {
     object.position.set(x, y, z)
     parent.add(object)
@@ -270,6 +273,12 @@ export function createKit(quality) {
     }
   }
 
+  function texturesOf(object) {
+    const found = []
+    object.traverse(({ material }) => material && found.push(material.map, material.normalMap))
+    return found.filter(Boolean)
+  }
+
   function dispose() {
     cube.dispose()
     plane.dispose()
@@ -287,6 +296,7 @@ export function createKit(quality) {
     quality,
     surface,
     pictures,
+    later,
     flushAtlas,
     track,
     add,
@@ -303,6 +313,7 @@ export function createKit(quality) {
     faceAisle,
     plaque,
     setReflect,
+    texturesOf,
     dispose,
   }
 }
