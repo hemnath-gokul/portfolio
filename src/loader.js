@@ -43,9 +43,12 @@ export function runLoader({ onSkip } = {}) {
       root.remove()
       return
     }
+    // The wings are the last part to finish. The text and the seam fade out sooner.
     const clean = () => root.remove()
-    root.addEventListener('transitionend', clean, { once: true })
-    setTimeout(clean, 550)
+    root.addEventListener('transitionend', ({ propertyName }) => {
+      if (propertyName === 'transform') clean()
+    })
+    setTimeout(clean, 900)
   }
 
   const state = createLoaderState(({ pct, done, status }) => {

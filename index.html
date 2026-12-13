@@ -17,6 +17,22 @@
             document.documentElement.dataset.skipLoader = '1'
           }
         } catch {}
+
+        // If the page's own code can't load or run, show the text written for browsers without
+        // JavaScript. React replaces it if the code arrives later.
+        const root = () => document.getElementById('root')
+        const showText = () => {
+          if (!root() || root().hasChildNodes()) return
+          document.getElementById('loader')?.remove()
+          root().innerHTML = document.querySelector('noscript').textContent
+          root()
+            .querySelector('main')
+            .insertAdjacentHTML('afterbegin', '<p>The interactive version did not load. <a href="">Try again</a></p>')
+        }
+        const whenParsed = () =>
+          document.readyState === 'loading' ? addEventListener('DOMContentLoaded', showText) : showText()
+        addEventListener('error', ({ target }) => target.type === 'module' && whenParsed(), true)
+        setTimeout(whenParsed, 6000)
       })()
     </script>
     <style>
