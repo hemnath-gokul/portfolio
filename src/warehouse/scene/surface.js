@@ -295,9 +295,9 @@ export function createPlanTexture(zones, exhibits, bounds) {
     const onTerrace = smooth(terrace.from - 2, terrace.from + 3, metres)
 
     // Base ambient fill: pale warm daylight in halls, cool overcast outdoors, moody dark in gallery
-    let r = 0.72 * (1 - inGallery * 0.84)
-    let g = 0.72 * (1 - inGallery * 0.82)
-    let b = 0.71 * (1 - inGallery * 0.77)
+    let r = 0.72 * (1 - inGallery * 0.72)
+    let g = 0.72 * (1 - inGallery * 0.7)
+    let b = 0.71 * (1 - inGallery * 0.64)
     if (inPlaza > 0 || onTerrace > 0) {
       const out = Math.max(inPlaza, onTerrace)
       r = r * (1 - out) + 0.56 * out
@@ -312,11 +312,11 @@ export function createPlanTexture(zones, exhibits, bounds) {
       let lr = r
       let lg = g
       let lb = b
-      // Warm exhibition spotlights pooled over each gallery exhibit on the left wall
+      // A warm pool of light on each gallery exhibit, wide enough to reach the wall and the floor
       if (inGallery > 0.05) {
         for (const exhibit of exhibits) {
           const ez = zAt(exhibit.at)
-          const d2 = ((x + 4.5) * 0.38) ** 2 + ((z - ez) * 0.18) ** 2
+          const d2 = ((x + 5.5) * 0.2) ** 2 + ((z - ez) * 0.17) ** 2
           const pool = Math.exp(-d2) * inGallery
           lr += 0.65 * pool
           lg += 0.58 * pool

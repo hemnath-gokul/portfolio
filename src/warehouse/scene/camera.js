@@ -24,7 +24,8 @@ function viewsOf(exhibits) {
   }
 }
 
-// The parcel stays ahead of the camera and never turns back.
+// The parcel stays ahead of the camera and never turns back. In the gallery it waits just past
+// each exhibit, so that it never stands in front of one.
 function parcelPath() {
   const press = zAt(PLACES.press)
   const [firstBay, lastBay] = [SHELVES[0], SHELVES.at(-1)].map(zAt)
@@ -36,7 +37,7 @@ function parcelPath() {
     approach: (t) => press - mix(5.5, 8, t),
     expertise: (t) => mix(firstBay, lastBay, t) - 1.6,
     projects: (t) => zAt(EXHIBITS[0].at) + mix(5, 4, t),
-    ...Object.fromEntries(EXHIBITS.map(({ id, at }) => [id, (t) => zAt(at) + mix(3.5, -3.5, t)])),
+    ...Object.fromEntries(EXHIBITS.map(({ id, at }) => [id, (t) => zAt(at) - mix(3.8, 4.6, t)])),
     journey: (t) => mix(school + 3.5, last - 3.5, t),
     contact: (t) => END + mix(7.5, 6.4, t),
   }
