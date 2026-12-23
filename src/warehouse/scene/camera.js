@@ -14,7 +14,7 @@ function viewsOf(exhibits) {
   const last = zAt(PLACES.profiles ?? PLACES.certificates ?? PLACES.school)
   return {
     home: [[0, 3.4], [0, 3.5, 0], [0, 3.1], [0, 2.4, -6]],
-    about: [[4.2, 3.5], [-1, 1.9, press], [3.9, 3.1], [-1, 1.8, press - 1]],
+    about: [[3.6, 3.3], [-2.5, 2.6, press + 1], [3.3, 3.1], [-2.5, 2.6, press + 0.6]],
     approach: [[3.4, 2.8], [-0.4, 1.7, press - 7], [3.2, 2.6], [-0.4, 1.7, press - 9.5]],
     expertise: [[4.8, 3.6], [-4.7, 3.6, firstBay], [4.8, 3.6], [-4.7, 3.6, lastBay]],
     projects: [[1.8, 3.4], [-0.6, 2.7, gallery - 18], [1.6, 3.3], [-0.6, 2.7, gallery - 20]],
@@ -33,7 +33,7 @@ function parcelPath() {
   const last = zAt(PLACES.profiles ?? PLACES.certificates ?? PLACES.school)
   return {
     home: (t) => mix(16, -1, ramp(0.2, 1, t)),
-    about: (t) => mix(press + 4.5, press, ramp(0, 0.4, t)) - 2 * ramp(0.72, 1, t),
+    about: (t) => mix(press + 1.6, press, ramp(0, 0.4, t)) - 2 * ramp(0.72, 1, t),
     approach: (t) => press - mix(5.5, 8, t),
     expertise: (t) => mix(firstBay, lastBay, t) - 1.6,
     projects: (t) => zAt(EXHIBITS[0].at) + mix(5, 4, t),

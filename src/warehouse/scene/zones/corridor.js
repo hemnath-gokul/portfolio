@@ -1,23 +1,14 @@
-import * as T from 'three'
-import { CERTIFICATIONS, EDUCATION, PROFILES } from '../../../utils/constants'
+import { CERTIFICATIONS, PROFILES } from '../../../utils/constants'
 import { PLACES } from '../../config'
 import { MONITOR, zAt } from '../../plan'
-import { clamp, ramp } from '../../route'
-import { BRASS, DARK, FINISH, LIGHT } from '../materials'
+import { ramp } from '../../route'
+import { graduate } from '../graduate'
+import { DARK, FINISH, LIGHT } from '../materials'
 
-// Corridor: the graduation cap, then any certificates and the public profiles.
-export function corridor({ scene, add, box, put, paint, write, sheet, faceAisle, plaque }) {
-  const school = zAt(PLACES.school)
-  const cap = new T.Group()
-  scene.add(cap)
-  cap.position.set(-4.8, 3.8, school)
-  add(new T.Mesh(new T.CylinderGeometry(1.45, 1.3, 1.1, 32), new T.MeshLambertMaterial({ color: DARK })), 0, -0.6, 0, cap)
-  const tile = box(4, 0.18, 4, 0x2a333b, 0, 0, 0, cap)
-  tile.rotation.y = Math.PI / 4
-  box(0.065, 0.065, 2.4, BRASS, 0, 0.16, 1.2, cap)
-  box(0.065, 1.6, 0.065, BRASS, 0, -0.63, 2.4, cap)
-  box(0.2, 0.56, 0.2, BRASS, 0, -1.5, 2.4, cap)
-  plaque(school, 'CLASS OF ' + EDUCATION.year, 1.2, 6)
+// Corridor: the graduate, then any certificates and the public profiles.
+export function corridor(kit) {
+  const { scene, put, paint, write, sheet, faceAisle, plaque } = kit
+  const wearCap = graduate(kit)
 
   if (CERTIFICATIONS.length) {
     const z = zAt(PLACES.certificates)
@@ -43,14 +34,13 @@ export function corridor({ scene, add, box, put, paint, write, sheet, faceAisle,
     return faceAisle(sheet(2.96, 2.12, screen, -4.72, 3.15, z, scene, true))
   })
 
-  return ({ at }) => {
-    const turn = clamp(at('journey') / 0.45)
-    cap.position.y = 3.5 + Math.sin(turn * Math.PI) * 1.4
-    cap.rotation.y = turn * Math.PI * 2
-    cap.rotation.z = 0.16
+  return ({ id, next, u, at, now }) => {
+    const near = next === 'journey' ? u : id === 'journey' ? 1 - u : 0
+    const lively = wearCap(at('journey'), near, now)
     const m = ramp(0.55, 1, at('journey')) * (monitors.length - 1)
     monitors.forEach((screen, n) =>
       screen.material.color.setScalar(0.48 + 0.52 * ramp(0.8, 0, Math.abs(n - m))),
     )
+    return lively
   }
 }

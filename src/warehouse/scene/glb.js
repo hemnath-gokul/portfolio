@@ -3,8 +3,8 @@ import * as T from 'three'
 const ARRAYS = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }
 const NAMES = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv' }
 
-// Reads a model made by scripts/shrink-model.mjs: one mesh, compressed with meshopt, with a color
-// picture and a surface picture. Three.js has a loader for every kind of GLB, but it would add
+// Reads a model made by scripts/shrink-model.mjs: one mesh, compressed with meshopt, with
+// pictures of its color, surface and roughness. Three.js has a loader for every kind of GLB, but it would add
 // about 22 KB to the download.
 export async function loadModel(url) {
   const [{ MeshoptDecoder }, file] = await Promise.all([
@@ -43,9 +43,10 @@ export async function loadModel(url) {
   geometry.setIndex(attribute(indices))
   for (const [name, index] of Object.entries(attributes)) geometry.setAttribute(NAMES[name], attribute(index))
   const { pbrMetallicRoughness, normalTexture } = gltf.materials[0]
-  const [map, normalMap] = await Promise.all([
+  const [map, normalMap, roughnessMap] = await Promise.all([
     picture(pbrMetallicRoughness.baseColorTexture, T.SRGBColorSpace),
     picture(normalTexture, T.NoColorSpace),
+    picture(pbrMetallicRoughness.metallicRoughnessTexture, T.NoColorSpace),
   ])
-  return { geometry, map, normalMap }
+  return { geometry, map, normalMap, roughnessMap }
 }

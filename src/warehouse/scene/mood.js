@@ -1,7 +1,9 @@
 import * as T from 'three'
-import { EXHIBITS, ZONES } from '../config'
+import { EXHIBITS, PLACES, ZONES } from '../config'
 import { zAt } from '../plan'
 import { mix, nightAt, ramp } from '../route'
+import { STATUE } from './figure'
+import { GRADUATE } from './graduate'
 
 // Daylight, overcast dusk, and gallery night. All lighting and atmospheric uniforms
 // are pure functions of distance walked, so forward and reverse scroll match identically.
@@ -29,7 +31,8 @@ export function createMood({ scene, surface, track, quality }, { glow, sky }) {
   sun.shadow.normalBias = 0.03
   Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 50 })
 
-  // One gallery spotlight illuminates whichever exhibit is closest to the visitor.
+  // One spotlight serves the whole walk: the statue in the hall, whichever exhibit is
+  // closest to the visitor, then the graduate.
   const lamp = track(new T.SpotLight(0xfff3e2, 0, 24, 0.85, 0.9, 1.4))
   scene.add(hemi, sun, sun.target, lamp, lamp.target)
 
@@ -62,6 +65,15 @@ export function createMood({ scene, surface, track, quality }, { glow, sky }) {
     sun.position.set(9, 17, z + 13)
     sun.target.position.set(-1, 0, z)
 
+    const statue = ramp(24, 32, metres) * ramp(PLACES.press + 6, PLACES.press + 1, metres)
+    const graduate = ramp(7, 3, Math.abs(PLACES.school - metres))
+    if (statue > 0 || graduate > 0) {
+      const { x, z } = statue > 0 ? STATUE : GRADUATE
+      lamp.intensity = 80 * Math.max(statue, graduate)
+      lamp.position.set(x + 5, 7.2, z + 3.6)
+      lamp.target.position.set(x, 4.6, z)
+      return
+    }
     const from = (exhibit) => Math.abs(exhibit.at - metres)
     const nearest = EXHIBITS.reduce((a, b) => (from(b) < from(a) ? b : a))
     lamp.intensity = 110 * n * ramp(9, 2, from(nearest))

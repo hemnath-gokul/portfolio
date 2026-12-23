@@ -36,7 +36,7 @@ export function hall(kit) {
     { lit: false },
   )
 
-  const face = figure(kit, -3.6, P + 0.2)
+  const face = figure(kit)
 
   // Architectural bench & monitor vignette plus cast-concrete specimen plinths.
   put(3.2, 0.1, 1.3, 0x8f8672, -5, 1, P - 2.6, FINISH.concrete)
@@ -53,10 +53,10 @@ export function hall(kit) {
   ])
     put(1.1, h, 1.1, color, x, h / 2, z, color === SLATE ? FINISH.slate : FINISH.concrete)
 
-  return ({ at }) => {
+  return ({ id, u, at }) => {
     const t = at('about')
     const hit = ramp(0.45, 0.55, t) - ramp(0.62, 0.75, t)
     press.position.y = 3.1 - hit * 1.2
-    face(t)
+    face(id === 'home' ? u : 1, t)
   }
 }

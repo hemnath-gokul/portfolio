@@ -275,7 +275,7 @@ export function createKit(quality) {
 
   function texturesOf(object) {
     const found = []
-    object.traverse(({ material }) => material && found.push(material.map, material.normalMap))
+    object.traverse(({ material }) => material && found.push(material.map, material.normalMap, material.roughnessMap))
     return found.filter(Boolean)
   }
 

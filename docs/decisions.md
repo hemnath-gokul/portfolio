@@ -246,9 +246,17 @@ room of the walk, but its walls are mid-slate and each pool of light reaches the
 ## 27. A statue of the site's owner stands in the entrance hall
 
 The owner's own 3D model replaces the photo that hung there. The original is a 293 MB file with
-1.45 million triangles; [shrink-model.mjs](../scripts/shrink-model.mjs) turns it into 259 KB with
-24,000. The original is not in the repository. The model ends at the knees, so it stands in a solid
-plinth, and it has no skeleton, so it turns with the scroll instead of moving its limbs.
+1.45 million triangles; [shrink-model.mjs](../scripts/shrink-model.mjs) turns it into 435 KB with
+48,000. The original is not in the repository. It has no skeleton, so the statue turns with the
+scroll instead of moving its limbs.
+
+The scan ends at the knees. [legs.mjs](../scripts/legs.mjs) carries the trousers on from the scan's
+own outline, following a full-length photo of the owner. The shoes are not in any photo, so they
+are plain black ones. The same script darkens the suit, which was scanned grey but is black.
+
+The statue is the only object with a physically based material. It keeps the scan's roughness
+picture, so the sunglasses, buttons and shoes shine and the cloth doesn't, and it reflects a small
+studio that is drawn once. The gallery's spotlight lights it too, so the scene has no extra light.
 
 [figure.js](../src/warehouse/scene/figure.js) loads it after the 3D view is running, so neither the
 first screen nor the start of the walk waits for it. Its shader and pictures are made ready before
@@ -263,3 +271,14 @@ loader, but that would add about 22 KB compressed and put the three.js file over
 `public/Hemnath_Gokul_Resume.pdf` is the owner's own résumé, published with their approval. The
 résumé page built from `constants.js` stays as the fallback. The browser tests build the site a
 second time without the PDF, on port 4175, so the fallback stays tested.
+
+## 29. The graduate stands in the corridor, and the cap comes to rest
+
+[graduate.js](../src/warehouse/scene/graduate.js) shows the same model a second time, on the same
+kind of plinth ([owner.js](../src/warehouse/scene/owner.js)). The file is loaded once and shared.
+The mortarboard spins above the head, then lands with a burst of confetti as the visitor scrolls.
+
+The spin is the only thing in the walk that moves without scrolling. It slows to a stop about four
+seconds after the visitor last moved, because anything that runs for more than five seconds needs a
+pause button (WCAG 2.2.2), and so that an idle page draws nothing. With reduced motion it follows
+the scroll only. If the model can't load, a larger cap floats over the plinth alone.

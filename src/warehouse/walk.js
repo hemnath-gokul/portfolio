@@ -112,12 +112,13 @@ export function followWalk({ onStop, onSkill, onFail }) {
       if (scrollY > 0) start()
       return
     }
-    world.draw(position)
+    const lively = world.draw(position, now)
     canvas._drawCalls = world.drawCalls()
     canvas._quality = world.quality()
     canvas.classList.add('ready')
     cancelAnimationFrame(timer)
     timer = requestAnimationFrame((next) => judge(next - now))
+    if (lively) wake()
   }
   function wake() {
     if (!frame && !signal.aborted) frame = requestAnimationFrame(draw)

@@ -35,9 +35,12 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
   let cam = null
   let pendingFrames = null
 
-  function move({ i, t, u }) {
+  // Answers whether something keeps moving by itself after the visitor stops.
+  function move({ i, t, u }, now) {
     const walk = {
       id: stops[i].id,
+      next: stops[i + 1]?.id,
+      now,
       t,
       u,
       // Progress through a stop: 0 before it, 1 after it.
@@ -46,11 +49,13 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
         return i === index ? t : i > index ? 1 : 0
       },
     }
-    for (const room of rooms) room(walk)
+    let lively = false
+    for (const room of rooms) lively = room(walk) === true || lively
     for (const exhibit of exhibits) {
       const near = i === exhibit.index - 1 ? u - 1 : i === exhibit.index ? t + u : i < exhibit.index ? -1 : 2
       exhibit.move(clamp(near), near)
     }
+    return lively
   }
 
   const yieldSlice = () => new Promise((next) => setTimeout(next, 0))
@@ -92,23 +97,25 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
   // before it is shown, so the walk doesn't stutter when it arrives.
   function welcome(signal, redraw) {
     const gone = () => signal.aborted || disposed
-    for (const load of kit.later)
-      load(async (object) => {
-        if (gone()) return false
-        const ready = renderer.compileAsync(object, cam.camera, scene)
-        compiled = Promise.all([compiled, ready])
-        await ready
-        for (const picture of gone() ? [] : kit.texturesOf(object)) {
-          renderer.initTexture(picture)
-          await yieldSlice()
-          if (gone()) break
-        }
-        if (gone()) return false
-        redraw?.()
-        return true
-      })
-        .catch((reason) => console.warn('Part of the 3D view did not load.', reason))
-        .finally(() => disposed && kit.dispose())
+    async function ready(object) {
+      if (gone()) return false
+      const shaders = renderer.compileAsync(object, cam.camera, scene)
+      compiled = Promise.all([compiled, shaders])
+      await shaders
+      for (const picture of gone() ? [] : kit.texturesOf(object)) {
+        renderer.initTexture(picture)
+        await yieldSlice()
+        if (gone()) break
+      }
+      if (gone()) return false
+      redraw?.()
+      return true
+    }
+    const loads = kit.later.map((load) =>
+      load(ready, renderer).catch((reason) => console.warn('Part of the 3D view did not load.', reason)),
+    )
+    // Loads can share a model, so clean up only when none of them is still using it.
+    Promise.all(loads).then(() => disposed && kit.dispose())
   }
 
   return {
@@ -182,13 +189,14 @@ export function buildWarehouse(canvas, stops, qualityOverride) {
       cam?.resize(w, h, free)
       renderer.setDrawingBufferSize(W, H, state.ratio)
     },
-    draw(position) {
-      if (!cam) return
+    draw(position, now) {
+      if (!cam) return false
       const metres = metresAt(position, stops)
       cam.pose(position, metres)
-      move(position)
+      const lively = move(position, now)
       setMood(metres, cam.camera.position)
       renderer.render(scene, cam.camera)
+      return lively
     },
     drawCalls() {
       return renderer.info.render.calls
